@@ -59,6 +59,7 @@ setup(
             "sqlalchemy>=2.0",
             "aiosqlite>=0.20",
             "asyncpg>=0.29",
+            "psycopg[binary]>=3.1",
             "tinker==0.22.3",
         ],
     },

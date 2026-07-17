@@ -23,7 +23,7 @@ class ServiceConfig:
             raise ValueError("at least one API key is required")
 
     @classmethod
-    def from_env(cls) -> "ServiceConfig":
+    def from_env(cls) -> ServiceConfig:
         keys = os.getenv("MILES_TINKER_API_KEYS", "tml-local")
         models = os.getenv("MILES_TINKER_MODELS", "fake/model")
         return cls(

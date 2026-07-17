@@ -60,6 +60,10 @@ def test_multimodal_payload_validation_and_trusted_loss_gate(service):
     assert denied.status_code == 403
     assert "disabled" in denied.text
 
+    nested = training_body(model_id)
+    nested["forward_backward_input"]["loss_fn_config"] = {"pickled_callable": "gASV..."}
+    assert post(service, "/api/v1/forward_backward", nested).status_code == 403
+
 
 def test_pending_future_cancellation_and_model_barrier(service):
     model_id = raw_model(service)
@@ -90,15 +94,15 @@ def test_pending_future_cancellation_and_model_barrier(service):
 def test_sqlite_wal_and_durable_session_future(tmp_path):
     url = f"sqlite:///{tmp_path / 'durable.db'}"
     first = Store(url)
-    first.create_session("session_saved", {"tags": [], "sdk_version": "0.22.3"})
-    operation = first.create_future(OperationKind.SAMPLE, None, {"value": 1})
+    first.create_session("session_saved", "principal", {"tags": [], "sdk_version": "0.22.3"})
+    operation = first.create_future("principal", OperationKind.SAMPLE, None, {"value": 1})
     with first._lock:
         mode = first._conn.execute("PRAGMA journal_mode").fetchone()[0]
     first.close()
 
     second = Store(url)
     assert mode == "wal"
-    assert second.session_exists("session_saved")
+    assert second.session_exists("session_saved", "principal")
     assert second.get_future(operation.future_id)["status"] == "pending"
     second.close()
 
@@ -110,6 +114,11 @@ def test_postgresql_url_is_accepted_by_configuration():
 
 def test_health_bearer_auth_and_prometheus(service):
     assert httpx.get(f"{service['url']}/api/v1/healthz").json() == {"status": "ok"}
+    service["app"].state.admitting = False
+    try:
+        assert post(service, "/api/v1/client/config", {}).status_code == 503
+    finally:
+        service["app"].state.admitting = True
     metrics = httpx.get(f"{service['url']}/metrics", headers={"Authorization": "Bearer tml-test-key"})
     assert metrics.status_code == 200
     assert "miles_tinker_http_requests_total" in metrics.text

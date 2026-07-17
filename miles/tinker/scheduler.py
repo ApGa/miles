@@ -1,33 +1,30 @@
-"""Per-model asynchronous scheduler with mutation barriers."""
+"""Per-model durable-ID ordered scheduler."""
 
 from __future__ import annotations
 
 import queue
 import threading
-from collections.abc import Callable
 from typing import Any
 
 from .checkpoints import CheckpointMetadataStore, checkpoint_uri
-from .store import Store
 from .types import BackendProtocol, Operation, OperationKind
 
 
 class Scheduler:
-    """FIFO per model, concurrent across models.
-
-    A model's optimizer, save, and load requests are mutation barriers because all
-    prior work in that model queue completes before the mutation starts. Separate
-    model queues have separate workers and therefore make independent progress.
-    """
-
-    def __init__(self, store: Store, backend: BackendProtocol, checkpoints: CheckpointMetadataStore):
+    def __init__(self, store: Any, backend: BackendProtocol, checkpoints: CheckpointMetadataStore):
         self.store = store
         self.backend = backend
         self.checkpoints = checkpoints
-        self._queues: dict[str, queue.Queue[Operation | None]] = {}
+        self._queues: dict[str, queue.PriorityQueue[tuple[int, Operation | None]]] = {}
         self._threads: dict[str, threading.Thread] = {}
         self._lock = threading.Lock()
         self._closed = False
+
+    def recover(self) -> None:
+        for model in self.store.ready_models():
+            self.backend.restore_model(model["model_id"], model["base_model"], model["lora_config"])
+        for operation in self.store.recover_operations():
+            self.submit(operation)
 
     def submit(self, operation: Operation) -> None:
         key = operation.model_id or "__sampling__"
@@ -36,26 +33,29 @@ class Scheduler:
                 raise RuntimeError("scheduler is closed")
             work_queue = self._queues.get(key)
             if work_queue is None:
-                work_queue = queue.Queue()
+                work_queue = queue.PriorityQueue()
                 self._queues[key] = work_queue
-                thread = threading.Thread(target=self._worker, args=(work_queue,), daemon=True, name=f"tinker-{key}")
+                thread = threading.Thread(target=self._worker, args=(work_queue,), daemon=False, name=f"tinker-{key}")
                 self._threads[key] = thread
                 thread.start()
-            work_queue.put(operation)
+            work_queue.put((int(operation.future_id), operation))
 
-    def _worker(self, work_queue: queue.Queue[Operation | None]) -> None:
+    def _worker(self, work_queue: queue.PriorityQueue[tuple[int, Operation | None]]) -> None:
         while True:
-            operation = work_queue.get()
-            if operation is None:
-                return
-            if not self.store.claim(operation.future_id):
-                continue
+            _, operation = work_queue.get()
             try:
-                result = self._execute(operation)
-            except Exception as exc:
-                self.store.fail(operation.future_id, f"{type(exc).__name__}: {exc}")
-            else:
-                self.store.complete(operation.future_id, result)
+                if operation is None:
+                    return
+                if not self.store.claim(operation.future_id):
+                    continue
+                try:
+                    result = self._execute(operation)
+                except Exception as exc:
+                    self.store.fail(operation.future_id, f"{type(exc).__name__}: {exc}")
+                else:
+                    self.store.complete(operation.future_id, result)
+            finally:
+                work_queue.task_done()
 
     def _execute(self, op: Operation) -> dict[str, Any]:
         payload = op.payload
@@ -78,7 +78,7 @@ class Scheduler:
             checkpoint_kind = "sampler" if sampler else "training"
             try:
                 self.backend.save(model_id, checkpoint_id, for_sampler=sampler)
-                self.checkpoints.write(model_id, checkpoint_id, sampler=sampler, metadata={"model_id": model_id, "checkpoint_id": checkpoint_id, "kind": checkpoint_kind})
+                self.checkpoints.write(model_id, checkpoint_id, sampler=sampler, metadata={"model_id": model_id, "checkpoint_id": checkpoint_id, "kind": checkpoint_kind, "expires_at": payload.get("expires_at")})
             except Exception:
                 self.store.set_checkpoint_status(model_id, checkpoint_id, checkpoint_kind, "failed")
                 raise
@@ -89,7 +89,7 @@ class Scheduler:
             return result
         if op.kind == OperationKind.LOAD_WEIGHTS:
             assert model_id
-            self.backend.load(model_id, payload["source_model_id"], payload["checkpoint_id"])
+            self.backend.load(model_id, payload["source_model_id"], payload["checkpoint_id"], optimizer=bool(payload.get("optimizer", False)))
             return {"path": checkpoint_uri(payload["source_model_id"], payload["checkpoint_id"]), "type": "load_weights"}
         if op.kind == OperationKind.SAMPLE:
             return self.backend.sample(model_id, payload)
@@ -106,6 +106,8 @@ class Scheduler:
             queues = list(self._queues.values())
             threads = list(self._threads.values())
         for work_queue in queues:
-            work_queue.put(None)
+            work_queue.join()
+        for work_queue in queues:
+            work_queue.put((2**63 - 1, None))
         for thread in threads:
-            thread.join(timeout=2)
+            thread.join()

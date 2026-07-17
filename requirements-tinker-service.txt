@@ -6,5 +6,6 @@ prometheus-client>=0.20
 sqlalchemy>=2.0
 aiosqlite>=0.20
 asyncpg>=0.29
+psycopg[binary]>=3.1
 # Official compatibility/test client:
 tinker==0.22.3

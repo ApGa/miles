@@ -81,7 +81,10 @@ def test_save_load_sampler_and_resume(service):
 
     resumed = sdk.create_training_client_from_state(saved.path)
     assert resumed.get_info().lora_rank == 4
-    assert service["backend"].models[resumed.model_id]["step"] == 1
+    assert service["backend"].models[resumed.model_id]["step"] == 0
+
+    resumed_with_optimizer = sdk.create_training_client_from_state_with_optimizer(saved.path)
+    assert service["backend"].models[resumed_with_optimizer.model_id]["step"] == 1
 
 
 def test_two_models_progress_independently(service):

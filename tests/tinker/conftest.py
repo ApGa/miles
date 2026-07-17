@@ -19,7 +19,7 @@ def service(tmp_path_factory):
     config = ServiceConfig(
         database_url=f"sqlite:///{root / 'control.db'}",
         checkpoint_dir=root / "checkpoints",
-        api_keys=frozenset({"tml-test-key"}),
+        api_keys=frozenset({"tml-test-key", "tml-other-key"}),
         supported_models=("fake/model",),
     )
     app = create_app(config, backend)
