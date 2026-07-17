@@ -7,8 +7,6 @@ import threading
 import time
 from types import SimpleNamespace
 
-import pytest
-
 from miles.tinker.miles_backend import MilesBackend, SGLangRolloutAdapter
 from miles.tinker.sampling import from_sglang_response, to_sglang_request
 from miles.tinker.session import SessionRegistry
@@ -187,29 +185,47 @@ def test_resolver_handles_coroutines_and_ray_actor_remote(monkeypatch):
     assert MilesBackend.resolve_call(lambda: FakeObjectRef(9)) == 9
 
 
-def test_production_adapter_uses_real_disk_signature_and_rejects_disk_lora():
+def test_production_adapter_uses_sglang_disk_and_generation_methods():
     calls = []
 
     class DiskMethod:
         def remote(self, path, *, weight_version):
-            calls.append((path, weight_version))
+            calls.append(("full", path, weight_version))
             return SimpleNamespace(value="loaded")
 
-    engine = SimpleNamespace(update_weights_from_disk=DiskMethod())
-    adapter = SGLangRolloutAdapter(engine, lambda request: request)
+    class LoRAMethod:
+        def remote(self, *, lora_name, lora_path, pinned):
+            calls.append(("lora", lora_name, lora_path, pinned))
+            return SimpleNamespace(value="adapter-loaded")
+
+    class GenerateMethod:
+        def remote(self, request):
+            calls.append(("generate", request))
+            return SimpleNamespace(value={"ok": True})
+
+    engine = SimpleNamespace(
+        update_weights_from_disk=DiskMethod(),
+        load_lora_adapter=LoRAMethod(),
+        generate=GenerateMethod(),
+    )
+    adapter = SGLangRolloutAdapter(engine)
     fake_ray = SimpleNamespace(get=lambda ref: ref.value)
     original = sys.modules.get("ray")
     sys.modules["ray"] = fake_ray
     try:
         assert adapter.load_full_weights("/checkpoint", 7) == "loaded"
+        assert adapter.load_lora("/adapter", "session-name") == "adapter-loaded"
+        assert adapter.generate({"input_ids": [1]}) == {"ok": True}
     finally:
         if original is None:
             sys.modules.pop("ray", None)
         else:
             sys.modules["ray"] = original
-    assert calls == [("/checkpoint", "7")]
-    with pytest.raises(NotImplementedError, match="does not expose a safe disk LoRA loader"):
-        adapter.load_lora("/adapter", "session-name")
+    assert calls == [
+        ("full", "/checkpoint", "7"),
+        ("lora", "session-name", "/adapter", True),
+        ("generate", {"input_ids": [1]}),
+    ]
 
 
 def test_sglang_request_and_response_translation():

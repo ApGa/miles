@@ -32,17 +32,19 @@ def _result(value: Any) -> Any:
 
 
 class SGLangRolloutAdapter:
-    """Production boundary around real Miles/SGLang runtime methods.
+    """Production boundary around the real Miles ``SGLangEngine`` methods.
 
-    ``engine`` is an SGLangEngine (or Ray actor handle), whose supported disk
-    full-weight API is ``update_weights_from_disk(model_path, weight_version=)``.
-    ``generate_method`` must be an existing rollout method supplied by the
-    deployment, for example its HTTP ``/generate`` client. Miles has no disk
-    LoRA loading endpoint, so that operation fails explicitly rather than
-    calling the distributed loader with an incompatible signature.
+    ``generate_method`` remains injectable for deployments that route generation
+    through a shared HTTP router. By default, the adapter uses the engine's
+    ``generate`` wrapper. Full weights use ``update_weights_from_disk`` and LoRA
+    adapters use SGLang's disk-backed ``load_lora_adapter`` endpoint.
     """
 
-    def __init__(self, engine: Any, generate_method: Callable[[dict[str, Any]], Any]):
+    def __init__(
+        self,
+        engine: Any,
+        generate_method: Callable[[dict[str, Any]], Any] | None = None,
+    ):
         self.engine = engine
         self.generate_method = generate_method
 
@@ -54,10 +56,16 @@ class SGLangRolloutAdapter:
         )
 
     def load_lora(self, model_path: str, adapter_name: str) -> Any:
-        raise NotImplementedError(f"Miles/SGLang does not expose a safe disk LoRA loader; export and load adapter {adapter_name!r} through the tensor/distributed weight updater instead (source {model_path!r})")
+        return MilesBackend.resolve_call(
+            self.engine.load_lora_adapter,
+            lora_name=adapter_name,
+            lora_path=model_path,
+            pinned=True,
+        )
 
     def generate(self, request: dict[str, Any]) -> Any:
-        return MilesBackend.resolve_call(self.generate_method, request)
+        method = self.generate_method or self.engine.generate
+        return MilesBackend.resolve_call(method, request)
 
 
 class MilesBackend(BackendProtocol):

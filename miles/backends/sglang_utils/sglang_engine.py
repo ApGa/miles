@@ -47,10 +47,7 @@ def _to_local_gpu_id(physical_gpu_id: int) -> int:
     # If we're already getting local IDs, allow them
     if 0 <= physical_gpu_id < len(visible):
         return physical_gpu_id
-    raise RuntimeError(
-        f"GPU id {physical_gpu_id} is not valid under CUDA_VISIBLE_DEVICES={cvd}. "
-        f"Expected one of {visible} (physical) or 0..{len(visible)-1} (local)."
-    )
+    raise RuntimeError(f"GPU id {physical_gpu_id} is not valid under CUDA_VISIBLE_DEVICES={cvd}. Expected one of {visible} (physical) or 0..{len(visible) - 1} (local).")
 
 
 def launch_server_process(server_args: ServerArgs) -> multiprocessing.Process:
@@ -199,9 +196,7 @@ class SGLangEngine(RayActor):
             for name in external_engine_need_check_fields:
                 expect_value = expect_server_args.get(name)
                 actual_value = actual_server_args.get(name)
-                assert (
-                    actual_value == expect_value
-                ), f"{name=} {expect_value=} {actual_value=} {expect_server_args=} {actual_server_args=}"
+                assert actual_value == expect_value, f"{name=} {expect_value=} {actual_value=} {expect_server_args=} {actual_server_args=}"
 
         _wait_server_healthy(
             base_url=f"http://{self.server_host}:{self.server_port}",
@@ -217,12 +212,8 @@ class SGLangEngine(RayActor):
 
         if self.node_rank == 0 and self.router_ip and self.router_port:
             if parse(sglang_router.__version__) <= parse("0.2.1") or self.args.use_miles_router:
-                assert (
-                    self.worker_type == "regular"
-                ), "pd disaggregation is not supported in old router or miles router."
-                response = requests.post(
-                    f"http://{self.router_ip}:{self.router_port}/add_worker?url=http://{self.server_host}:{self.server_port}"
-                )
+                assert self.worker_type == "regular", "pd disaggregation is not supported in old router or miles router."
+                response = requests.post(f"http://{self.router_ip}:{self.router_port}/add_worker?url=http://{self.server_host}:{self.server_port}")
             else:
                 payload = {
                     "url": f"http://{self.server_host}:{self.server_port}",
@@ -333,6 +324,26 @@ class SGLangEngine(RayActor):
         response.raise_for_status()
         return response.json()
 
+    def generate(self, payload: dict):
+        """Generate through the underlying SGLang HTTP server."""
+        return self._make_request("generate", payload)
+
+    def load_lora_adapter(
+        self,
+        lora_name: str,
+        lora_path: str,
+        pinned: bool = False,
+    ):
+        """Load a disk-backed LoRA adapter without restarting the server."""
+        return self._make_request(
+            "load_lora_adapter",
+            {
+                "lora_name": lora_name,
+                "lora_path": lora_path,
+                "pinned": pinned,
+            },
+        )
+
     def load_lora_adapter_from_tensors(
         self,
         lora_name: str,
@@ -422,9 +433,7 @@ class SGLangEngine(RayActor):
             worker_url = f"http://{self.server_host}:{self.server_port}"
             response = None
             if parse(sglang_router.__version__) <= parse("0.2.1") or self.args.use_miles_router:
-                response = requests.post(
-                    f"http://{self.router_ip}:{self.router_port}/remove_worker?url=http://{self.server_host}:{self.server_port}"
-                )
+                response = requests.post(f"http://{self.router_ip}:{self.router_port}/remove_worker?url=http://{self.server_host}:{self.server_port}")
             elif parse(sglang_router.__version__) < parse("0.3.0"):
                 worker_url = quote(worker_url, safe="")
                 response = requests.delete(f"http://{self.router_ip}:{self.router_port}/workers/{worker_url}")
@@ -434,9 +443,7 @@ class SGLangEngine(RayActor):
                     for worker in all_workers:
                         if worker["url"] == worker_url:
                             worker_id = worker["id"]
-                            response = requests.delete(
-                                f"http://{self.router_ip}:{self.router_port}/workers/{worker_id}"
-                            )
+                            response = requests.delete(f"http://{self.router_ip}:{self.router_port}/workers/{worker_id}")
                             break
                     else:
                         logger.warning(f"Worker {worker_url} not found in router during shutdown.")
@@ -482,9 +489,7 @@ class SGLangEngine(RayActor):
             {"tags": tags},
         )
 
-    def check_weights(
-        self, action: str, allow_quant_error: bool = False, selector: str = "all", skip_list: list[str] | None = None
-    ):
+    def check_weights(self, action: str, allow_quant_error: bool = False, selector: str = "all", skip_list: list[str] | None = None):
         payload = {"action": action, "allow_quant_error": allow_quant_error, "selector": selector}
         if skip_list is not None:
             # sglang's CheckWeightsReqInput names this field `skip_tensor_list`.
@@ -505,9 +510,7 @@ class SGLangEngine(RayActor):
             },
         )
 
-    def update_weights_from_disk(
-        self, model_path: str, load_format: str | None = None, weight_version: str | None = None
-    ):
+    def update_weights_from_disk(self, model_path: str, load_format: str | None = None, weight_version: str | None = None):
         """Reload weights from *model_path* without restarting the engine.
 
         Used for non-updatable (frozen) models that overlap with megatron (after offload,
@@ -546,9 +549,7 @@ class SGLangEngine(RayActor):
             # catch the case there the engine is just created and does not have the group.
             pass
 
-    def update_weights_from_distributed(
-        self, names, dtypes, shapes, group_name, flush_cache=False, weight_version: str | None = None
-    ):
+    def update_weights_from_distributed(self, names, dtypes, shapes, group_name, flush_cache=False, weight_version: str | None = None):
         payload = {
             "names": names,
             "dtypes": [str(dtype).replace("torch.", "") for dtype in dtypes],
@@ -689,9 +690,7 @@ def _compute_server_args(
     if worker_type == "prefill":
         kwargs["disaggregation_mode"] = "prefill"
         kwargs.setdefault("load_balance_method", "round_robin")
-        assert (
-            disaggregation_bootstrap_port is not None
-        ), "disaggregation_bootstrap_port must be set for prefill worker"
+        assert disaggregation_bootstrap_port is not None, "disaggregation_bootstrap_port must be set for prefill worker"
         kwargs["disaggregation_bootstrap_port"] = disaggregation_bootstrap_port
     elif worker_type == "decode":
         kwargs["disaggregation_mode"] = "decode"
@@ -725,10 +724,7 @@ def _compute_server_args(
             # this by skipping the base weight sync entirely (see
             # UpdateWeightFromTensor.update_weights).
             kwargs["enable_weights_cpu_backup"] = True
-            logger.info(
-                "LoRA + colocate: enabling SGLang enable_weights_cpu_backup=True; "
-                "the trainer will skip per-step base weight sync."
-            )
+            logger.info("LoRA + colocate: enabling SGLang enable_weights_cpu_backup=True; the trainer will skip per-step base weight sync.")
 
     unused_keys = set(kwargs.keys())
     for attr in dataclasses.fields(ServerArgs):
