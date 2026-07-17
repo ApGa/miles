@@ -282,6 +282,14 @@ class SQLiteStore:
             ).fetchone()
         return int(row[0]) if row is not None else None
 
+    def latest_completed_training_checkpoint(self, model_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT * FROM checkpoints WHERE model_id=? AND kind='training' AND status='completed' ORDER BY weight_version DESC, created_at DESC LIMIT 1",
+                (model_id,),
+            ).fetchone()
+        return dict(row) if row is not None else None
+
     def set_checkpoint_status(self, model_id: str, checkpoint_id: str, kind: str, status: str) -> None:
         with self._lock:
             self._conn.execute("UPDATE checkpoints SET status=? WHERE model_id=? AND checkpoint_id=? AND kind=?", (status, model_id, checkpoint_id, kind))

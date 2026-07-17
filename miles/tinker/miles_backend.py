@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import importlib
 import inspect
 import threading
 from collections.abc import Callable
@@ -21,7 +23,7 @@ from miles.ray.train.service_protocol import (
 
 from .sampling import from_sglang_response, to_sglang_request
 from .session import SessionRegistry
-from .types import BackendProtocol, TinkerPath
+from .types import BackendProtocol, ModelUnrecoverableError, TinkerPath
 
 
 def _result(value: Any) -> Any:
@@ -29,11 +31,42 @@ def _result(value: Any) -> Any:
     return value.outputs if hasattr(value, "outputs") else value
 
 
+class SGLangRolloutAdapter:
+    """Production boundary around real Miles/SGLang runtime methods.
+
+    ``engine`` is an SGLangEngine (or Ray actor handle), whose supported disk
+    full-weight API is ``update_weights_from_disk(model_path, weight_version=)``.
+    ``generate_method`` must be an existing rollout method supplied by the
+    deployment, for example its HTTP ``/generate`` client. Miles has no disk
+    LoRA loading endpoint, so that operation fails explicitly rather than
+    calling the distributed loader with an incompatible signature.
+    """
+
+    def __init__(self, engine: Any, generate_method: Callable[[dict[str, Any]], Any]):
+        self.engine = engine
+        self.generate_method = generate_method
+
+    def load_full_weights(self, model_path: str, weight_version: int) -> Any:
+        return MilesBackend.resolve_call(
+            self.engine.update_weights_from_disk,
+            model_path,
+            weight_version=str(weight_version),
+        )
+
+    def load_lora(self, model_path: str, adapter_name: str) -> Any:
+        raise NotImplementedError(f"Miles/SGLang does not expose a safe disk LoRA loader; export and load adapter {adapter_name!r} through the tensor/distributed weight updater instead (source {model_path!r})")
+
+    def generate(self, request: dict[str, Any]) -> Any:
+        return MilesBackend.resolve_call(self.generate_method, request)
+
+
 class MilesBackend(BackendProtocol):
     """BackendProtocol implementation with injected trainer and rollout factories.
 
     Factories are required so constructing the HTTP control plane in a CPU-only
-    process never imports Ray, Megatron, or SGLang.
+    process never imports Ray, Megatron, or SGLang. ``engine_factory`` returns a
+    rollout adapter with ``load_full_weights``, ``load_lora``, and ``generate``.
+    Use :class:`SGLangRolloutAdapter` at the production boundary.
     """
 
     def __init__(
@@ -54,7 +87,9 @@ class MilesBackend(BackendProtocol):
         self.trainers: dict[str, Any] = {}
         self.models: dict[str, dict[str, Any]] = {}
         self.engines: dict[str, Any] = {}
-        self.engine_versions: dict[str, set[tuple[str | None, int]]] = {}
+        # Full weights are mutually exclusive on an engine. LoRAs can coexist.
+        self.engine_versions: dict[str, tuple[str | None, int] | None] = {}
+        self.engine_loras: dict[str, set[tuple[str, int]]] = {}
         self.engine_locks: dict[str, threading.RLock] = {}
         self.pending: dict[str, str] = {}
         self.checkpoint_versions: dict[tuple[str, str], int] = {}
@@ -75,13 +110,35 @@ class MilesBackend(BackendProtocol):
             self.models[model_id] = {"base_model": base_model, "lora_config": lora_config, "weight_version": 0}
         return {"model_id": model_id, "type": "create_model"}
 
-    def restore_model(self, model_id: str, base_model: str, lora_config: dict[str, Any] | None) -> None:
+    def restore_model(
+        self,
+        model_id: str,
+        base_model: str,
+        lora_config: dict[str, Any] | None,
+        weight_version: int = 0,
+    ) -> None:
         if model_id not in self.trainers:
             self.create_model(model_id, base_model, lora_config)
+        weight_version = int(weight_version)
+        if weight_version == 0:
+            return
+        checkpoint = self.store.latest_completed_training_checkpoint(model_id) if self.store is not None else None
+        if checkpoint is None:
+            self.unload(model_id)
+            raise ModelUnrecoverableError(f"model {model_id!r} has weight_version {weight_version} but no completed training checkpoint")
+        checkpoint_id = checkpoint["checkpoint_id"]
+        restored_version = int(checkpoint["weight_version"])
+        path = self._checkpoint_path(model_id, checkpoint_id)
+        operation_id = self._operation_id("restore", model_id)
+        self.resolve_call(
+            self.trainers[model_id].restore,
+            RestoreRequest(operation_id, str(path), include_optimizer=True),
+        )
+        self.models[model_id]["weight_version"] = restored_version
+        self.checkpoint_versions[(model_id, checkpoint_id)] = restored_version
+        self.pending.pop(model_id, None)
         if self.store is not None:
-            row = self.store.get_model(model_id)
-            if row is not None:
-                self.models[model_id]["weight_version"] = int(row.get("weight_version") or 0)
+            self.store.update_model_weight_version(model_id, restored_version)
 
     def forward(self, model_id: str, payload: dict[str, Any], *, backward: bool) -> dict[str, Any]:
         trainer = self.trainers[model_id]
@@ -157,43 +214,91 @@ class MilesBackend(BackendProtocol):
         self.pending.pop(model_id, None)
 
     @staticmethod
-    def _invoke(method: Any, *args: Any, **kwargs: Any) -> Any:
-        value = method(*args, **kwargs)
-        if inspect.isawaitable(value):
-            raise RuntimeError("async rollout methods require a synchronous adapter factory")
-        return value
+    def _await(value: Any) -> Any:
+        async def wait() -> Any:
+            return await value
+
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            return asyncio.run(wait())
+
+        result: list[Any] = []
+        error: list[BaseException] = []
+
+        def runner() -> None:
+            try:
+                result.append(asyncio.run(wait()))
+            except BaseException as exc:  # pragma: no cover - defensive thread handoff
+                error.append(exc)
+
+        thread = threading.Thread(target=runner)
+        thread.start()
+        thread.join()
+        if error:
+            raise error[0]
+        return result[0]
+
+    @staticmethod
+    def _resolve(value: Any, *, remote_result: bool = False) -> Any:
+        while True:
+            if inspect.isawaitable(value):
+                value = MilesBackend._await(value)
+                continue
+            if remote_result or type(value).__module__.startswith("ray."):
+                # Ray stays absent from CPU control-plane imports. It is loaded
+                # only after a remote call or an actual Ray ObjectRef appears.
+                ray = importlib.import_module("ray")
+                value = ray.get(value)
+                remote_result = False
+                continue
+            return value
+
+    @staticmethod
+    def resolve_call(method: Any, *args: Any, **kwargs: Any) -> Any:
+        remote = getattr(method, "remote", None)
+        if callable(remote):
+            return MilesBackend._resolve(remote(*args, **kwargs), remote_result=True)
+        return MilesBackend._resolve(method(*args, **kwargs))
 
     def _engine(self, base_model: str) -> Any:
         with self._lock:
             if base_model not in self.engines:
                 self.engines[base_model] = self.engine_factory(base_model)
-                self.engine_versions[base_model] = set()
+                self.engine_versions[base_model] = None
+                self.engine_loras[base_model] = set()
                 self.engine_locks[base_model] = threading.RLock()
             return self.engines[base_model]
 
-    def _load_binding(self, engine: Any, binding: Any) -> None:
+    def _load_binding_locked(self, engine: Any, binding: Any) -> None:
         key = (binding.adapter_name, binding.weight_version)
-        loaded = self.engine_versions[binding.base_model]
-        if key in loaded:
-            return
-        with self.engine_locks[binding.base_model]:
-            if key in loaded:
-                return
-            if binding.model_path:
+        if binding.adapter_name:
+            lora_key = (binding.adapter_name, binding.weight_version)
+            if lora_key not in self.engine_loras[binding.base_model]:
+                if not binding.model_path:
+                    raise ValueError("LoRA sampling binding has no model path")
                 parsed = TinkerPath.parse(binding.model_path)
                 source_path = str(self._checkpoint_path(parsed.model_id, parsed.checkpoint_id, sampler=True)) if parsed is not None else binding.model_path
-                if binding.adapter_name:
-                    method = getattr(engine, "load_lora_adapter", None) or getattr(engine, "load_lora_adapter_from_distributed", None)
-                    if method is None:
-                        raise NotImplementedError("rollout engine does not expose a LoRA adapter load method")
-                    self._invoke(method, source_path, binding.adapter_name)
-                else:
-                    self._invoke(
-                        engine.update_weights_from_disk,
-                        source_path,
-                        weight_version=str(binding.weight_version),
-                    )
-            loaded.add(key)
+                method = getattr(engine, "load_lora", None)
+                if method is None:
+                    raise NotImplementedError("rollout adapter does not support disk LoRA loading")
+                self.resolve_call(method, source_path, binding.adapter_name)
+                self.engine_loras[binding.base_model].add(lora_key)
+            return
+
+        resident = self.engine_versions[binding.base_model]
+        if resident == key:
+            return
+        if not binding.model_path and resident is not None:
+            raise RuntimeError(f"cannot restore engine {binding.base_model!r} from resident version {resident!r} because the requested binding has no model path")
+        if binding.model_path:
+            parsed = TinkerPath.parse(binding.model_path)
+            source_path = str(self._checkpoint_path(parsed.model_id, parsed.checkpoint_id, sampler=True)) if parsed is not None else binding.model_path
+            method = getattr(engine, "load_full_weights", None)
+            if method is None:
+                raise NotImplementedError("rollout adapter does not support full-weight disk loading")
+            self.resolve_call(method, source_path, binding.weight_version)
+        self.engine_versions[binding.base_model] = key
 
     def sample(self, model_id: str | None, payload: dict[str, Any]) -> dict[str, Any]:
         sampler_id = payload.get("sampling_session_id") or f"ephemeral-{uuid4().hex}"
@@ -220,9 +325,15 @@ class MilesBackend(BackendProtocol):
                 is_lora=bool(model.get("lora_config")),
             )
         engine = self._engine(binding.base_model)
-        self._load_binding(engine, binding)
-        request = to_sglang_request(payload, lora_path=binding.adapter_name)
-        response = self._invoke(engine.generate, request)
+        # The same lock covers residency check, reload, and generation. The
+        # behavior version therefore names the weights that produced the reply.
+        with self.engine_locks[binding.base_model]:
+            self._load_binding_locked(engine, binding)
+            request = to_sglang_request(payload, lora_path=binding.adapter_name)
+            method = getattr(engine, "generate", None)
+            if method is None:
+                raise NotImplementedError("rollout adapter does not expose generation")
+            response = self.resolve_call(method, request)
         current = int(self.models.get(binding.model_id or "", {}).get("weight_version", binding.weight_version))
         return from_sglang_response(response, current_version=current, behavior_version=binding.weight_version)
 

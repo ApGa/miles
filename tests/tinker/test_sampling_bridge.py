@@ -1,8 +1,15 @@
 from __future__ import annotations
 
+import asyncio
 import sqlite3
+import sys
+import threading
+import time
+from types import SimpleNamespace
 
-from miles.tinker.miles_backend import MilesBackend
+import pytest
+
+from miles.tinker.miles_backend import MilesBackend, SGLangRolloutAdapter
 from miles.tinker.sampling import from_sglang_response, to_sglang_request
 from miles.tinker.session import SessionRegistry
 from miles.tinker.store import Store
@@ -23,10 +30,10 @@ class RecordingEngine:
         self.loras = []
         self.requests = []
 
-    def update_weights_from_disk(self, path, *, weight_version):
-        self.loads.append((path, weight_version))
+    def load_full_weights(self, path, weight_version):
+        self.loads.append((path, str(weight_version)))
 
-    def load_lora_adapter(self, path, name):
+    def load_lora(self, path, name):
         self.loras.append((path, name))
 
     def generate(self, request):
@@ -102,6 +109,107 @@ def test_only_affected_engine_version_is_loaded(tmp_path):
     assert "base-b" not in engines
     bridge.sample(None, payload("s-b"))
     assert engines["base-b"].loads == [("/weights/b", "5")]
+
+
+def test_full_weight_residency_reloads_v1_v2_v1(tmp_path):
+    bridge, engines = make_backend(tmp_path)
+    bridge.sessions.bind("v1", base_model="base", model_path="/weights/v1", weight_version=1)
+    bridge.sessions.bind("v2", base_model="base", model_path="/weights/v2", weight_version=2)
+
+    bridge.sample(None, payload("v1"))
+    bridge.sample(None, payload("v2"))
+    bridge.sample(None, payload("v1"))
+
+    assert engines["base"].loads == [
+        ("/weights/v1", "1"),
+        ("/weights/v2", "2"),
+        ("/weights/v1", "1"),
+    ]
+
+
+def test_reload_and_generation_are_excluded_by_same_engine_lock(tmp_path):
+    entered = threading.Event()
+    release = threading.Event()
+
+    class BlockingEngine(RecordingEngine):
+        def generate(self, request):
+            if not self.requests:
+                entered.set()
+                assert release.wait(2)
+            return super().generate(request)
+
+    engines = {}
+
+    def factory(base):
+        engines[base] = BlockingEngine(base)
+        return engines[base]
+
+    bridge = MilesBackend(
+        trainer_factory=lambda **kwargs: Trainer(),
+        engine_factory=factory,
+        checkpoint_root=tmp_path,
+    )
+    bridge.sessions.bind("v1", base_model="base", model_path="/weights/v1", weight_version=1)
+    bridge.sessions.bind("v2", base_model="base", model_path="/weights/v2", weight_version=2)
+    first = threading.Thread(target=bridge.sample, args=(None, payload("v1")))
+    first.start()
+    assert entered.wait(1)
+    second = threading.Thread(target=bridge.sample, args=(None, payload("v2")))
+    second.start()
+    time.sleep(0.05)
+    assert engines["base"].loads == [("/weights/v1", "1")]
+    release.set()
+    first.join(2)
+    second.join(2)
+    assert engines["base"].loads == [("/weights/v1", "1"), ("/weights/v2", "2")]
+
+
+def test_resolver_handles_coroutines_and_ray_actor_remote(monkeypatch):
+    async def coroutine(value):
+        await asyncio.sleep(0)
+        return value + 1
+
+    assert MilesBackend.resolve_call(coroutine, 2) == 3
+
+    class RemoteMethod:
+        def remote(self, value):
+            return SimpleNamespace(value=value + 2)
+
+    fake_ray = SimpleNamespace(get=lambda ref: ref.value)
+    monkeypatch.setitem(sys.modules, "ray", fake_ray)
+    assert MilesBackend.resolve_call(RemoteMethod(), 3) == 5
+
+    class FakeObjectRef:
+        def __init__(self, value):
+            self.value = value
+
+    FakeObjectRef.__module__ = "ray._raylet"
+    assert MilesBackend.resolve_call(lambda: FakeObjectRef(9)) == 9
+
+
+def test_production_adapter_uses_real_disk_signature_and_rejects_disk_lora():
+    calls = []
+
+    class DiskMethod:
+        def remote(self, path, *, weight_version):
+            calls.append((path, weight_version))
+            return SimpleNamespace(value="loaded")
+
+    engine = SimpleNamespace(update_weights_from_disk=DiskMethod())
+    adapter = SGLangRolloutAdapter(engine, lambda request: request)
+    fake_ray = SimpleNamespace(get=lambda ref: ref.value)
+    original = sys.modules.get("ray")
+    sys.modules["ray"] = fake_ray
+    try:
+        assert adapter.load_full_weights("/checkpoint", 7) == "loaded"
+    finally:
+        if original is None:
+            sys.modules.pop("ray", None)
+        else:
+            sys.modules["ray"] = original
+    assert calls == [("/checkpoint", "7")]
+    with pytest.raises(NotImplementedError, match="does not expose a safe disk LoRA loader"):
+        adapter.load_lora("/adapter", "session-name")
 
 
 def test_sglang_request_and_response_translation():

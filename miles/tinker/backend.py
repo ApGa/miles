@@ -36,10 +36,16 @@ class FakeBackend(BackendProtocol):
             self.models[model_id] = {"base_model": base_model, "lora_config": lora_config, "step": 0, "gradients": 0}
         return {"model_id": model_id, "type": "create_model"}
 
-    def restore_model(self, model_id: str, base_model: str, lora_config: dict[str, Any] | None) -> None:
+    def restore_model(
+        self,
+        model_id: str,
+        base_model: str,
+        lora_config: dict[str, Any] | None,
+        weight_version: int = 0,
+    ) -> None:
         self._record("restore_model", model_id)
         with self._lock:
-            self.models.setdefault(model_id, {"base_model": base_model, "lora_config": lora_config, "step": 0, "gradients": 0})
+            self.models.setdefault(model_id, {"base_model": base_model, "lora_config": lora_config, "step": weight_version, "gradients": 0})
 
     def forward(self, model_id: str, payload: dict[str, Any], *, backward: bool) -> dict[str, Any]:
         self._record("forward_backward" if backward else "forward", model_id)

@@ -7,7 +7,7 @@ import threading
 from typing import Any
 
 from .checkpoints import CheckpointMetadataStore, checkpoint_uri
-from .types import BackendProtocol, Operation, OperationKind
+from .types import BackendProtocol, ModelUnrecoverableError, Operation, OperationKind
 
 
 class Scheduler:
@@ -21,10 +21,24 @@ class Scheduler:
         self._closed = False
 
     def recover(self) -> None:
+        unrecoverable: dict[str, str] = {}
         for model in self.store.ready_models():
-            self.backend.restore_model(model["model_id"], model["base_model"], model["lora_config"])
+            model_id = model["model_id"]
+            try:
+                self.backend.restore_model(
+                    model_id,
+                    model["base_model"],
+                    model["lora_config"],
+                    int(model.get("weight_version") or 0),
+                )
+            except ModelUnrecoverableError as exc:
+                unrecoverable[model_id] = str(exc)
+                self.store.update_model_status(model_id, "unrecoverable")
         for operation in self.store.recover_operations():
-            self.submit(operation)
+            if operation.model_id in unrecoverable:
+                self.store.fail(operation.future_id, unrecoverable[operation.model_id])
+            else:
+                self.submit(operation)
 
     def submit(self, operation: Operation) -> None:
         key = operation.model_id or "__sampling__"

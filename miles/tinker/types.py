@@ -26,6 +26,10 @@ class OperationKind(StrEnum):
     UNLOAD_MODEL = "unload_model"
 
 
+class ModelUnrecoverableError(RuntimeError):
+    """A persisted model has no completed optimizer checkpoint to restore."""
+
+
 class FutureStatus(StrEnum):
     PENDING = "pending"
     RUNNING = "running"
@@ -105,7 +109,13 @@ class BackendProtocol(Protocol):
     """The deliberately small CPU/GPU boundary. Implementations own model state."""
 
     def create_model(self, model_id: str, base_model: str, lora_config: dict[str, Any] | None) -> dict[str, Any]: ...
-    def restore_model(self, model_id: str, base_model: str, lora_config: dict[str, Any] | None) -> None: ...
+    def restore_model(
+        self,
+        model_id: str,
+        base_model: str,
+        lora_config: dict[str, Any] | None,
+        weight_version: int = 0,
+    ) -> None: ...
     def forward(self, model_id: str, payload: dict[str, Any], *, backward: bool) -> dict[str, Any]: ...
     def optim_step(self, model_id: str, adam_params: dict[str, Any]) -> dict[str, Any]: ...
     def save(self, model_id: str, checkpoint_id: str, *, for_sampler: bool) -> None: ...

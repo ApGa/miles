@@ -17,7 +17,10 @@ from miles.ray.train.service_protocol import (
     TrainerServiceProtocol,
     raise_fsdp_sampler_export_not_implemented,
 )
+from miles.tinker.checkpoints import CheckpointMetadataStore
 from miles.tinker.miles_backend import MilesBackend
+from miles.tinker.scheduler import Scheduler
+from miles.tinker.store import Store
 from miles.utils.argparse_utils import inplace_modify_args
 
 
@@ -127,6 +130,62 @@ def test_backward_failure_discards_and_optimizer_failure_is_not_retried(tmp_path
         bridge.optim_step("m", {})
     assert failed_optim.calls.count("optim_step") == 1
     assert "m" not in bridge.pending
+
+
+def _persist_ready_model(store, model_id, version):
+    store.create_session("session", "principal", {"sdk_version": "test"})
+    store.create_model(
+        model_id,
+        "principal",
+        {"session_id": "session", "model_seq_id": 1, "base_model": "base", "lora_config": None},
+    )
+    store.update_model_status(model_id, "ready")
+    store.update_model_weight_version(model_id, version)
+
+
+def test_scheduler_restores_latest_completed_training_checkpoint_with_optimizer(tmp_path):
+    store = Store(f"sqlite:///{tmp_path / 'restore.db'}")
+    _persist_ready_model(store, "model", 3)
+    for checkpoint_id, version in (("older", 1), ("latest", 2)):
+        store.put_checkpoint("model", "principal", checkpoint_id, "training")
+        store.set_checkpoint_weight_version("model", checkpoint_id, "training", version)
+        store.set_checkpoint_status("model", checkpoint_id, "training", "completed")
+    trainer = MockTrainer()
+    bridge = MilesBackend(
+        trainer_factory=lambda **kwargs: trainer,
+        engine_factory=lambda base: Engine(),
+        checkpoint_root=tmp_path,
+        store=store,
+    )
+    scheduler = Scheduler(store, bridge, CheckpointMetadataStore(tmp_path / "metadata"))
+
+    scheduler.recover()
+
+    assert trainer.calls == ["restore"]
+    assert bridge.models["model"]["weight_version"] == 2
+    assert store.get_model("model")["weight_version"] == 2
+    scheduler.close()
+    store.close()
+
+
+def test_scheduler_marks_nonzero_model_without_checkpoint_unrecoverable(tmp_path):
+    store = Store(f"sqlite:///{tmp_path / 'unrecoverable.db'}")
+    _persist_ready_model(store, "model", 1)
+    trainer = MockTrainer()
+    bridge = MilesBackend(
+        trainer_factory=lambda **kwargs: trainer,
+        engine_factory=lambda base: Engine(),
+        checkpoint_root=tmp_path,
+        store=store,
+    )
+    scheduler = Scheduler(store, bridge, CheckpointMetadataStore(tmp_path / "metadata"))
+
+    scheduler.recover()
+
+    assert store.get_model("model")["status"] == "unrecoverable"
+    assert "model" not in bridge.models
+    scheduler.close()
+    store.close()
 
 
 def test_checkpoint_argument_overrides_restore_even_on_failure():
