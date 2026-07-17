@@ -107,7 +107,7 @@ python train.py \
     --n-samples-per-prompt 8
 ```
 
-For comprehensive guides on environment setup and custom reward functions, see the [Quick Start Guide](https://miles.radixark.com/docs/getting-started/quick-start).
+For comprehensive guides on environment setup and custom reward functions, see the [Quick Start Guide](https://miles.radixark.com/docs/getting-started/quick-start). To expose Miles through the pinned Tinker 0.22.3 client protocol, see the [Tinker-compatible service guide](docs/advanced/tinker-service.md).
 
 ---
 

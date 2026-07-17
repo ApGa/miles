@@ -205,7 +205,8 @@
        {
         "group": "Backends",
         "pages": [
-         "advanced/architecture-support"
+         "advanced/architecture-support",
+         "advanced/tinker-service"
         ],
         "expanded": false
        }

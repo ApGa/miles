@@ -1,0 +1,40 @@
+{
+  "by_capability": {
+    "DISTILL": 4,
+    "DPO": 1,
+    "LOGPROBS": 8,
+    "MM": 10,
+    "NONE": 3,
+    "RL": 17,
+    "RM": 1,
+    "SAMPLE": 30,
+    "SDFT": 3,
+    "SFT": 15
+  },
+  "by_family": {
+    "audio": 7,
+    "basic": 4,
+    "chat_sl": 4,
+    "code_rl": 1,
+    "distillation": 4,
+    "harbor_rl": 2,
+    "math_rl": 1,
+    "multiplayer_rl": 4,
+    "preference": 3,
+    "prompt_distillation": 2,
+    "rubric": 4,
+    "sdft": 3,
+    "search_tool": 2,
+    "true_thinking_score": 2,
+    "verifiers_rl": 2,
+    "vlm_classifier": 4
+  },
+  "cookbook_commit": "3e04119ce293a2b6ba5284e35267c9ba6d27c5da",
+  "entrypoints": 49,
+  "external_environment_contracts": 12,
+  "families": 16,
+  "open_checkpoint_entrypoints": 42,
+  "proprietary_or_closed_entrypoints": 7,
+  "schema_version": 1,
+  "syntax_pass": 49
+}

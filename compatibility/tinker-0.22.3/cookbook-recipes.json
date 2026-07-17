@@ -1,0 +1,1096 @@
+{
+  "cookbook_commit": "3e04119ce293a2b6ba5284e35267c9ba6d27c5da",
+  "coverage_policy": "Every open-checkpoint entrypoint must have an executable unchanged-code smoke test or an explicit external-environment contract test.",
+  "rows": [
+    {
+      "contract_only_dependencies": [
+        "Tinker service"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "model_info.DEFAULT_MODEL_NAME",
+      "entrypoint": "tinker_cookbook.recipes.sl_basic",
+      "external_environment_contract": false,
+      "family": "basic",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/sl_basic.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "model_info.DEFAULT_MODEL_NAME",
+      "entrypoint": "tinker_cookbook.recipes.rl_basic",
+      "external_environment_contract": false,
+      "family": "basic",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rl_basic.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Hugging Face dataset network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.sl_loop",
+      "external_environment_contract": false,
+      "family": "basic",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/sl_loop.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Hugging Face dataset network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.rl_loop",
+      "external_environment_contract": false,
+      "family": "basic",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rl_loop.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Hugging Face dataset network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.chat_sl.train",
+      "external_environment_contract": false,
+      "family": "chat_sl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/chat_sl/train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "selected recipe dependencies"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": null,
+      "entrypoint": "tinker_cookbook.recipes.chat_sl.sweep.cli",
+      "external_environment_contract": false,
+      "family": "chat_sl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/chat_sl/sweep/cli.py",
+      "role": "orchestration",
+      "smoke": "pytest -q tinker_cookbook/recipes/chat_sl/sweep/cli_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT",
+        "RL"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "W&B"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "open-model sweep grid",
+      "entrypoint": "tinker_cookbook.recipes.chat_sl.sweep.launch_all",
+      "external_environment_contract": false,
+      "family": "chat_sl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/chat_sl/sweep/launch_all.py",
+      "role": "orchestration",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "W&B API when fetching runs",
+        "matplotlib"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": null,
+      "entrypoint": "tinker_cookbook.recipes.chat_sl.sweep.analyze",
+      "external_environment_contract": false,
+      "family": "chat_sl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/chat_sl/sweep/analyze.py",
+      "role": "analysis",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "NONE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Hugging Face datasets",
+        "math-rl extra"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B",
+      "entrypoint": "tinker_cookbook.recipes.math_rl.train",
+      "external_environment_contract": false,
+      "family": "math_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/math_rl/train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Modal credentials for sandbox backend",
+        "LiveCodeBench data"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B",
+      "entrypoint": "tinker_cookbook.recipes.code_rl.train",
+      "external_environment_contract": true,
+      "family": "code_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/code_rl/train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Hugging Face datasets"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.preference.dpo.train",
+      "external_environment_contract": false,
+      "family": "preference",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/preference/dpo/train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "DPO"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Anthropic/hh-rlhf dataset network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.preference.rlhf.rlhf_pipeline",
+      "external_environment_contract": false,
+      "family": "preference",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/preference/rlhf/rlhf_pipeline.py",
+      "role": "orchestration",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT",
+        "RM",
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.preference.shorter.train",
+      "external_environment_contract": false,
+      "family": "preference",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/preference/shorter/train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "dataset network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.6-35B-A3B",
+      "entrypoint": "tinker_cookbook.recipes.prompt_distillation.create_data",
+      "external_environment_contract": false,
+      "family": "prompt_distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/prompt_distillation/create_data.py",
+      "role": "data",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "generated training data"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.6-35B-A3B",
+      "entrypoint": "tinker_cookbook.recipes.prompt_distillation.train",
+      "external_environment_contract": false,
+      "family": "prompt_distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/prompt_distillation/train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.multiplayer_rl.guess_number.train",
+      "external_environment_contract": false,
+      "family": "multiplayer_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/multiplayer_rl/guess_number/train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.multiplayer_rl.twenty_questions.train",
+      "external_environment_contract": false,
+      "family": "multiplayer_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/multiplayer_rl/twenty_questions/train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "textarena extra"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.multiplayer_rl.text_arena.train",
+      "external_environment_contract": false,
+      "family": "multiplayer_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/multiplayer_rl/text_arena/train.py",
+      "role": "train",
+      "smoke": "pytest -q tinker_cookbook/recipes/multiplayer_rl/text_arena/env_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "textarena extra"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.multiplayer_rl.text_arena.play",
+      "external_environment_contract": false,
+      "family": "multiplayer_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/multiplayer_rl/text_arena/play.py",
+      "role": "interactive",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "teacher-generated dataset"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.distillation.off_policy_reasoning",
+      "external_environment_contract": false,
+      "family": "distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/distillation/off_policy_reasoning.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT",
+        "DISTILL"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Hugging Face datasets"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.distillation.on_policy_distillation",
+      "external_environment_contract": false,
+      "family": "distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/distillation/on_policy_distillation.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "DISTILL",
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Hugging Face datasets"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B",
+      "entrypoint": "tinker_cookbook.recipes.distillation.on_policy_multi_teacher",
+      "external_environment_contract": false,
+      "family": "distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/distillation/on_policy_multi_teacher.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "DISTILL",
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Modal credentials",
+        "Harbor task cache"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "moonshotai/Kimi-K2.6",
+      "entrypoint": "tinker_cookbook.recipes.distillation.on_policy_distillation_harbor_multi_turn",
+      "external_environment_contract": true,
+      "family": "distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/distillation/on_policy_distillation_harbor_multi_turn.py",
+      "role": "train",
+      "smoke": "pytest -q tinker_cookbook/recipes/distillation/harbor_multiturn_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "DISTILL",
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "contract_only_dependencies": [],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": null,
+      "entrypoint": "tinker_cookbook.recipes.rubric.generate_data",
+      "external_environment_contract": false,
+      "family": "rubric",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rubric/generate_data.py",
+      "role": "data",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "NONE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Prometheus dataset network for that mode"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "configurable policy and grader",
+      "entrypoint": "tinker_cookbook.recipes.rubric.debug_env",
+      "external_environment_contract": false,
+      "family": "rubric",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rubric/debug_env.py",
+      "role": "eval",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "grader sampling",
+        "dataset network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B",
+      "entrypoint": "tinker_cookbook.recipes.rubric.train",
+      "external_environment_contract": false,
+      "family": "rubric",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rubric/train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "prometheus-eval/Feedback-Collection"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-9B",
+      "entrypoint": "tinker_cookbook.recipes.rubric.prometheus_experimental",
+      "external_environment_contract": false,
+      "family": "rubric",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rubric/prometheus_experimental.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "verifiers==0.1.9",
+        "OpenAI compatibility types"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.verifiers_rl.train",
+      "external_environment_contract": false,
+      "family": "verifiers_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/verifiers_rl/train.py",
+      "role": "train",
+      "smoke": "pytest -q tinker_cookbook/recipes/verifiers_rl/verifiers_pickle_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "verifiers==0.1.9",
+        "OpenAI compatibility types"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "configurable",
+      "entrypoint": "tinker_cookbook.recipes.verifiers_rl.evaluate",
+      "external_environment_contract": false,
+      "family": "verifiers_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/verifiers_rl/evaluate.py",
+      "role": "eval",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "image dataset network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-397B-A17B",
+      "entrypoint": "tinker_cookbook.recipes.vlm_classifier.train",
+      "external_environment_contract": false,
+      "family": "vlm_classifier",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/vlm_classifier/train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT",
+        "MM"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "image dataset network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "checkpoint argument",
+      "entrypoint": "tinker_cookbook.recipes.vlm_classifier.eval",
+      "external_environment_contract": false,
+      "family": "vlm_classifier",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/vlm_classifier/eval.py",
+      "role": "eval",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SAMPLE",
+        "MM"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "image dataset network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-397B-A17B",
+      "entrypoint": "tinker_cookbook.recipes.vlm_classifier.sweep",
+      "external_environment_contract": false,
+      "family": "vlm_classifier",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/vlm_classifier/sweep.py",
+      "role": "orchestration",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT",
+        "MM"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "image dataset network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-397B-A17B",
+      "entrypoint": "tinker_cookbook.recipes.vlm_classifier.eval_sweep",
+      "external_environment_contract": false,
+      "family": "vlm_classifier",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/vlm_classifier/eval_sweep.py",
+      "role": "eval",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SAMPLE",
+        "MM"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "proprietary Inkling checkpoint",
+        "Tinker service",
+        "tml-renderers",
+        "audio extra",
+        "LibriSpeech network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.asr.sl_train",
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/asr/sl_train.py",
+      "role": "train",
+      "smoke": "pytest -q tinker_cookbook/recipes/audio/asr/env_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT",
+        "MM"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "proprietary Inkling checkpoint",
+        "Tinker service",
+        "tml-renderers",
+        "audio extra",
+        "LibriSpeech network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.asr.rl_train",
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/asr/rl_train.py",
+      "role": "train",
+      "smoke": "pytest -q tinker_cookbook/recipes/audio/asr/env_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE",
+        "MM"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Expresso dataset access",
+        "soundfile/ffmpeg"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": null,
+      "entrypoint": "tinker_cookbook.recipes.audio.emotion.prepare_data",
+      "external_environment_contract": false,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/emotion/prepare_data.py",
+      "role": "data",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "NONE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "proprietary Inkling checkpoint",
+        "Tinker service",
+        "tml-renderers",
+        "audio extra"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.emotion.sl_train",
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/emotion/sl_train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT",
+        "MM"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "proprietary Inkling checkpoint",
+        "Tinker service",
+        "tml-renderers",
+        "audio extra"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.emotion.rl_train",
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/emotion/rl_train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE",
+        "MM"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "proprietary Inkling checkpoint",
+        "Tinker service",
+        "tml-renderers",
+        "audio extra"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.emotion.evaluate",
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/emotion/evaluate.py",
+      "role": "eval",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SAMPLE",
+        "MM"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "proprietary Inkling checkpoint",
+        "Tinker service",
+        "tml-renderers",
+        "audio extra",
+        "EkaCare dataset"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.medical_asr.train",
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/medical_asr/train.py",
+      "role": "train",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT",
+        "MM"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Modal credentials",
+        "Harbor/Terminal-Bench task cache"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "moonshotai/Kimi-K2.6",
+      "entrypoint": "tinker_cookbook.recipes.harbor_rl.scripts.train_terminal_bench",
+      "external_environment_contract": true,
+      "family": "harbor_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/harbor_rl/scripts/train_terminal_bench.py",
+      "role": "train",
+      "smoke": "pytest -q tinker_cookbook/recipes/harbor_rl/harbor_tools_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Modal credentials",
+        "Harbor task cache"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "moonshotai/Kimi-K2.6",
+      "entrypoint": "tinker_cookbook.recipes.harbor_rl.scripts.eval_harbor_rl",
+      "external_environment_contract": true,
+      "family": "harbor_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/harbor_rl/scripts/eval_harbor_rl.py",
+      "role": "eval",
+      "smoke": "pytest -q tinker_cookbook/recipes/harbor_rl/harbor_tools_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Hugging Face datasets"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3-8B",
+      "entrypoint": "tinker_cookbook.recipes.sdft.train",
+      "external_environment_contract": false,
+      "family": "sdft",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/sdft/train.py",
+      "role": "train",
+      "smoke": "pytest -q tinker_cookbook/recipes/sdft/sdft_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SDFT",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Hugging Face datasets"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "sdft.MODEL_NAME",
+      "entrypoint": "tinker_cookbook.recipes.sdft.run_continual_learning",
+      "external_environment_contract": false,
+      "family": "sdft",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/sdft/run_continual_learning.py",
+      "role": "orchestration",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT",
+        "SDFT",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Hugging Face datasets"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3-8B",
+      "entrypoint": "tinker_cookbook.recipes.sdft.benchmark",
+      "external_environment_contract": false,
+      "family": "sdft",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/sdft/benchmark.py",
+      "role": "orchestration",
+      "smoke": "compile",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SFT",
+        "SDFT",
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "openai/gsm8k dataset network"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.true_thinking_score.analyze",
+      "external_environment_contract": false,
+      "family": "true_thinking_score",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/true_thinking_score/analyze.py",
+      "role": "analysis",
+      "smoke": "pytest -q tinker_cookbook/recipes/true_thinking_score/tts_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.true_thinking_score.run_small_experiment",
+      "external_environment_contract": false,
+      "family": "true_thinking_score",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/true_thinking_score/run_small_experiment.py",
+      "role": "analysis",
+      "smoke": "pytest -q tinker_cookbook/recipes/true_thinking_score/tts_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Google Gemini embedding API",
+        "ChromaDB",
+        "Search-R1/Wikipedia data"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.search_tool.train",
+      "external_environment_contract": true,
+      "family": "search_tool",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/search_tool/train.py",
+      "role": "train",
+      "smoke": "pytest -q tinker_cookbook/recipes/search_tool/chroma_pickle_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "contract_only_dependencies": [
+        "Tinker service",
+        "Google Gemini embedding API",
+        "ChromaDB",
+        "Search-R1/Wikipedia data"
+      ],
+      "coverage_evidence": null,
+      "coverage_status": "planned",
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.search_tool.offline_eval",
+      "external_environment_contract": true,
+      "family": "search_tool",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/search_tool/offline_eval.py",
+      "role": "eval",
+      "smoke": "pytest -q tinker_cookbook/recipes/search_tool/chroma_pickle_test.py",
+      "source_exists": true,
+      "syntax_status": "pass",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    }
+  ],
+  "schema_version": 1
+}

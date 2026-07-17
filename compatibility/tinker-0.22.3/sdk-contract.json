@@ -1,0 +1,4910 @@
+{
+  "api_route_literals": [
+    {
+      "expression": "\"\"\"Exchange the current credential for a JWT via /api/v1/auth/token.\"\"\"",
+      "line": 100,
+      "source": "tinker/lib/_jwt_auth.py"
+    },
+    {
+      "expression": "\"\"\"Call /api/v1/client/config and return server feature flags.\n\n        Creates a one-off connection pool with the given auth, pinned to\n        httpx's default transport (no pyqwest) so the kill-switch in\n        ClientConfigResponse.use_pyqwest_transport is always reachable, even\n        if pyqwest itself is broken. Retries transient failures via\n        execute_with_retries.\n        \"\"\"",
+      "line": 441,
+      "source": "tinker/lib/internal_client_holder.py"
+    },
+    {
+      "expression": "\"/api/v1/audit\"",
+      "line": 481,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "f\"/api/v1/training_runs/{training_run_id}\"",
+      "line": 75,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "\"/api/v1/weights_info\"",
+      "line": 180,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "\"/api/v1/training_runs\"",
+      "line": 207,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "f\"/api/v1/training_runs/{training_run_id}/checkpoints/{checkpoint_id}\"",
+      "line": 385,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "f\"/api/v1/training_runs/{training_run_id}/checkpoints/{checkpoint_id}/publish\"",
+      "line": 528,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "f\"/api/v1/training_runs/{training_run_id}/checkpoints/{checkpoint_id}/publish\"",
+      "line": 585,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "f\"/api/v1/training_runs/{training_run_id}/checkpoints/{checkpoint_id}/ttl\"",
+      "line": 642,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "\"/api/v1/checkpoints\"",
+      "line": 706,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "f\"/api/v1/sessions/{session_id}\"",
+      "line": 766,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "\"/api/v1/sessions\"",
+      "line": 823,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "f\"/api/v1/sessions/{session_id}/project\"",
+      "line": 887,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "f\"/api/v1/samplers/{sampler_id}\"",
+      "line": 958,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "/api/v1/training_runs/",
+      "line": 75,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "/api/v1/training_runs/",
+      "line": 385,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "/api/v1/training_runs/",
+      "line": 528,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "/api/v1/training_runs/",
+      "line": 585,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "/api/v1/training_runs/",
+      "line": 642,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "/api/v1/sessions/",
+      "line": 766,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "/api/v1/sessions/",
+      "line": 887,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "/api/v1/samplers/",
+      "line": 958,
+      "source": "tinker/lib/public_interfaces/rest_client.py"
+    },
+    {
+      "expression": "f\"/api/v1/samplers/{self._sampling_session_id}\"",
+      "line": 429,
+      "source": "tinker/lib/public_interfaces/sampling_client.py"
+    },
+    {
+      "expression": "/api/v1/samplers/",
+      "line": 429,
+      "source": "tinker/lib/public_interfaces/sampling_client.py"
+    },
+    {
+      "expression": "\"/api/v1/retrieve_future\"",
+      "line": 75,
+      "source": "tinker/resources/futures.py"
+    },
+    {
+      "expression": "\"/api/v1/create_model\"",
+      "line": 62,
+      "source": "tinker/resources/models.py"
+    },
+    {
+      "expression": "\"/api/v1/get_info\"",
+      "line": 108,
+      "source": "tinker/resources/models.py"
+    },
+    {
+      "expression": "\"/api/v1/unload_model\"",
+      "line": 161,
+      "source": "tinker/resources/models.py"
+    },
+    {
+      "expression": "\"/api/v1/asample\"",
+      "line": 58,
+      "source": "tinker/resources/sampling.py"
+    },
+    {
+      "expression": "\"/api/v1/get_server_capabilities\"",
+      "line": 37,
+      "source": "tinker/resources/service.py"
+    },
+    {
+      "expression": "\"/api/v1/healthz\"",
+      "line": 59,
+      "source": "tinker/resources/service.py"
+    },
+    {
+      "expression": "\"/api/v1/auth/token\"",
+      "line": 89,
+      "source": "tinker/resources/service.py"
+    },
+    {
+      "expression": "\"/api/v1/client/config\"",
+      "line": 106,
+      "source": "tinker/resources/service.py"
+    },
+    {
+      "expression": "\"/api/v1/create_session\"",
+      "line": 157,
+      "source": "tinker/resources/service.py"
+    },
+    {
+      "expression": "\"/api/v1/session_heartbeat\"",
+      "line": 201,
+      "source": "tinker/resources/service.py"
+    },
+    {
+      "expression": "\"/api/v1/create_sampling_session\"",
+      "line": 243,
+      "source": "tinker/resources/service.py"
+    },
+    {
+      "expression": "\"/api/v1/telemetry\"",
+      "line": 69,
+      "source": "tinker/resources/telemetry.py"
+    },
+    {
+      "expression": "\"\"\"\n        Performs a forward and backward pass through the model\n\n        Args:\n          request: The forward backward request containing input data, model_id, and seq_id\n\n          forward_only: When true, only the forward pass runs (no backward / gradient\n            accumulation). Honored only on the proto path (proto_write_fwdbwd=true);\n            silently ignored on the JSON path because the server's Pydantic surface\n            hardcodes forward_only=False for /api/v1/forward_backward.\n\n          extra_headers: Send extra headers\n\n          extra_query: Add additional query parameters to the request\n\n          extra_body: Add additional JSON properties to the request\n\n          timeout: Override the client-level default timeout for this request, in seconds\n\n          idempotency_key: Specify a custom idempotency key for this request\n        \"\"\"",
+      "line": 90,
+      "source": "tinker/resources/training.py"
+    },
+    {
+      "expression": "\"/api/v1/forward\"",
+      "line": 65,
+      "source": "tinker/resources/training.py"
+    },
+    {
+      "expression": "\"/api/v1/forward_backward\"",
+      "line": 139,
+      "source": "tinker/resources/training.py"
+    },
+    {
+      "expression": "\"/api/v1/optim_step\"",
+      "line": 185,
+      "source": "tinker/resources/training.py"
+    },
+    {
+      "expression": "\"/api/v1/load_weights\"",
+      "line": 64,
+      "source": "tinker/resources/weights.py"
+    },
+    {
+      "expression": "\"/api/v1/save_weights\"",
+      "line": 110,
+      "source": "tinker/resources/weights.py"
+    },
+    {
+      "expression": "\"/api/v1/save_weights_for_sampler\"",
+      "line": 156,
+      "source": "tinker/resources/weights.py"
+    },
+    {
+      "expression": "f\"/api/v1/training_runs/{model_id}/checkpoints\"",
+      "line": 190,
+      "source": "tinker/resources/weights.py"
+    },
+    {
+      "expression": "f\"/api/v1/training_runs/{model_id}/checkpoints/{checkpoint_id}\"",
+      "line": 221,
+      "source": "tinker/resources/weights.py"
+    },
+    {
+      "expression": "/api/v1/training_runs/",
+      "line": 190,
+      "source": "tinker/resources/weights.py"
+    },
+    {
+      "expression": "/api/v1/training_runs/",
+      "line": 221,
+      "source": "tinker/resources/weights.py"
+    },
+    {
+      "expression": "f\"/api/v1/training_runs/{model_id}/checkpoints/{checkpoint_id}/archive\"",
+      "line": 285,
+      "source": "tinker/resources/weights.py"
+    },
+    {
+      "expression": "/api/v1/training_runs/",
+      "line": 285,
+      "source": "tinker/resources/weights.py"
+    },
+    {
+      "expression": "\"\"\"When true (and proto_write_fwdbwd is also true), TrainingClient.forward()\n    routes through /api/v1/forward_backward with forward_only=True on the proto\n    instead of /api/v1/forward. Ignored when proto_write_fwdbwd\n    is false (the JSON /forward path remains).\"\"\"",
+      "line": 30,
+      "source": "tinker/types/client_config_response.py"
+    }
+  ],
+  "http_routes": [
+    {
+      "http_method": "POST",
+      "operation": "auth_token",
+      "path": "/api/v1/auth/token",
+      "resource_module": "tinker.resources.service",
+      "response_model": "AuthTokenResponse",
+      "signature": "(self, *, extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'AuthTokenResponse'",
+      "source_line": 88
+    },
+    {
+      "http_method": "POST",
+      "operation": "client_config",
+      "path": "/api/v1/client/config",
+      "resource_module": "tinker.resources.service",
+      "response_model": "ClientConfigResponse",
+      "signature": "(self, *, request: 'ClientConfigRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN) -> 'ClientConfigResponse'",
+      "source_line": 105
+    },
+    {
+      "http_method": "POST",
+      "operation": "create_sampling_session",
+      "path": "/api/v1/create_sampling_session",
+      "resource_module": "tinker.resources.service",
+      "response_model": "CreateSamplingSessionResponse",
+      "signature": "(self, *, request: 'CreateSamplingSessionRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'CreateSamplingSessionResponse'",
+      "source_line": 242
+    },
+    {
+      "http_method": "POST",
+      "operation": "create_session",
+      "path": "/api/v1/create_session",
+      "resource_module": "tinker.resources.service",
+      "response_model": "CreateSessionResponse",
+      "signature": "(self, *, request: 'CreateSessionRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'CreateSessionResponse'",
+      "source_line": 156
+    },
+    {
+      "http_method": "GET",
+      "operation": "get_server_capabilities",
+      "path": "/api/v1/get_server_capabilities",
+      "resource_module": "tinker.resources.service",
+      "response_model": "GetServerCapabilitiesResponse",
+      "signature": "(self, *, extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN) -> 'GetServerCapabilitiesResponse'",
+      "source_line": 36
+    },
+    {
+      "http_method": "GET",
+      "operation": "health_check",
+      "path": "/api/v1/healthz",
+      "resource_module": "tinker.resources.service",
+      "response_model": "HealthResponse",
+      "signature": "(self, *, extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN) -> 'HealthResponse'",
+      "source_line": 58
+    },
+    {
+      "http_method": "POST",
+      "operation": "session_heartbeat",
+      "path": "/api/v1/session_heartbeat",
+      "resource_module": "tinker.resources.service",
+      "response_model": "SessionHeartbeatResponse",
+      "signature": "(self, *, session_id: 'str', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'SessionHeartbeatResponse'",
+      "source_line": 200
+    },
+    {
+      "http_method": "POST",
+      "operation": "forward",
+      "path": "/api/v1/forward",
+      "resource_module": "tinker.resources.training",
+      "response_model": "UntypedAPIFuture",
+      "signature": "(self, *, request: 'ForwardRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'UntypedAPIFuture'",
+      "source_line": 64
+    },
+    {
+      "http_method": "POST",
+      "operation": "forward_backward",
+      "path": "/api/v1/forward_backward",
+      "resource_module": "tinker.resources.training",
+      "response_model": "UntypedAPIFuture",
+      "signature": "(self, *, request: 'ForwardBackwardRequest', forward_only: 'bool' = False, extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'UntypedAPIFuture'",
+      "source_line": 138
+    },
+    {
+      "http_method": "POST",
+      "operation": "optim_step",
+      "path": "/api/v1/optim_step",
+      "resource_module": "tinker.resources.training",
+      "response_model": "UntypedAPIFuture",
+      "signature": "(self, *, request: 'OptimStepRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'UntypedAPIFuture'",
+      "source_line": 184
+    },
+    {
+      "http_method": "POST",
+      "operation": "asample",
+      "path": "/api/v1/asample",
+      "resource_module": "tinker.resources.sampling",
+      "response_model": "UntypedAPIFuture",
+      "signature": "(self, *, request: 'SampleRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'UntypedAPIFuture'",
+      "source_line": 57
+    },
+    {
+      "http_method": "POST",
+      "operation": "retrieve",
+      "path": "/api/v1/retrieve_future",
+      "resource_module": "tinker.resources.futures",
+      "response_model": "cast(Any, FutureRetrieveResponse)",
+      "signature": "(self, *, request: 'FutureRetrieveRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'FutureRetrieveResponse'",
+      "source_line": 74
+    },
+    {
+      "http_method": "POST",
+      "operation": "load",
+      "path": "/api/v1/load_weights",
+      "resource_module": "tinker.resources.weights",
+      "response_model": "UntypedAPIFuture",
+      "signature": "(self, *, request: 'LoadWeightsRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'UntypedAPIFuture'",
+      "source_line": 63
+    },
+    {
+      "http_method": "POST",
+      "operation": "save",
+      "path": "/api/v1/save_weights",
+      "resource_module": "tinker.resources.weights",
+      "response_model": "UntypedAPIFuture",
+      "signature": "(self, *, request: 'SaveWeightsRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'UntypedAPIFuture'",
+      "source_line": 109
+    },
+    {
+      "http_method": "POST",
+      "operation": "save_for_sampler",
+      "path": "/api/v1/save_weights_for_sampler",
+      "resource_module": "tinker.resources.weights",
+      "response_model": "UntypedAPIFuture",
+      "signature": "(self, *, request: 'SaveWeightsForSamplerRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'UntypedAPIFuture'",
+      "source_line": 155
+    },
+    {
+      "http_method": "GET",
+      "operation": "list",
+      "path": "f'/api/v1/training_runs/{model_id}/checkpoints'",
+      "resource_module": "tinker.resources.weights",
+      "response_model": "CheckpointsListResponse",
+      "signature": "(self, model_id: 'ModelID', *, extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN) -> 'CheckpointsListResponse'",
+      "source_line": 189
+    },
+    {
+      "http_method": "DELETE",
+      "operation": "delete_checkpoint",
+      "path": "f'/api/v1/training_runs/{model_id}/checkpoints/{checkpoint_id}'",
+      "resource_module": "tinker.resources.weights",
+      "response_model": "NoneType",
+      "signature": "(self, *, model_id: 'ModelID', checkpoint_id: 'str', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN) -> 'None'",
+      "source_line": 220
+    },
+    {
+      "http_method": "GET",
+      "operation": "get_checkpoint_archive_url",
+      "path": "f'/api/v1/training_runs/{model_id}/checkpoints/{checkpoint_id}/archive'",
+      "resource_module": "tinker.resources.weights",
+      "response_model": "object",
+      "signature": "(self, *, model_id: 'ModelID', checkpoint_id: 'str', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, max_retries: 'int' = 6) -> 'CheckpointArchiveUrlResponse'",
+      "source_line": 284
+    },
+    {
+      "http_method": "POST",
+      "operation": "create",
+      "path": "/api/v1/create_model",
+      "resource_module": "tinker.resources.models",
+      "response_model": "UntypedAPIFuture",
+      "signature": "(self, *, request: 'CreateModelRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'UntypedAPIFuture'",
+      "source_line": 61
+    },
+    {
+      "http_method": "POST",
+      "operation": "get_info",
+      "path": "/api/v1/get_info",
+      "resource_module": "tinker.resources.models",
+      "response_model": "GetInfoResponse",
+      "signature": "(self, *, request: 'GetInfoRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'GetInfoResponse'",
+      "source_line": 107
+    },
+    {
+      "http_method": "POST",
+      "operation": "unload",
+      "path": "/api/v1/unload_model",
+      "resource_module": "tinker.resources.models",
+      "response_model": "UntypedAPIFuture",
+      "signature": "(self, *, request: 'UnloadModelRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'UntypedAPIFuture'",
+      "source_line": 160
+    },
+    {
+      "http_method": "POST",
+      "operation": "send",
+      "path": "/api/v1/telemetry",
+      "resource_module": "tinker.resources.telemetry",
+      "response_model": "TelemetryResponse",
+      "signature": "(self, *, request: 'TelemetrySendRequest', extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx.Timeout | None | NotGiven' = NOT_GIVEN, idempotency_key: 'str | None' = None, max_retries: 'int | NotGiven' = NOT_GIVEN) -> 'TelemetryResponse'",
+      "source_line": 68
+    }
+  ],
+  "public_clients": {
+    "RestClient": {
+      "methods": {
+        "assign_session_project": "(self, session_id: 'str', project_id: 'str') -> 'ConcurrentFuture[None]'",
+        "assign_session_project_async": "(self, session_id: 'str', project_id: 'str') -> 'None'",
+        "delete_checkpoint": "(self, training_run_id: 'types.ModelID', checkpoint_id: 'str') -> 'ConcurrentFuture[None]'",
+        "delete_checkpoint_async": "(self, training_run_id: 'types.ModelID', checkpoint_id: 'str') -> 'None'",
+        "delete_checkpoint_from_tinker_path": "(self, tinker_path: 'str') -> 'ConcurrentFuture[None]'",
+        "delete_checkpoint_from_tinker_path_async": "(self, tinker_path: 'str') -> 'None'",
+        "get_audit_log": "(self, event_type: \"Literal['all', 'checkpoints']\" = 'all', day: 'date | None' = None) -> 'ConcurrentFuture[types.AuditLogResponse]'",
+        "get_audit_log_async": "(self, event_type: \"Literal['all', 'checkpoints']\" = 'all', day: 'date | None' = None) -> 'types.AuditLogResponse'",
+        "get_checkpoint_archive_url": "(self, training_run_id: 'types.ModelID', checkpoint_id: 'str') -> 'ConcurrentFuture[types.CheckpointArchiveUrlResponse]'",
+        "get_checkpoint_archive_url_async": "(self, training_run_id: 'types.ModelID', checkpoint_id: 'str') -> 'types.CheckpointArchiveUrlResponse'",
+        "get_checkpoint_archive_url_from_tinker_path": "(self, tinker_path: 'str') -> 'ConcurrentFuture[types.CheckpointArchiveUrlResponse]'",
+        "get_checkpoint_archive_url_from_tinker_path_async": "(self, tinker_path: 'str') -> 'types.CheckpointArchiveUrlResponse'",
+        "get_sampler": "(self, sampler_id: 'str') -> 'APIFuture[types.GetSamplerResponse]'",
+        "get_sampler_async": "(self, sampler_id: 'str') -> 'types.GetSamplerResponse'",
+        "get_session": "(self, session_id: 'str', access_scope: \"Literal['owned', 'accessible']\" = 'owned') -> 'ConcurrentFuture[types.GetSessionResponse]'",
+        "get_session_async": "(self, session_id: 'str', access_scope: \"Literal['owned', 'accessible']\" = 'owned') -> 'types.GetSessionResponse'",
+        "get_telemetry": "(self) -> 'Telemetry | None'",
+        "get_training_run": "(self, training_run_id: 'types.ModelID', access_scope: \"Literal['owned', 'accessible']\" = 'owned') -> 'ConcurrentFuture[types.TrainingRun]'",
+        "get_training_run_async": "(self, training_run_id: 'types.ModelID', access_scope: \"Literal['owned', 'accessible']\" = 'owned') -> 'types.TrainingRun'",
+        "get_training_run_by_tinker_path": "(self, tinker_path: 'str', access_scope: \"Literal['owned', 'accessible']\" = 'owned') -> 'ConcurrentFuture[types.TrainingRun]'",
+        "get_training_run_by_tinker_path_async": "(self, tinker_path: 'str', access_scope: \"Literal['owned', 'accessible']\" = 'owned') -> 'types.TrainingRun'",
+        "get_weights_info_by_tinker_path": "(self, tinker_path: 'str') -> 'APIFuture[types.WeightsInfoResponse]'",
+        "list_checkpoints": "(self, training_run_id: 'types.ModelID') -> 'ConcurrentFuture[types.CheckpointsListResponse]'",
+        "list_checkpoints_async": "(self, training_run_id: 'types.ModelID') -> 'types.CheckpointsListResponse'",
+        "list_sessions": "(self, limit: 'int' = 20, offset: 'int' = 0, access_scope: \"Literal['owned', 'accessible']\" = 'owned') -> 'ConcurrentFuture[types.ListSessionsResponse]'",
+        "list_sessions_async": "(self, limit: 'int' = 20, offset: 'int' = 0, access_scope: \"Literal['owned', 'accessible']\" = 'owned') -> 'types.ListSessionsResponse'",
+        "list_training_runs": "(self, limit: 'int' = 20, offset: 'int' = 0, access_scope: \"Literal['owned', 'accessible']\" = 'owned') -> 'ConcurrentFuture[types.TrainingRunsResponse]'",
+        "list_training_runs_async": "(self, limit: 'int' = 20, offset: 'int' = 0, access_scope: \"Literal['owned', 'accessible']\" = 'owned') -> 'types.TrainingRunsResponse'",
+        "list_user_checkpoints": "(self, limit: 'int' = 100, offset: 'int' = 0) -> 'ConcurrentFuture[types.CheckpointsListResponse]'",
+        "list_user_checkpoints_async": "(self, limit: 'int' = 100, offset: 'int' = 0) -> 'types.CheckpointsListResponse'",
+        "publish_checkpoint_from_tinker_path": "(self, tinker_path: 'str') -> 'ConcurrentFuture[None]'",
+        "publish_checkpoint_from_tinker_path_async": "(self, tinker_path: 'str') -> 'None'",
+        "set_checkpoint_ttl_from_tinker_path": "(self, tinker_path: 'str', ttl_seconds: 'int | None') -> 'ConcurrentFuture[None]'",
+        "set_checkpoint_ttl_from_tinker_path_async": "(self, tinker_path: 'str', ttl_seconds: 'int | None') -> 'None'",
+        "unpublish_checkpoint_from_tinker_path": "(self, tinker_path: 'str') -> 'ConcurrentFuture[None]'",
+        "unpublish_checkpoint_from_tinker_path_async": "(self, tinker_path: 'str') -> 'None'"
+      },
+      "module": "tinker.lib.public_interfaces.rest_client"
+    },
+    "SamplingClient": {
+      "methods": {
+        "compute_logprobs": "(self, prompt: 'types.ModelInput') -> 'ConcurrentFuture[list[float | None]]'",
+        "compute_logprobs_async": "(self, prompt: 'types.ModelInput') -> 'list[float | None]'",
+        "create": "(holder: 'InternalClientHolder', *, model_path: 'str | None' = None, base_model: 'str | None' = None, sampling_session_id: 'str | None' = None, retry_config: 'RetryConfig | None' = None) -> 'APIFuture[SamplingClient]'",
+        "get_base_model": "(self) -> 'str'",
+        "get_base_model_async": "(self) -> 'str'",
+        "get_telemetry": "(self) -> 'Telemetry | None'",
+        "get_tokenizer": "(self) -> 'PreTrainedTokenizer'",
+        "on_queue_state_change": "(self, queue_state: 'QueueState', queue_state_reason: 'str | None') -> 'None'",
+        "sample": "(self, prompt: 'types.ModelInput', num_samples: 'int', sampling_params: 'types.SamplingParams', include_prompt_logprobs: 'bool' = False, topk_prompt_logprobs: 'int' = 0) -> 'ConcurrentFuture[types.SampleResponse]'",
+        "sample_async": "(self, prompt: 'types.ModelInput', num_samples: 'int', sampling_params: 'types.SamplingParams', include_prompt_logprobs: 'bool' = False, topk_prompt_logprobs: 'int' = 0) -> 'types.SampleResponse'"
+      },
+      "module": "tinker.lib.public_interfaces.sampling_client"
+    },
+    "ServiceClient": {
+      "methods": {
+        "create_lora_training_client": "(self, base_model: 'str', rank: 'int' = 32, seed: 'int | None' = None, train_mlp: 'bool' = True, train_attn: 'bool' = True, train_unembed: 'bool' = True, user_metadata: 'dict[str, str] | None' = None) -> 'TrainingClient'",
+        "create_lora_training_client_async": "(self, base_model: 'str', rank: 'int' = 32, seed: 'int | None' = None, train_mlp: 'bool' = True, train_attn: 'bool' = True, train_unembed: 'bool' = True, user_metadata: 'dict[str, str] | None' = None) -> 'TrainingClient'",
+        "create_rest_client": "(self) -> 'RestClient'",
+        "create_sampling_client": "(self, model_path: 'str | None' = None, base_model: 'str | None' = None, retry_config: 'RetryConfig | None' = None) -> 'SamplingClient'",
+        "create_sampling_client_async": "(self, model_path: 'str | None' = None, base_model: 'str | None' = None, retry_config: 'RetryConfig | None' = None) -> 'SamplingClient'",
+        "create_training_client_from_state": "(self, path: 'str', user_metadata: 'dict[str, str] | None' = None, weights_access_token: 'str | None' = None) -> 'TrainingClient'",
+        "create_training_client_from_state_async": "(self, path: 'str', user_metadata: 'dict[str, str] | None' = None, weights_access_token: 'str | None' = None) -> 'TrainingClient'",
+        "create_training_client_from_state_with_optimizer": "(self, path: 'str', user_metadata: 'dict[str, str] | None' = None, weights_access_token: 'str | None' = None) -> 'TrainingClient'",
+        "create_training_client_from_state_with_optimizer_async": "(self, path: 'str', user_metadata: 'dict[str, str] | None' = None, weights_access_token: 'str | None' = None) -> 'TrainingClient'",
+        "get_server_capabilities": "(self) -> 'types.GetServerCapabilitiesResponse'",
+        "get_server_capabilities_async": "(self) -> 'types.GetServerCapabilitiesResponse'",
+        "get_telemetry": "(self) -> 'Telemetry | None'"
+      },
+      "module": "tinker.lib.public_interfaces.service_client"
+    },
+    "TrainingClient": {
+      "methods": {
+        "create_sampling_client": "(self, model_path: 'str', retry_config: 'RetryConfig | None' = None) -> 'SamplingClient'",
+        "create_sampling_client_async": "(self, model_path: 'str', retry_config: 'RetryConfig | None' = None) -> 'SamplingClient'",
+        "forward": "(self, data: 'List[types.Datum]', loss_fn: 'types.LossFnType', loss_fn_config: 'Dict[str, float] | None' = None) -> 'APIFuture[types.ForwardBackwardOutput]'",
+        "forward_async": "(self, data: 'List[types.Datum]', loss_fn: 'types.LossFnType', loss_fn_config: 'Dict[str, float] | None' = None) -> 'APIFuture[types.ForwardBackwardOutput]'",
+        "forward_backward": "(self, data: 'List[types.Datum]', loss_fn: 'types.LossFnType', loss_fn_config: 'Dict[str, float] | None' = None) -> 'APIFuture[types.ForwardBackwardOutput]'",
+        "forward_backward_async": "(self, data: 'List[types.Datum]', loss_fn: 'types.LossFnType', loss_fn_config: 'Dict[str, float] | None' = None) -> 'APIFuture[types.ForwardBackwardOutput]'",
+        "forward_backward_custom": "(self, data: 'List[types.Datum]', loss_fn: 'CustomLossFnV1', *, loss_type_input: \"Literal['logprobs']\" = 'logprobs') -> 'APIFuture[types.ForwardBackwardOutput]'",
+        "forward_backward_custom_async": "(self, data: 'List[types.Datum]', loss_fn: 'CustomLossFnV1', *, loss_type_input: \"Literal['logprobs']\" = 'logprobs') -> 'APIFuture[types.ForwardBackwardOutput]'",
+        "get_info": "(self) -> 'types.GetInfoResponse'",
+        "get_info_async": "(self) -> 'types.GetInfoResponse'",
+        "get_telemetry": "(self) -> 'Telemetry | None'",
+        "get_tokenizer": "(self) -> 'PreTrainedTokenizer'",
+        "load_state": "(self, path: 'str', weights_access_token: 'str | None' = None) -> 'APIFuture[types.LoadWeightsResponse]'",
+        "load_state_async": "(self, path: 'str', weights_access_token: 'str | None' = None) -> 'APIFuture[types.LoadWeightsResponse]'",
+        "load_state_with_optimizer": "(self, path: 'str', weights_access_token: 'str | None' = None) -> 'APIFuture[types.LoadWeightsResponse]'",
+        "load_state_with_optimizer_async": "(self, path: 'str', weights_access_token: 'str | None' = None) -> 'APIFuture[types.LoadWeightsResponse]'",
+        "optim_step": "(self, adam_params: 'types.AdamParams') -> 'APIFuture[types.OptimStepResponse]'",
+        "optim_step_async": "(self, adam_params: 'types.AdamParams') -> 'APIFuture[types.OptimStepResponse]'",
+        "save_state": "(self, name: 'str', ttl_seconds: 'int | None' = None, overwrite: 'bool' = False) -> 'APIFuture[types.SaveWeightsResponse]'",
+        "save_state_async": "(self, name: 'str', ttl_seconds: 'int | None' = None, overwrite: 'bool' = False) -> 'APIFuture[types.SaveWeightsResponse]'",
+        "save_weights_and_get_sampling_client": "(self, name: 'str | None' = None, retry_config: 'RetryConfig | None' = None) -> 'SamplingClient'",
+        "save_weights_and_get_sampling_client_async": "(self, name: 'str | None' = None, retry_config: 'RetryConfig | None' = None) -> 'SamplingClient'",
+        "save_weights_for_sampler": "(self, name: 'str', ttl_seconds: 'int | None' = None) -> 'APIFuture[types.SaveWeightsForSamplerResponse]'",
+        "save_weights_for_sampler_async": "(self, name: 'str', ttl_seconds: 'int | None' = None) -> 'APIFuture[types.SaveWeightsForSamplerResponse]'"
+      },
+      "module": "tinker.lib.public_interfaces.training_client"
+    }
+  },
+  "response_and_request_schemas": {
+    "AdamParams": {
+      "additionalProperties": false,
+      "properties": {
+        "beta1": {
+          "default": 0.9,
+          "title": "Beta1",
+          "type": "number"
+        },
+        "beta2": {
+          "default": 0.95,
+          "title": "Beta2",
+          "type": "number"
+        },
+        "eps": {
+          "default": 1e-12,
+          "title": "Eps",
+          "type": "number"
+        },
+        "grad_clip_norm": {
+          "default": 0.0,
+          "title": "Grad Clip Norm",
+          "type": "number"
+        },
+        "learning_rate": {
+          "default": 0.0001,
+          "title": "Learning Rate",
+          "type": "number"
+        },
+        "weight_decay": {
+          "default": 0.0,
+          "title": "Weight Decay",
+          "type": "number"
+        }
+      },
+      "title": "AdamParams",
+      "type": "object"
+    },
+    "AuditLogEntry": {
+      "description": "A single entry in the audit log.",
+      "properties": {
+        "event": {
+          "title": "Event",
+          "type": "string"
+        },
+        "model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Id"
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purpose"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "tinker_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tinker Path"
+        }
+      },
+      "required": [
+        "timestamp",
+        "event"
+      ],
+      "title": "AuditLogEntry",
+      "type": "object"
+    },
+    "AuditLogResponse": {
+      "$defs": {
+        "AuditLogEntry": {
+          "description": "A single entry in the audit log.",
+          "properties": {
+            "event": {
+              "title": "Event",
+              "type": "string"
+            },
+            "model_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Model Id"
+            },
+            "purpose": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Purpose"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            },
+            "tinker_path": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Tinker Path"
+            }
+          },
+          "required": [
+            "timestamp",
+            "event"
+          ],
+          "title": "AuditLogEntry",
+          "type": "object"
+        }
+      },
+      "description": "Audit log response containing a list of entries.",
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/AuditLogEntry"
+          },
+          "title": "Entries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "title": "AuditLogResponse",
+      "type": "object"
+    },
+    "AuthTokenResponse": {
+      "properties": {
+        "jwt": {
+          "title": "Jwt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "jwt"
+      ],
+      "title": "AuthTokenResponse",
+      "type": "object"
+    },
+    "Checkpoint": {
+      "properties": {
+        "checkpoint_id": {
+          "title": "Checkpoint Id",
+          "type": "string"
+        },
+        "checkpoint_type": {
+          "enum": [
+            "training",
+            "sampler"
+          ],
+          "title": "Checkpoint Type",
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        },
+        "public": {
+          "default": false,
+          "title": "Public",
+          "type": "boolean"
+        },
+        "size_bytes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Bytes"
+        },
+        "time": {
+          "format": "date-time",
+          "title": "Time",
+          "type": "string"
+        },
+        "tinker_path": {
+          "title": "Tinker Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "checkpoint_id",
+        "checkpoint_type",
+        "time",
+        "tinker_path"
+      ],
+      "title": "Checkpoint",
+      "type": "object"
+    },
+    "CheckpointArchiveUrlResponse": {
+      "properties": {
+        "expires": {
+          "format": "date-time",
+          "title": "Expires",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "expires"
+      ],
+      "title": "CheckpointArchiveUrlResponse",
+      "type": "object"
+    },
+    "CheckpointsListResponse": {
+      "$defs": {
+        "Checkpoint": {
+          "properties": {
+            "checkpoint_id": {
+              "title": "Checkpoint Id",
+              "type": "string"
+            },
+            "checkpoint_type": {
+              "enum": [
+                "training",
+                "sampler"
+              ],
+              "title": "Checkpoint Type",
+              "type": "string"
+            },
+            "expires_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Expires At"
+            },
+            "public": {
+              "default": false,
+              "title": "Public",
+              "type": "boolean"
+            },
+            "size_bytes": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Size Bytes"
+            },
+            "time": {
+              "format": "date-time",
+              "title": "Time",
+              "type": "string"
+            },
+            "tinker_path": {
+              "title": "Tinker Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "checkpoint_id",
+            "checkpoint_type",
+            "time",
+            "tinker_path"
+          ],
+          "title": "Checkpoint",
+          "type": "object"
+        },
+        "Cursor": {
+          "properties": {
+            "limit": {
+              "title": "Limit",
+              "type": "integer"
+            },
+            "offset": {
+              "title": "Offset",
+              "type": "integer"
+            },
+            "total_count": {
+              "title": "Total Count",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "offset",
+            "limit",
+            "total_count"
+          ],
+          "title": "Cursor",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "checkpoints": {
+          "items": {
+            "$ref": "#/$defs/Checkpoint"
+          },
+          "title": "Checkpoints",
+          "type": "array"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Cursor"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "checkpoints"
+      ],
+      "title": "CheckpointsListResponse",
+      "type": "object"
+    },
+    "ClientConfigRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "sdk_version": {
+          "title": "Sdk Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sdk_version"
+      ],
+      "title": "ClientConfigRequest",
+      "type": "object"
+    },
+    "ClientConfigResponse": {
+      "description": "Server-side feature flags resolved for this caller.\n\nUses BaseModel (extra=\"ignore\") so new flags from the server are\nsilently dropped until the SDK adds fields for them.",
+      "properties": {
+        "billing_exception_max_pause_duration_sec": {
+          "default": 3600,
+          "title": "Billing Exception Max Pause Duration Sec",
+          "type": "integer"
+        },
+        "credential_default_source": {
+          "default": "api_key",
+          "title": "Credential Default Source",
+          "type": "string"
+        },
+        "fwd_via_fwdbwd": {
+          "default": false,
+          "title": "Fwd Via Fwdbwd",
+          "type": "boolean"
+        },
+        "inflight_response_bytes_semaphore_size": {
+          "default": 52428800,
+          "title": "Inflight Response Bytes Semaphore Size",
+          "type": "integer"
+        },
+        "parallel_fwdbwd_chunks": {
+          "default": true,
+          "title": "Parallel Fwdbwd Chunks",
+          "type": "boolean"
+        },
+        "pjwt_auth_enabled": {
+          "default": false,
+          "title": "Pjwt Auth Enabled",
+          "type": "boolean"
+        },
+        "proto_compress_fwdbwd": {
+          "default": false,
+          "title": "Proto Compress Fwdbwd",
+          "type": "boolean"
+        },
+        "proto_write_fwdbwd": {
+          "default": false,
+          "title": "Proto Write Fwdbwd",
+          "type": "boolean"
+        },
+        "sample_dispatch_bytes_semaphore_size": {
+          "default": 10485760,
+          "title": "Sample Dispatch Bytes Semaphore Size",
+          "type": "integer"
+        },
+        "sample_enable_stuck_detection": {
+          "default": true,
+          "title": "Sample Enable Stuck Detection",
+          "type": "boolean"
+        },
+        "sample_no_retries": {
+          "default": false,
+          "title": "Sample No Retries",
+          "type": "boolean"
+        },
+        "use_pyqwest_transport": {
+          "default": true,
+          "title": "Use Pyqwest Transport",
+          "type": "boolean"
+        }
+      },
+      "title": "ClientConfigResponse",
+      "type": "object"
+    },
+    "CreateModelRequest": {
+      "$defs": {
+        "LoraConfig": {
+          "additionalProperties": false,
+          "properties": {
+            "rank": {
+              "title": "Rank",
+              "type": "integer"
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Seed"
+            },
+            "train_attn": {
+              "default": true,
+              "title": "Train Attn",
+              "type": "boolean"
+            },
+            "train_mlp": {
+              "default": true,
+              "title": "Train Mlp",
+              "type": "boolean"
+            },
+            "train_unembed": {
+              "default": true,
+              "title": "Train Unembed",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "rank"
+          ],
+          "title": "LoraConfig",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "base_model": {
+          "title": "Base Model",
+          "type": "string"
+        },
+        "lora_config": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LoraConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "model_seq_id": {
+          "title": "Model Seq Id",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "create_model",
+          "default": "create_model",
+          "title": "Type",
+          "type": "string"
+        },
+        "user_metadata": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Metadata"
+        }
+      },
+      "required": [
+        "session_id",
+        "model_seq_id",
+        "base_model"
+      ],
+      "title": "CreateModelRequest",
+      "type": "object"
+    },
+    "CreateModelResponse": {
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "create_model",
+          "default": "create_model",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id"
+      ],
+      "title": "CreateModelResponse",
+      "type": "object"
+    },
+    "CreateSamplingSessionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "base_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Model"
+        },
+        "model_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Path"
+        },
+        "sampling_session_seq_id": {
+          "title": "Sampling Session Seq Id",
+          "type": "integer"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "create_sampling_session",
+          "default": "create_sampling_session",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "sampling_session_seq_id"
+      ],
+      "title": "CreateSamplingSessionRequest",
+      "type": "object"
+    },
+    "CreateSamplingSessionResponse": {
+      "properties": {
+        "sampling_session_id": {
+          "title": "Sampling Session Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "create_sampling_session",
+          "default": "create_sampling_session",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sampling_session_id"
+      ],
+      "title": "CreateSamplingSessionResponse",
+      "type": "object"
+    },
+    "CreateSessionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Id"
+        },
+        "sdk_version": {
+          "title": "Sdk Version",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "type": {
+          "const": "create_session",
+          "default": "create_session",
+          "title": "Type",
+          "type": "string"
+        },
+        "user_metadata": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "User Metadata"
+        }
+      },
+      "required": [
+        "tags",
+        "user_metadata",
+        "sdk_version"
+      ],
+      "title": "CreateSessionRequest",
+      "type": "object"
+    },
+    "CreateSessionResponse": {
+      "properties": {
+        "error_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Message"
+        },
+        "info_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Info Message"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "create_session",
+          "default": "create_session",
+          "title": "Type",
+          "type": "string"
+        },
+        "warning_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warning Message"
+        }
+      },
+      "required": [
+        "session_id"
+      ],
+      "title": "CreateSessionResponse",
+      "type": "object"
+    },
+    "Cursor": {
+      "properties": {
+        "limit": {
+          "title": "Limit",
+          "type": "integer"
+        },
+        "offset": {
+          "title": "Offset",
+          "type": "integer"
+        },
+        "total_count": {
+          "title": "Total Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "offset",
+        "limit",
+        "total_count"
+      ],
+      "title": "Cursor",
+      "type": "object"
+    },
+    "EncodedTextChunk": {
+      "additionalProperties": false,
+      "properties": {
+        "tokens": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Tokens",
+          "type": "array"
+        },
+        "type": {
+          "const": "encoded_text",
+          "default": "encoded_text",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tokens"
+      ],
+      "title": "EncodedTextChunk",
+      "type": "object"
+    },
+    "FutureRetrieveRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "allow_metadata_only": {
+          "default": false,
+          "title": "Allow Metadata Only",
+          "type": "boolean"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id"
+      ],
+      "title": "FutureRetrieveRequest",
+      "type": "object"
+    },
+    "GetInfoRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "get_info",
+          "default": "get_info",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id"
+      ],
+      "title": "GetInfoRequest",
+      "type": "object"
+    },
+    "GetInfoResponse": {
+      "$defs": {
+        "ModelData": {
+          "description": "Metadata about a model's architecture and configuration.",
+          "properties": {
+            "arch": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Arch"
+            },
+            "model_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Model Name"
+            },
+            "tokenizer_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Tokenizer Id"
+            }
+          },
+          "title": "ModelData",
+          "type": "object"
+        }
+      },
+      "description": "Response containing information about a training client's model.",
+      "properties": {
+        "is_lora": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Lora"
+        },
+        "lora_rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lora Rank"
+        },
+        "model_data": {
+          "$ref": "#/$defs/ModelData"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Name"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "const": "get_info",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        }
+      },
+      "required": [
+        "model_data",
+        "model_id"
+      ],
+      "title": "GetInfoResponse",
+      "type": "object"
+    },
+    "GetSamplerResponse": {
+      "properties": {
+        "base_model": {
+          "title": "Base Model",
+          "type": "string"
+        },
+        "model_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Path"
+        },
+        "sampler_id": {
+          "title": "Sampler Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sampler_id",
+        "base_model"
+      ],
+      "title": "GetSamplerResponse",
+      "type": "object"
+    },
+    "GetServerCapabilitiesResponse": {
+      "$defs": {
+        "SupportedModel": {
+          "description": "Information about a model supported by the server.",
+          "properties": {
+            "max_context_length": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Max Context Length"
+            },
+            "model_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Model Name"
+            }
+          },
+          "title": "SupportedModel",
+          "type": "object"
+        }
+      },
+      "description": "Response containing the server's supported models and capabilities.",
+      "properties": {
+        "supported_models": {
+          "items": {
+            "$ref": "#/$defs/SupportedModel"
+          },
+          "title": "Supported Models",
+          "type": "array"
+        }
+      },
+      "required": [
+        "supported_models"
+      ],
+      "title": "GetServerCapabilitiesResponse",
+      "type": "object"
+    },
+    "GetSessionResponse": {
+      "properties": {
+        "sampler_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sampler Ids",
+          "type": "array"
+        },
+        "training_run_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Training Run Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "training_run_ids",
+        "sampler_ids"
+      ],
+      "title": "GetSessionResponse",
+      "type": "object"
+    },
+    "HealthResponse": {
+      "properties": {
+        "status": {
+          "const": "ok",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "HealthResponse",
+      "type": "object"
+    },
+    "ImageAssetPointerChunk": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Tokens"
+        },
+        "format": {
+          "enum": [
+            "png",
+            "jpeg"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "location": {
+          "title": "Location",
+          "type": "string"
+        },
+        "type": {
+          "const": "image_asset_pointer",
+          "default": "image_asset_pointer",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format",
+        "location"
+      ],
+      "title": "ImageAssetPointerChunk",
+      "type": "object"
+    },
+    "ImageChunk": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "format": "binary",
+          "title": "Data",
+          "type": "string"
+        },
+        "expected_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Tokens"
+        },
+        "format": {
+          "enum": [
+            "png",
+            "jpeg"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "type": {
+          "const": "image",
+          "default": "image",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "data",
+        "format"
+      ],
+      "title": "ImageChunk",
+      "type": "object"
+    },
+    "ListSessionsResponse": {
+      "properties": {
+        "sessions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Sessions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sessions"
+      ],
+      "title": "ListSessionsResponse",
+      "type": "object"
+    },
+    "LoadWeightsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "optimizer": {
+          "title": "Optimizer",
+          "type": "boolean"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "seq_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seq Id"
+        },
+        "type": {
+          "const": "load_weights",
+          "default": "load_weights",
+          "title": "Type",
+          "type": "string"
+        },
+        "weights_access_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights Access Token"
+        }
+      },
+      "required": [
+        "model_id",
+        "path",
+        "optimizer"
+      ],
+      "title": "LoadWeightsRequest",
+      "type": "object"
+    },
+    "LoadWeightsResponse": {
+      "properties": {
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "const": "load_weights",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        }
+      },
+      "title": "LoadWeightsResponse",
+      "type": "object"
+    },
+    "LoraConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "title": "Rank",
+          "type": "integer"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "train_attn": {
+          "default": true,
+          "title": "Train Attn",
+          "type": "boolean"
+        },
+        "train_mlp": {
+          "default": true,
+          "title": "Train Mlp",
+          "type": "boolean"
+        },
+        "train_unembed": {
+          "default": true,
+          "title": "Train Unembed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rank"
+      ],
+      "title": "LoraConfig",
+      "type": "object"
+    },
+    "ModelData": {
+      "description": "Metadata about a model's architecture and configuration.",
+      "properties": {
+        "arch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arch"
+        },
+        "model_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Name"
+        },
+        "tokenizer_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokenizer Id"
+        }
+      },
+      "title": "ModelData",
+      "type": "object"
+    },
+    "ModelInput": {
+      "$defs": {
+        "EncodedTextChunk": {
+          "additionalProperties": false,
+          "properties": {
+            "tokens": {
+              "items": {
+                "type": "integer"
+              },
+              "title": "Tokens",
+              "type": "array"
+            },
+            "type": {
+              "const": "encoded_text",
+              "default": "encoded_text",
+              "title": "Type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tokens"
+          ],
+          "title": "EncodedTextChunk",
+          "type": "object"
+        },
+        "ImageAssetPointerChunk": {
+          "additionalProperties": false,
+          "properties": {
+            "expected_tokens": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Expected Tokens"
+            },
+            "format": {
+              "enum": [
+                "png",
+                "jpeg"
+              ],
+              "title": "Format",
+              "type": "string"
+            },
+            "location": {
+              "title": "Location",
+              "type": "string"
+            },
+            "type": {
+              "const": "image_asset_pointer",
+              "default": "image_asset_pointer",
+              "title": "Type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "format",
+            "location"
+          ],
+          "title": "ImageAssetPointerChunk",
+          "type": "object"
+        },
+        "ImageChunk": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "format": "binary",
+              "title": "Data",
+              "type": "string"
+            },
+            "expected_tokens": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Expected Tokens"
+            },
+            "format": {
+              "enum": [
+                "png",
+                "jpeg"
+              ],
+              "title": "Format",
+              "type": "string"
+            },
+            "type": {
+              "const": "image",
+              "default": "image",
+              "title": "Type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data",
+            "format"
+          ],
+          "title": "ImageChunk",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "chunks": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/EncodedTextChunk"
+              },
+              {
+                "$ref": "#/$defs/ImageAssetPointerChunk"
+              },
+              {
+                "$ref": "#/$defs/ImageChunk"
+              }
+            ]
+          },
+          "title": "Chunks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "chunks"
+      ],
+      "title": "ModelInput",
+      "type": "object"
+    },
+    "OptimStepRequest": {
+      "$defs": {
+        "AdamParams": {
+          "additionalProperties": false,
+          "properties": {
+            "beta1": {
+              "default": 0.9,
+              "title": "Beta1",
+              "type": "number"
+            },
+            "beta2": {
+              "default": 0.95,
+              "title": "Beta2",
+              "type": "number"
+            },
+            "eps": {
+              "default": 1e-12,
+              "title": "Eps",
+              "type": "number"
+            },
+            "grad_clip_norm": {
+              "default": 0.0,
+              "title": "Grad Clip Norm",
+              "type": "number"
+            },
+            "learning_rate": {
+              "default": 0.0001,
+              "title": "Learning Rate",
+              "type": "number"
+            },
+            "weight_decay": {
+              "default": 0.0,
+              "title": "Weight Decay",
+              "type": "number"
+            }
+          },
+          "title": "AdamParams",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "adam_params": {
+          "$ref": "#/$defs/AdamParams"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "seq_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seq Id"
+        },
+        "type": {
+          "const": "optim_step",
+          "default": "optim_step",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "adam_params",
+        "model_id"
+      ],
+      "title": "OptimStepRequest",
+      "type": "object"
+    },
+    "OptimStepResponse": {
+      "properties": {
+        "metrics": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metrics"
+        }
+      },
+      "title": "OptimStepResponse",
+      "type": "object"
+    },
+    "ParsedCheckpointTinkerPath": {
+      "properties": {
+        "checkpoint_id": {
+          "title": "Checkpoint Id",
+          "type": "string"
+        },
+        "checkpoint_type": {
+          "enum": [
+            "training",
+            "sampler"
+          ],
+          "title": "Checkpoint Type",
+          "type": "string"
+        },
+        "tinker_path": {
+          "title": "Tinker Path",
+          "type": "string"
+        },
+        "training_run_id": {
+          "title": "Training Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tinker_path",
+        "training_run_id",
+        "checkpoint_type",
+        "checkpoint_id"
+      ],
+      "title": "ParsedCheckpointTinkerPath",
+      "type": "object"
+    },
+    "RequestFailedResponse": {
+      "$defs": {
+        "RequestErrorCategory": {
+          "enum": [
+            "unknown",
+            "server",
+            "user"
+          ],
+          "title": "RequestErrorCategory",
+          "type": "string"
+        }
+      },
+      "properties": {
+        "category": {
+          "$ref": "#/$defs/RequestErrorCategory"
+        },
+        "error": {
+          "title": "Error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error",
+        "category"
+      ],
+      "title": "RequestFailedResponse",
+      "type": "object"
+    },
+    "SampleRequest": {
+      "$defs": {
+        "EncodedTextChunk": {
+          "additionalProperties": false,
+          "properties": {
+            "tokens": {
+              "items": {
+                "type": "integer"
+              },
+              "title": "Tokens",
+              "type": "array"
+            },
+            "type": {
+              "const": "encoded_text",
+              "default": "encoded_text",
+              "title": "Type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "tokens"
+          ],
+          "title": "EncodedTextChunk",
+          "type": "object"
+        },
+        "ImageAssetPointerChunk": {
+          "additionalProperties": false,
+          "properties": {
+            "expected_tokens": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Expected Tokens"
+            },
+            "format": {
+              "enum": [
+                "png",
+                "jpeg"
+              ],
+              "title": "Format",
+              "type": "string"
+            },
+            "location": {
+              "title": "Location",
+              "type": "string"
+            },
+            "type": {
+              "const": "image_asset_pointer",
+              "default": "image_asset_pointer",
+              "title": "Type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "format",
+            "location"
+          ],
+          "title": "ImageAssetPointerChunk",
+          "type": "object"
+        },
+        "ImageChunk": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "format": "binary",
+              "title": "Data",
+              "type": "string"
+            },
+            "expected_tokens": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Expected Tokens"
+            },
+            "format": {
+              "enum": [
+                "png",
+                "jpeg"
+              ],
+              "title": "Format",
+              "type": "string"
+            },
+            "type": {
+              "const": "image",
+              "default": "image",
+              "title": "Type",
+              "type": "string"
+            }
+          },
+          "required": [
+            "data",
+            "format"
+          ],
+          "title": "ImageChunk",
+          "type": "object"
+        },
+        "ModelInput": {
+          "additionalProperties": false,
+          "properties": {
+            "chunks": {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/EncodedTextChunk"
+                  },
+                  {
+                    "$ref": "#/$defs/ImageAssetPointerChunk"
+                  },
+                  {
+                    "$ref": "#/$defs/ImageChunk"
+                  }
+                ]
+              },
+              "title": "Chunks",
+              "type": "array"
+            }
+          },
+          "required": [
+            "chunks"
+          ],
+          "title": "ModelInput",
+          "type": "object"
+        },
+        "SamplingParams": {
+          "properties": {
+            "max_tokens": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Max Tokens"
+            },
+            "seed": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Seed"
+            },
+            "stop": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Stop"
+            },
+            "temperature": {
+              "default": 1,
+              "title": "Temperature",
+              "type": "number"
+            },
+            "top_k": {
+              "default": -1,
+              "title": "Top K",
+              "type": "integer"
+            },
+            "top_p": {
+              "default": 1,
+              "title": "Top P",
+              "type": "number"
+            }
+          },
+          "title": "SamplingParams",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "base_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Model"
+        },
+        "model_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Path"
+        },
+        "num_samples": {
+          "default": 1,
+          "title": "Num Samples",
+          "type": "integer"
+        },
+        "prompt": {
+          "$ref": "#/$defs/ModelInput"
+        },
+        "prompt_logprobs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Logprobs"
+        },
+        "sampling_params": {
+          "$ref": "#/$defs/SamplingParams"
+        },
+        "sampling_session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sampling Session Id"
+        },
+        "seq_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seq Id"
+        },
+        "topk_prompt_logprobs": {
+          "default": 0,
+          "title": "Topk Prompt Logprobs",
+          "type": "integer"
+        },
+        "type": {
+          "const": "sample",
+          "default": "sample",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt",
+        "sampling_params"
+      ],
+      "title": "SampleRequest",
+      "type": "object"
+    },
+    "SamplingParams": {
+      "properties": {
+        "max_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Tokens"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "stop": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stop"
+        },
+        "temperature": {
+          "default": 1,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "top_k": {
+          "default": -1,
+          "title": "Top K",
+          "type": "integer"
+        },
+        "top_p": {
+          "default": 1,
+          "title": "Top P",
+          "type": "number"
+        }
+      },
+      "title": "SamplingParams",
+      "type": "object"
+    },
+    "SaveWeightsForSamplerRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "sampling_session_seq_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sampling Session Seq Id"
+        },
+        "seq_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seq Id"
+        },
+        "ttl_seconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ttl Seconds"
+        },
+        "type": {
+          "const": "save_weights_for_sampler",
+          "default": "save_weights_for_sampler",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id"
+      ],
+      "title": "SaveWeightsForSamplerRequest",
+      "type": "object"
+    },
+    "SaveWeightsForSamplerResponse": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "const": "save_weights_for_sampler",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "SaveWeightsForSamplerResponse",
+      "type": "object"
+    },
+    "SaveWeightsForSamplerResponseInternal": {
+      "properties": {
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "sampling_session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sampling Session Id"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "const": "save_weights_for_sampler",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        }
+      },
+      "title": "SaveWeightsForSamplerResponseInternal",
+      "type": "object"
+    },
+    "SaveWeightsRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "overwrite": {
+          "default": false,
+          "title": "Overwrite",
+          "type": "boolean"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "seq_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seq Id"
+        },
+        "ttl_seconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ttl Seconds"
+        },
+        "type": {
+          "const": "save_weights",
+          "default": "save_weights",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id"
+      ],
+      "title": "SaveWeightsRequest",
+      "type": "object"
+    },
+    "SaveWeightsResponse": {
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "const": "save_weights",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "SaveWeightsResponse",
+      "type": "object"
+    },
+    "SessionEndEvent": {
+      "properties": {
+        "duration": {
+          "title": "Duration",
+          "type": "string"
+        },
+        "event": {
+          "enum": [
+            "SESSION_START",
+            "SESSION_END",
+            "UNHANDLED_EXCEPTION",
+            "GENERIC_EVENT"
+          ],
+          "title": "Event",
+          "type": "string"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_session_index": {
+          "title": "Event Session Index",
+          "type": "integer"
+        },
+        "severity": {
+          "enum": [
+            "DEBUG",
+            "INFO",
+            "WARNING",
+            "ERROR",
+            "CRITICAL"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "duration",
+        "event",
+        "event_id",
+        "event_session_index",
+        "severity",
+        "timestamp"
+      ],
+      "title": "SessionEndEvent",
+      "type": "object"
+    },
+    "SessionHeartbeatRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "session_heartbeat",
+          "default": "session_heartbeat",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id"
+      ],
+      "title": "SessionHeartbeatRequest",
+      "type": "object"
+    },
+    "SessionHeartbeatResponse": {
+      "properties": {
+        "type": {
+          "const": "session_heartbeat",
+          "default": "session_heartbeat",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "title": "SessionHeartbeatResponse",
+      "type": "object"
+    },
+    "SessionStartEvent": {
+      "properties": {
+        "event": {
+          "enum": [
+            "SESSION_START",
+            "SESSION_END",
+            "UNHANDLED_EXCEPTION",
+            "GENERIC_EVENT"
+          ],
+          "title": "Event",
+          "type": "string"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_session_index": {
+          "title": "Event Session Index",
+          "type": "integer"
+        },
+        "severity": {
+          "enum": [
+            "DEBUG",
+            "INFO",
+            "WARNING",
+            "ERROR",
+            "CRITICAL"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event",
+        "event_id",
+        "event_session_index",
+        "severity",
+        "timestamp"
+      ],
+      "title": "SessionStartEvent",
+      "type": "object"
+    },
+    "SupportedModel": {
+      "description": "Information about a model supported by the server.",
+      "properties": {
+        "max_context_length": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Context Length"
+        },
+        "model_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Name"
+        }
+      },
+      "title": "SupportedModel",
+      "type": "object"
+    },
+    "TelemetryBatch": {
+      "$defs": {
+        "GenericEvent": {
+          "properties": {
+            "event": {
+              "enum": [
+                "SESSION_START",
+                "SESSION_END",
+                "UNHANDLED_EXCEPTION",
+                "GENERIC_EVENT"
+              ],
+              "title": "Event",
+              "type": "string"
+            },
+            "event_data": {
+              "additionalProperties": true,
+              "default": {},
+              "title": "Event Data",
+              "type": "object"
+            },
+            "event_id": {
+              "title": "Event Id",
+              "type": "string"
+            },
+            "event_name": {
+              "title": "Event Name",
+              "type": "string"
+            },
+            "event_session_index": {
+              "title": "Event Session Index",
+              "type": "integer"
+            },
+            "severity": {
+              "enum": [
+                "DEBUG",
+                "INFO",
+                "WARNING",
+                "ERROR",
+                "CRITICAL"
+              ],
+              "title": "Severity",
+              "type": "string"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            }
+          },
+          "required": [
+            "event",
+            "event_id",
+            "event_name",
+            "event_session_index",
+            "severity",
+            "timestamp"
+          ],
+          "title": "GenericEvent",
+          "type": "object"
+        },
+        "SessionEndEvent": {
+          "properties": {
+            "duration": {
+              "title": "Duration",
+              "type": "string"
+            },
+            "event": {
+              "enum": [
+                "SESSION_START",
+                "SESSION_END",
+                "UNHANDLED_EXCEPTION",
+                "GENERIC_EVENT"
+              ],
+              "title": "Event",
+              "type": "string"
+            },
+            "event_id": {
+              "title": "Event Id",
+              "type": "string"
+            },
+            "event_session_index": {
+              "title": "Event Session Index",
+              "type": "integer"
+            },
+            "severity": {
+              "enum": [
+                "DEBUG",
+                "INFO",
+                "WARNING",
+                "ERROR",
+                "CRITICAL"
+              ],
+              "title": "Severity",
+              "type": "string"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            }
+          },
+          "required": [
+            "duration",
+            "event",
+            "event_id",
+            "event_session_index",
+            "severity",
+            "timestamp"
+          ],
+          "title": "SessionEndEvent",
+          "type": "object"
+        },
+        "SessionStartEvent": {
+          "properties": {
+            "event": {
+              "enum": [
+                "SESSION_START",
+                "SESSION_END",
+                "UNHANDLED_EXCEPTION",
+                "GENERIC_EVENT"
+              ],
+              "title": "Event",
+              "type": "string"
+            },
+            "event_id": {
+              "title": "Event Id",
+              "type": "string"
+            },
+            "event_session_index": {
+              "title": "Event Session Index",
+              "type": "integer"
+            },
+            "severity": {
+              "enum": [
+                "DEBUG",
+                "INFO",
+                "WARNING",
+                "ERROR",
+                "CRITICAL"
+              ],
+              "title": "Severity",
+              "type": "string"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            }
+          },
+          "required": [
+            "event",
+            "event_id",
+            "event_session_index",
+            "severity",
+            "timestamp"
+          ],
+          "title": "SessionStartEvent",
+          "type": "object"
+        },
+        "UnhandledExceptionEvent": {
+          "properties": {
+            "error_message": {
+              "title": "Error Message",
+              "type": "string"
+            },
+            "error_type": {
+              "title": "Error Type",
+              "type": "string"
+            },
+            "event": {
+              "enum": [
+                "SESSION_START",
+                "SESSION_END",
+                "UNHANDLED_EXCEPTION",
+                "GENERIC_EVENT"
+              ],
+              "title": "Event",
+              "type": "string"
+            },
+            "event_id": {
+              "title": "Event Id",
+              "type": "string"
+            },
+            "event_session_index": {
+              "title": "Event Session Index",
+              "type": "integer"
+            },
+            "severity": {
+              "enum": [
+                "DEBUG",
+                "INFO",
+                "WARNING",
+                "ERROR",
+                "CRITICAL"
+              ],
+              "title": "Severity",
+              "type": "string"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            },
+            "traceback": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Traceback"
+            }
+          },
+          "required": [
+            "error_message",
+            "error_type",
+            "event",
+            "event_id",
+            "event_session_index",
+            "severity",
+            "timestamp"
+          ],
+          "title": "UnhandledExceptionEvent",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "events": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SessionStartEvent"
+              },
+              {
+                "$ref": "#/$defs/SessionEndEvent"
+              },
+              {
+                "$ref": "#/$defs/UnhandledExceptionEvent"
+              },
+              {
+                "$ref": "#/$defs/GenericEvent"
+              }
+            ]
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "platform": {
+          "title": "Platform",
+          "type": "string"
+        },
+        "sdk_version": {
+          "title": "Sdk Version",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "events",
+        "platform",
+        "sdk_version",
+        "session_id"
+      ],
+      "title": "TelemetryBatch",
+      "type": "object"
+    },
+    "TelemetryResponse": {
+      "properties": {
+        "status": {
+          "const": "accepted",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "TelemetryResponse",
+      "type": "object"
+    },
+    "TelemetrySendRequest": {
+      "$defs": {
+        "GenericEvent": {
+          "properties": {
+            "event": {
+              "enum": [
+                "SESSION_START",
+                "SESSION_END",
+                "UNHANDLED_EXCEPTION",
+                "GENERIC_EVENT"
+              ],
+              "title": "Event",
+              "type": "string"
+            },
+            "event_data": {
+              "additionalProperties": true,
+              "default": {},
+              "title": "Event Data",
+              "type": "object"
+            },
+            "event_id": {
+              "title": "Event Id",
+              "type": "string"
+            },
+            "event_name": {
+              "title": "Event Name",
+              "type": "string"
+            },
+            "event_session_index": {
+              "title": "Event Session Index",
+              "type": "integer"
+            },
+            "severity": {
+              "enum": [
+                "DEBUG",
+                "INFO",
+                "WARNING",
+                "ERROR",
+                "CRITICAL"
+              ],
+              "title": "Severity",
+              "type": "string"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            }
+          },
+          "required": [
+            "event",
+            "event_id",
+            "event_name",
+            "event_session_index",
+            "severity",
+            "timestamp"
+          ],
+          "title": "GenericEvent",
+          "type": "object"
+        },
+        "SessionEndEvent": {
+          "properties": {
+            "duration": {
+              "title": "Duration",
+              "type": "string"
+            },
+            "event": {
+              "enum": [
+                "SESSION_START",
+                "SESSION_END",
+                "UNHANDLED_EXCEPTION",
+                "GENERIC_EVENT"
+              ],
+              "title": "Event",
+              "type": "string"
+            },
+            "event_id": {
+              "title": "Event Id",
+              "type": "string"
+            },
+            "event_session_index": {
+              "title": "Event Session Index",
+              "type": "integer"
+            },
+            "severity": {
+              "enum": [
+                "DEBUG",
+                "INFO",
+                "WARNING",
+                "ERROR",
+                "CRITICAL"
+              ],
+              "title": "Severity",
+              "type": "string"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            }
+          },
+          "required": [
+            "duration",
+            "event",
+            "event_id",
+            "event_session_index",
+            "severity",
+            "timestamp"
+          ],
+          "title": "SessionEndEvent",
+          "type": "object"
+        },
+        "SessionStartEvent": {
+          "properties": {
+            "event": {
+              "enum": [
+                "SESSION_START",
+                "SESSION_END",
+                "UNHANDLED_EXCEPTION",
+                "GENERIC_EVENT"
+              ],
+              "title": "Event",
+              "type": "string"
+            },
+            "event_id": {
+              "title": "Event Id",
+              "type": "string"
+            },
+            "event_session_index": {
+              "title": "Event Session Index",
+              "type": "integer"
+            },
+            "severity": {
+              "enum": [
+                "DEBUG",
+                "INFO",
+                "WARNING",
+                "ERROR",
+                "CRITICAL"
+              ],
+              "title": "Severity",
+              "type": "string"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            }
+          },
+          "required": [
+            "event",
+            "event_id",
+            "event_session_index",
+            "severity",
+            "timestamp"
+          ],
+          "title": "SessionStartEvent",
+          "type": "object"
+        },
+        "UnhandledExceptionEvent": {
+          "properties": {
+            "error_message": {
+              "title": "Error Message",
+              "type": "string"
+            },
+            "error_type": {
+              "title": "Error Type",
+              "type": "string"
+            },
+            "event": {
+              "enum": [
+                "SESSION_START",
+                "SESSION_END",
+                "UNHANDLED_EXCEPTION",
+                "GENERIC_EVENT"
+              ],
+              "title": "Event",
+              "type": "string"
+            },
+            "event_id": {
+              "title": "Event Id",
+              "type": "string"
+            },
+            "event_session_index": {
+              "title": "Event Session Index",
+              "type": "integer"
+            },
+            "severity": {
+              "enum": [
+                "DEBUG",
+                "INFO",
+                "WARNING",
+                "ERROR",
+                "CRITICAL"
+              ],
+              "title": "Severity",
+              "type": "string"
+            },
+            "timestamp": {
+              "format": "date-time",
+              "title": "Timestamp",
+              "type": "string"
+            },
+            "traceback": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Traceback"
+            }
+          },
+          "required": [
+            "error_message",
+            "error_type",
+            "event",
+            "event_id",
+            "event_session_index",
+            "severity",
+            "timestamp"
+          ],
+          "title": "UnhandledExceptionEvent",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "events": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SessionStartEvent"
+              },
+              {
+                "$ref": "#/$defs/SessionEndEvent"
+              },
+              {
+                "$ref": "#/$defs/UnhandledExceptionEvent"
+              },
+              {
+                "$ref": "#/$defs/GenericEvent"
+              }
+            ]
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "platform": {
+          "title": "Platform",
+          "type": "string"
+        },
+        "sdk_version": {
+          "title": "Sdk Version",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "events",
+        "platform",
+        "sdk_version",
+        "session_id"
+      ],
+      "title": "TelemetrySendRequest",
+      "type": "object"
+    },
+    "TrainingRun": {
+      "$defs": {
+        "Checkpoint": {
+          "properties": {
+            "checkpoint_id": {
+              "title": "Checkpoint Id",
+              "type": "string"
+            },
+            "checkpoint_type": {
+              "enum": [
+                "training",
+                "sampler"
+              ],
+              "title": "Checkpoint Type",
+              "type": "string"
+            },
+            "expires_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Expires At"
+            },
+            "public": {
+              "default": false,
+              "title": "Public",
+              "type": "boolean"
+            },
+            "size_bytes": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Size Bytes"
+            },
+            "time": {
+              "format": "date-time",
+              "title": "Time",
+              "type": "string"
+            },
+            "tinker_path": {
+              "title": "Tinker Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "checkpoint_id",
+            "checkpoint_type",
+            "time",
+            "tinker_path"
+          ],
+          "title": "Checkpoint",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "base_model": {
+          "title": "Base Model",
+          "type": "string"
+        },
+        "corrupted": {
+          "default": false,
+          "title": "Corrupted",
+          "type": "boolean"
+        },
+        "is_lora": {
+          "title": "Is Lora",
+          "type": "boolean"
+        },
+        "last_checkpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Checkpoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "last_request_time": {
+          "format": "date-time",
+          "title": "Last Request Time",
+          "type": "string"
+        },
+        "last_sampler_checkpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Checkpoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "lora_rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lora Rank"
+        },
+        "model_owner": {
+          "title": "Model Owner",
+          "type": "string"
+        },
+        "training_run_id": {
+          "title": "Training Run Id",
+          "type": "string"
+        },
+        "user_metadata": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Metadata"
+        }
+      },
+      "required": [
+        "training_run_id",
+        "base_model",
+        "model_owner",
+        "is_lora",
+        "last_request_time"
+      ],
+      "title": "TrainingRun",
+      "type": "object"
+    },
+    "TrainingRunsResponse": {
+      "$defs": {
+        "Checkpoint": {
+          "properties": {
+            "checkpoint_id": {
+              "title": "Checkpoint Id",
+              "type": "string"
+            },
+            "checkpoint_type": {
+              "enum": [
+                "training",
+                "sampler"
+              ],
+              "title": "Checkpoint Type",
+              "type": "string"
+            },
+            "expires_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Expires At"
+            },
+            "public": {
+              "default": false,
+              "title": "Public",
+              "type": "boolean"
+            },
+            "size_bytes": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Size Bytes"
+            },
+            "time": {
+              "format": "date-time",
+              "title": "Time",
+              "type": "string"
+            },
+            "tinker_path": {
+              "title": "Tinker Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "checkpoint_id",
+            "checkpoint_type",
+            "time",
+            "tinker_path"
+          ],
+          "title": "Checkpoint",
+          "type": "object"
+        },
+        "Cursor": {
+          "properties": {
+            "limit": {
+              "title": "Limit",
+              "type": "integer"
+            },
+            "offset": {
+              "title": "Offset",
+              "type": "integer"
+            },
+            "total_count": {
+              "title": "Total Count",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "offset",
+            "limit",
+            "total_count"
+          ],
+          "title": "Cursor",
+          "type": "object"
+        },
+        "TrainingRun": {
+          "properties": {
+            "base_model": {
+              "title": "Base Model",
+              "type": "string"
+            },
+            "corrupted": {
+              "default": false,
+              "title": "Corrupted",
+              "type": "boolean"
+            },
+            "is_lora": {
+              "title": "Is Lora",
+              "type": "boolean"
+            },
+            "last_checkpoint": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Checkpoint"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "last_request_time": {
+              "format": "date-time",
+              "title": "Last Request Time",
+              "type": "string"
+            },
+            "last_sampler_checkpoint": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Checkpoint"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "lora_rank": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Lora Rank"
+            },
+            "model_owner": {
+              "title": "Model Owner",
+              "type": "string"
+            },
+            "training_run_id": {
+              "title": "Training Run Id",
+              "type": "string"
+            },
+            "user_metadata": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "User Metadata"
+            }
+          },
+          "required": [
+            "training_run_id",
+            "base_model",
+            "model_owner",
+            "is_lora",
+            "last_request_time"
+          ],
+          "title": "TrainingRun",
+          "type": "object"
+        }
+      },
+      "properties": {
+        "cursor": {
+          "$ref": "#/$defs/Cursor"
+        },
+        "training_runs": {
+          "items": {
+            "$ref": "#/$defs/TrainingRun"
+          },
+          "title": "Training Runs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "training_runs",
+        "cursor"
+      ],
+      "title": "TrainingRunsResponse",
+      "type": "object"
+    },
+    "UnhandledExceptionEvent": {
+      "properties": {
+        "error_message": {
+          "title": "Error Message",
+          "type": "string"
+        },
+        "error_type": {
+          "title": "Error Type",
+          "type": "string"
+        },
+        "event": {
+          "enum": [
+            "SESSION_START",
+            "SESSION_END",
+            "UNHANDLED_EXCEPTION",
+            "GENERIC_EVENT"
+          ],
+          "title": "Event",
+          "type": "string"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_session_index": {
+          "title": "Event Session Index",
+          "type": "integer"
+        },
+        "severity": {
+          "enum": [
+            "DEBUG",
+            "INFO",
+            "WARNING",
+            "ERROR",
+            "CRITICAL"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "traceback": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Traceback"
+        }
+      },
+      "required": [
+        "error_message",
+        "error_type",
+        "event",
+        "event_id",
+        "event_session_index",
+        "severity",
+        "timestamp"
+      ],
+      "title": "UnhandledExceptionEvent",
+      "type": "object"
+    },
+    "UnloadModelRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "unload_model",
+          "default": "unload_model",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id"
+      ],
+      "title": "UnloadModelRequest",
+      "type": "object"
+    },
+    "UnloadModelResponse": {
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "type": {
+          "anyOf": [
+            {
+              "const": "unload_model",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        }
+      },
+      "required": [
+        "model_id"
+      ],
+      "title": "UnloadModelResponse",
+      "type": "object"
+    },
+    "UntypedAPIFuture": {
+      "properties": {
+        "model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Id"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id"
+      ],
+      "title": "UntypedAPIFuture",
+      "type": "object"
+    },
+    "WeightsInfoResponse": {
+      "description": "Minimal information for loading public checkpoints.",
+      "properties": {
+        "base_model": {
+          "title": "Base Model",
+          "type": "string"
+        },
+        "is_lora": {
+          "title": "Is Lora",
+          "type": "boolean"
+        },
+        "lora_rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lora Rank"
+        },
+        "train_attn": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Train Attn"
+        },
+        "train_mlp": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Train Mlp"
+        },
+        "train_unembed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Train Unembed"
+        }
+      },
+      "required": [
+        "base_model",
+        "is_lora"
+      ],
+      "title": "WeightsInfoResponse",
+      "type": "object"
+    }
+  },
+  "schema_version": 1,
+  "sdk": {
+    "name": "tinker",
+    "package_root": "/srv/silico-state/_shared/silico/experiments/exp_01kxr6gc0wf73s3d86qnevy9d1/worktree/experiments/experiment-4/.venv/lib/python3.12/site-packages/tinker",
+    "source_files": [
+      {
+        "path": "tinker/__init__.py",
+        "sha256": "411c69a8c0acf791bb7e6413e067b629af6a44d9586793281fc344ad2ee05b9e",
+        "size_bytes": 3181
+      },
+      {
+        "path": "tinker/_base_client.py",
+        "sha256": "31daf99cdd63447b53d2769bddf7f0a9283e34afcd9a9c99ac877bba8e2dac7f",
+        "size_bytes": 49402
+      },
+      {
+        "path": "tinker/_client.py",
+        "sha256": "4cd808caf99e45698028af9ce02f9a6e70fa933d114a376d383340df34397799",
+        "size_bytes": 9859
+      },
+      {
+        "path": "tinker/_compat.py",
+        "sha256": "6fbacf569cc5bc1a32d7c8384b5741aab4f0beb07e0a98b8a328aedd39012dcc",
+        "size_bytes": 7015
+      },
+      {
+        "path": "tinker/_constants.py",
+        "sha256": "7fd0488f9824d6f2a53cba68f09b6442e211c6b08d056b31c9e0dc1e778da342",
+        "size_bytes": 378
+      },
+      {
+        "path": "tinker/_exceptions.py",
+        "sha256": "7d77936c62c8b9d2d7187a208dbe482ac1549ce269fa030693739d6747bb590c",
+        "size_bytes": 5600
+      },
+      {
+        "path": "tinker/_files.py",
+        "sha256": "80c530f174cb79b126b1660328b93767182bcff0c25544557629e05c92d228ad",
+        "size_bytes": 3486
+      },
+      {
+        "path": "tinker/_models.py",
+        "sha256": "2067302a0b854d2d32e3b6346c6f70e4656ab60d87b293174d03f0fb96d0b030",
+        "size_bytes": 17333
+      },
+      {
+        "path": "tinker/_qs.py",
+        "sha256": "6ead718445d7a58a0990b1631c23316aae4bf762c5caef11a2f81511f9e1c789",
+        "size_bytes": 4925
+      },
+      {
+        "path": "tinker/_resource.py",
+        "sha256": "e6fc948ca1723ae991d50e445f6efd973323179b36e1f7b34e9ff189fe2a67ea",
+        "size_bytes": 578
+      },
+      {
+        "path": "tinker/_response.py",
+        "sha256": "2a28810497d8d8906623d815e562d077bdc7497fd2ec5a6b348d54d7aa42151b",
+        "size_bytes": 29058
+      },
+      {
+        "path": "tinker/_streaming.py",
+        "sha256": "11b52ceb5644af641b72d5834415b3cc24f76cf10813a40474d70aa7ce22036c",
+        "size_bytes": 8434
+      },
+      {
+        "path": "tinker/_types.py",
+        "sha256": "b087273ed80321f34382b06e4728b832c2efcd03e2e377410931bfdda0e929f9",
+        "size_bytes": 6236
+      },
+      {
+        "path": "tinker/_utils/__init__.py",
+        "sha256": "32f6040a36008120867544b22f405d4167434c5072f4c95e1ad4a1e5def934e6",
+        "size_bytes": 2653
+      },
+      {
+        "path": "tinker/_utils/_logs.py",
+        "sha256": "fd71f16f184bb3b646a0bf44f3807a1038b4a4496a5af79bade49c086b1f8e66",
+        "size_bytes": 1198
+      },
+      {
+        "path": "tinker/_utils/_proxy.py",
+        "sha256": "5371edc6a44c5036e8d51c185f544b81512b48ef75b3b3ac5cd7ead132a4e384",
+        "size_bytes": 1976
+      },
+      {
+        "path": "tinker/_utils/_reflection.py",
+        "sha256": "bc15f6a78b7571cfe93ba07459572ffa6c737f2d7c22716fbc6ea9d849f7f79c",
+        "size_bytes": 1386
+      },
+      {
+        "path": "tinker/_utils/_resources_proxy.py",
+        "sha256": "22a36182255f03b9c5bc95b3504e09ab61f7760f368d9d5ba11bc6e707699882",
+        "size_bytes": 590
+      },
+      {
+        "path": "tinker/_utils/_streams.py",
+        "sha256": "eb14819683f8488ff23602d553e5b390e87fe97e1d230561d76a5442aa8b982c",
+        "size_bytes": 290
+      },
+      {
+        "path": "tinker/_utils/_sync.py",
+        "sha256": "b60dadb98d48f10b47fc2c70f303bd103b1b6dcfe7650edad6dc1f167af4c017",
+        "size_bytes": 2894
+      },
+      {
+        "path": "tinker/_utils/_transform.py",
+        "sha256": "1a8d81271559a01570a97b3c16bc74bcab71886cc6afaa89dbf338531362fec6",
+        "size_bytes": 15786
+      },
+      {
+        "path": "tinker/_utils/_typing.py",
+        "sha256": "c61c4398f709711587d05e6c633a0275942c5ead96eefbe92ca7933e6e684c7f",
+        "size_bytes": 4645
+      },
+      {
+        "path": "tinker/_utils/_utils.py",
+        "sha256": "7764a65726b0baff13b5c5affb3b6904faa9193123880855484e0532a0bd685f",
+        "size_bytes": 12230
+      },
+      {
+        "path": "tinker/_version.py",
+        "sha256": "f6a8532cfe08042164d20f378781615317ab0d1fe81dbb8b38a74b22291b1526",
+        "size_bytes": 94
+      },
+      {
+        "path": "tinker/cli/__main__.py",
+        "sha256": "247ab486bf5d805cc9567ec89d2048297671e98298130e553af46e60433125c0",
+        "size_bytes": 1584
+      },
+      {
+        "path": "tinker/cli/client.py",
+        "sha256": "02d6793af7935292b5d3c1ee8faca2884391592abaea74001f2d6d5af320cfb1",
+        "size_bytes": 6071
+      },
+      {
+        "path": "tinker/cli/commands/__init__.py",
+        "sha256": "26646ed15372ae414ce62ba5fa894e6ea675cc3a8b3cd2809ba3e1a70f2d21f3",
+        "size_bytes": 42
+      },
+      {
+        "path": "tinker/cli/commands/checkpoint.py",
+        "sha256": "cceda9c61930c55d5940cdbf40d59f722d5b47f2baa340f211396c54e6fa8b74",
+        "size_bytes": 44642
+      },
+      {
+        "path": "tinker/cli/commands/run.py",
+        "sha256": "5dffbafd56f0a5b42498428e3d72c035dbbe15d1ae9d68655b88015aa0abc92e",
+        "size_bytes": 10492
+      },
+      {
+        "path": "tinker/cli/commands/version.py",
+        "sha256": "1fdf45755885882e31e2b8189a20050f4c28becbe2a51ec222049b6381144f0e",
+        "size_bytes": 406
+      },
+      {
+        "path": "tinker/cli/context.py",
+        "sha256": "a07d73ae4ac66f080c2e85669db15b918b4b948625c29debc0e7773daf423478",
+        "size_bytes": 638
+      },
+      {
+        "path": "tinker/cli/exceptions.py",
+        "sha256": "b57aaa2d76b4b90c4c64835d93122651ea9eed7b8e174c287e75caffab65df7c",
+        "size_bytes": 1060
+      },
+      {
+        "path": "tinker/cli/lazy_group.py",
+        "sha256": "aa02d0af8ad8cb046d87677a9013603cad68584d5184c3a6c28cc82b65821451",
+        "size_bytes": 2932
+      },
+      {
+        "path": "tinker/cli/output.py",
+        "sha256": "f6c94e9192b2909efb0f8455754f64d8d0b47742a45c92105a39984233886fe6",
+        "size_bytes": 6622
+      },
+      {
+        "path": "tinker/lib/_auth_token_provider.py",
+        "sha256": "3fcd03365839ce2088060effbc3826bae875d7262a24f51a03dc3a664d270545",
+        "size_bytes": 3815
+      },
+      {
+        "path": "tinker/lib/_jwt_auth.py",
+        "sha256": "0ea0cca8105627fa6684221e403250eee19b214c56a835b9515ca4e357da0844",
+        "size_bytes": 5359
+      },
+      {
+        "path": "tinker/lib/_jwt_auth_test.py",
+        "sha256": "a8baa91d3489276e869dcf564ce25114d50c6c3ae7ffcea1569d1a7434e12b02",
+        "size_bytes": 10027
+      },
+      {
+        "path": "tinker/lib/_pydantic_conv.py",
+        "sha256": "cadf3bab128c0fdf4703b161ead21e444a225564d1f68cf3f790f1f97c7e9cdd",
+        "size_bytes": 6726
+      },
+      {
+        "path": "tinker/lib/api_future_impl.py",
+        "sha256": "34d73875b8d4005a22172c6289a707ea6462f1877b1ff2bd549a1c10d38059bd",
+        "size_bytes": 24221
+      },
+      {
+        "path": "tinker/lib/async_tinker_provider.py",
+        "sha256": "5fdd6507ab9ce6edfa6098a39770ccd352c9cd1643028b4a28965eeda5511e71",
+        "size_bytes": 839
+      },
+      {
+        "path": "tinker/lib/chunked_fwdbwd_helpers.py",
+        "sha256": "3fd62db7c934fd836c8e9068eb28f4a51475d3664f6f27e99be7ec0a5f2cfe47",
+        "size_bytes": 4027
+      },
+      {
+        "path": "tinker/lib/client_connection_pool_type.py",
+        "sha256": "7a96fe79b74192336f5afea4947794d6bf0de301b3c5a711f2f04db83e0b1929",
+        "size_bytes": 252
+      },
+      {
+        "path": "tinker/lib/internal_client_holder.py",
+        "sha256": "03d80315add731ed609fb106805d8b7ed74bfa5ddbf2d3f65ff9c76d923113ba",
+        "size_bytes": 27786
+      },
+      {
+        "path": "tinker/lib/internal_client_holder_test.py",
+        "sha256": "5cf65739fe1013f2edac57c2f749e8f792f02f317566ea660dc73321d77c53d5",
+        "size_bytes": 6732
+      },
+      {
+        "path": "tinker/lib/public_interfaces/__init__.py",
+        "sha256": "4b3969e2fdea129a217c7a5b63b9f6a3f6666e60b13991e028a1ab4e9d6f665c",
+        "size_bytes": 377
+      },
+      {
+        "path": "tinker/lib/public_interfaces/api_future.py",
+        "sha256": "c1458f4648b3556857a916ee413f06dda9f0cd42953e85d89adc7e37683a0967",
+        "size_bytes": 4417
+      },
+      {
+        "path": "tinker/lib/public_interfaces/rest_client.py",
+        "sha256": "962e74c4146b3d8fac463760e491e09e5ca78629a229139cedfa460d67b0da6e",
+        "size_bytes": 39369
+      },
+      {
+        "path": "tinker/lib/public_interfaces/sampling_client.py",
+        "sha256": "d1cbbfb7330d640cf9baeb15a1c08bfd742f552d18d93a87b7dae60ba658a1ed",
+        "size_bytes": 22584
+      },
+      {
+        "path": "tinker/lib/public_interfaces/service_client.py",
+        "sha256": "c1d0443279966e08b128e9bbc4ed2a4ae3b099b731f56b0c67dd0d3aaa3b15b8",
+        "size_bytes": 19675
+      },
+      {
+        "path": "tinker/lib/public_interfaces/training_client.py",
+        "sha256": "55704aae699807a59b408e556e830494a563955dea83ff1f4d7f7c7efe314a16",
+        "size_bytes": 41683
+      },
+      {
+        "path": "tinker/lib/queue_state_logger.py",
+        "sha256": "62806bccea891bd21e7a47f0cc8619bac60ba31944d5ed05a45bb7958825f33f",
+        "size_bytes": 1610
+      },
+      {
+        "path": "tinker/lib/retry_handler.py",
+        "sha256": "774bfd2b9720780662505e49d74fa269b2b0face3725613bd2bd805b9c65e7bb",
+        "size_bytes": 12527
+      },
+      {
+        "path": "tinker/lib/retryable_exception.py",
+        "sha256": "053fabe0897f95cc9b2f8462a819e51eb9a57c9bd5200f445b7ee1d02e49cafc",
+        "size_bytes": 109
+      },
+      {
+        "path": "tinker/lib/service_client_test.py",
+        "sha256": "ff7927404df19ac1937655de8f14ab444872a4dbd3df879873281d30548fdf18",
+        "size_bytes": 901
+      },
+      {
+        "path": "tinker/lib/sidecar.py",
+        "sha256": "2f58e5fb4e4455b3c54720d347376a974061ec57f545a6dd3280cfddef42fcce",
+        "size_bytes": 27690
+      },
+      {
+        "path": "tinker/lib/sync_only.py",
+        "sha256": "7b996f6b34d1d1fdbd3b52e13f97986fffbcaaa22a57f11d683be4a3c97e9999",
+        "size_bytes": 2430
+      },
+      {
+        "path": "tinker/lib/telemetry.py",
+        "sha256": "3962ccbc4df1fe7c357ee9a43f4229cd9bfe213d466c52b83a839ff03bc6bf67",
+        "size_bytes": 15760
+      },
+      {
+        "path": "tinker/lib/telemetry_provider.py",
+        "sha256": "6317f40e96b6b9fb920c2ad825a38a825d08269ed62a1095ec7505baa083bffa",
+        "size_bytes": 263
+      },
+      {
+        "path": "tinker/lib/telemetry_test.py",
+        "sha256": "6f3e3201cc1f16a21d92ff6659f8978b16f1562341641642254ab9dcdbe7b718",
+        "size_bytes": 29950
+      },
+      {
+        "path": "tinker/proto/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      {
+        "path": "tinker/proto/request_conv.py",
+        "sha256": "a3e8a979b5345c8aed093495100a0f302fda47553d4bd6639167ffb1dceddccd",
+        "size_bytes": 4346
+      },
+      {
+        "path": "tinker/proto/response_conv.py",
+        "sha256": "f05a2891f8f7db3d4376dcf23d4acd045e77e426aaac08354805397da37a11ff",
+        "size_bytes": 9124
+      },
+      {
+        "path": "tinker/proto/tinker_public_pb2.py",
+        "sha256": "3b4b95dcfd691cbb1fd9991d2315b171c012aaa00e8bdb3d052137a448f9bfc8",
+        "size_bytes": 6506
+      },
+      {
+        "path": "tinker/resources/__init__.py",
+        "sha256": "f2eafcaaf2bad60fb2a900f3b9c40bc619079a68f88021767c77f4d5635b17ef",
+        "size_bytes": 749
+      },
+      {
+        "path": "tinker/resources/futures.py",
+        "sha256": "91019418599a3f52d1aa65a6481d1648adb46d54897c10d004c89bd32be1eb03",
+        "size_bytes": 3372
+      },
+      {
+        "path": "tinker/resources/models.py",
+        "sha256": "b0f7f814c1ff09438b7210299ad85a7c71cbc8864fa9594af729ffc5fec6707b",
+        "size_bytes": 6215
+      },
+      {
+        "path": "tinker/resources/sampling.py",
+        "sha256": "6220301e4c684989bff50e8d5b1f1ac0b6d8d837cc53ec504f837677ea82a9aa",
+        "size_bytes": 2226
+      },
+      {
+        "path": "tinker/resources/service.py",
+        "sha256": "06988c3f7a240aa6f11f44159c666ea1173c78acd7fd2f5fe220e3ea9c34b8f5",
+        "size_bytes": 9613
+      },
+      {
+        "path": "tinker/resources/telemetry.py",
+        "sha256": "b36df097b40788bf91ef22d39fa0d0ff552d1720cb15c52125cc53dff1649d0d",
+        "size_bytes": 2997
+      },
+      {
+        "path": "tinker/resources/training.py",
+        "sha256": "736c2795943f1c906245d0451c9bd95f8c00be5b20b7ef2c1dfeec408d11545f",
+        "size_bytes": 7144
+      },
+      {
+        "path": "tinker/resources/weights.py",
+        "sha256": "9b0c3d1be5a27dc26e3d9b607a8fd7655ba21a96b01f958eca68c4b84761f713",
+        "size_bytes": 12279
+      },
+      {
+        "path": "tinker/types/__init__.py",
+        "sha256": "0b62b5ff279cede6fa59688a6106a2edbc59cfd84dc62d2fb11b8b504ad8c5af",
+        "size_bytes": 5860
+      },
+      {
+        "path": "tinker/types/_pydantic_types/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0
+      },
+      {
+        "path": "tinker/types/_pydantic_types/datum.py",
+        "sha256": "528b5cf91187ba36c47d4325a199cb0915e89f52801c9b676ca73c587d205a64",
+        "size_bytes": 3291
+      },
+      {
+        "path": "tinker/types/_pydantic_types/forward_backward_input.py",
+        "sha256": "61630db7032fd3233b46862e89390dac104f84d8e248b98b5f0c7e15da9fd101",
+        "size_bytes": 544
+      },
+      {
+        "path": "tinker/types/_pydantic_types/forward_backward_output.py",
+        "sha256": "52f9eb807fb996f6addb7be0654970df0aeb74b61dbc8f9208a5e4228dee74cb",
+        "size_bytes": 2500
+      },
+      {
+        "path": "tinker/types/_pydantic_types/forward_backward_request.py",
+        "sha256": "422c19238de0b959049dd3adc59321a3a9a3a8fc4f810a479fa7ea8b908fd8f8",
+        "size_bytes": 517
+      },
+      {
+        "path": "tinker/types/_pydantic_types/forward_request.py",
+        "sha256": "003809c4b6f122a12ddd3c8ddceb86ba8a8026bd75ae7bb5cc2679b351f16330",
+        "size_bytes": 492
+      },
+      {
+        "path": "tinker/types/_pydantic_types/get_info_response.py",
+        "sha256": "444e9db5384c96a1e7567dc0447b5aaf0ca5b22820ca3a35555b61db3f01db3e",
+        "size_bytes": 1221
+      },
+      {
+        "path": "tinker/types/_pydantic_types/get_sampler_response.py",
+        "sha256": "b642453803d445fd22453dedbca52eb3e0e8202033bb3e5b4bda0072cc35f3e4",
+        "size_bytes": 243
+      },
+      {
+        "path": "tinker/types/_pydantic_types/load_weights_response.py",
+        "sha256": "05cbe459c7290078d72a20252e17118dfb9c7d30042653e29b8bf18d3a8367bd",
+        "size_bytes": 284
+      },
+      {
+        "path": "tinker/types/_pydantic_types/model_input.py",
+        "sha256": "0b1d3d1c9a427fc18bf316767393aa55ad0424cb6767f74b52ac025928376995",
+        "size_bytes": 1725
+      },
+      {
+        "path": "tinker/types/_pydantic_types/optim_step_response.py",
+        "sha256": "f1198f11712d1cc34ee37b7c934fb40ffbb7961d6a2e0624e869530d6ec92050",
+        "size_bytes": 208
+      },
+      {
+        "path": "tinker/types/_pydantic_types/sample_response.py",
+        "sha256": "cbc84a5059e9d0db2e3b141b3bf4f9522f692ffed7c2f7a2563e943c97c9203f",
+        "size_bytes": 933
+      },
+      {
+        "path": "tinker/types/_pydantic_types/sampled_sequence.py",
+        "sha256": "2b061f92be0897cc662f9b566dfd025ee1e9afdc6db9018625c9f9fc8da1ff8f",
+        "size_bytes": 365
+      },
+      {
+        "path": "tinker/types/_pydantic_types/sampling_params.py",
+        "sha256": "3f23917fd7d37cd2ae8a788e6b2c4eb841e0bf4de97e0c222971f4b2f47d9815",
+        "size_bytes": 579
+      },
+      {
+        "path": "tinker/types/_pydantic_types/save_weights_for_sampler_response.py",
+        "sha256": "cff8bb2e127e136caaff91a47bb560f44f8eeb636a2b2d882639b3a3468f7163",
+        "size_bytes": 668
+      },
+      {
+        "path": "tinker/types/_pydantic_types/stop_reason.py",
+        "sha256": "fdcfb27511492925d453ddc9d7b544aa39845003fab82af5cdd56dbca3c0c159",
+        "size_bytes": 100
+      },
+      {
+        "path": "tinker/types/_pydantic_types/tensor_data.py",
+        "sha256": "779817db6bc0a99ada4d0b50d471fb387db84e650bf6337bd9a2c1e161d31eb2",
+        "size_bytes": 5845
+      },
+      {
+        "path": "tinker/types/audit_log_entry.py",
+        "sha256": "069f38eddc6b254857fbcbe67375dd5aba7c3154d99daeebd08b36effd44c77f",
+        "size_bytes": 582
+      },
+      {
+        "path": "tinker/types/audit_log_response.py",
+        "sha256": "d11f36f8fdcce700eb519f1c5ab19172972141ee9fc48223cafe4f9808b89975",
+        "size_bytes": 331
+      },
+      {
+        "path": "tinker/types/auth_token_response.py",
+        "sha256": "1b3b375878c5e0f1fb0bb85e539c2805d1120739cb03747531fa2afecdc7e2e2",
+        "size_bytes": 152
+      },
+      {
+        "path": "tinker/types/checkpoint.py",
+        "sha256": "2ff969ce3bdede63ae84b712327050c8dc9e5c618f2c02bc9964dc0a1ee54d50",
+        "size_bytes": 1909
+      },
+      {
+        "path": "tinker/types/checkpoint_archive_url_response.py",
+        "sha256": "cd92095c0733807a201f00fe25087c18618c483f196cfa3129b682adf1ed8433",
+        "size_bytes": 310
+      },
+      {
+        "path": "tinker/types/checkpoints_list_response.py",
+        "sha256": "a57e1e1da366b9dd9e8b3d3ebcd2b422534feba3f70874e04dae093ef0bbe7b9",
+        "size_bytes": 378
+      },
+      {
+        "path": "tinker/types/client_config_request.py",
+        "sha256": "afacd6e9058fedcd1334f829cd9753f808676b4fd1df36b9d15ded12aab934f2",
+        "size_bytes": 220
+      },
+      {
+        "path": "tinker/types/client_config_response.py",
+        "sha256": "dca00b4984d1f5b88d42d2cfede9b37e6f02e101f3a1df057e8d84bdfd83015d",
+        "size_bytes": 2129
+      },
+      {
+        "path": "tinker/types/create_model_request.py",
+        "sha256": "51563cfcefe077014b648a2affce0d7cd6771f911966ebb81f4b26bf7bf0ba9f",
+        "size_bytes": 791
+      },
+      {
+        "path": "tinker/types/create_model_response.py",
+        "sha256": "49a22c61fe0898e0c6d2de08826dc9764afc68a745c72b2256ba0c28ba0fff6a",
+        "size_bytes": 250
+      },
+      {
+        "path": "tinker/types/create_sampling_session_request.py",
+        "sha256": "a72ef65089011ce00bf5f39303fce063c835756dbde4064b0b9355b7a0f80dfd",
+        "size_bytes": 1032
+      },
+      {
+        "path": "tinker/types/create_sampling_session_response.py",
+        "sha256": "bad7de4e0f6bbc4c9164c921198c262e8e37f6d4351f56b4e60157cbce23d597",
+        "size_bytes": 313
+      },
+      {
+        "path": "tinker/types/create_session_request.py",
+        "sha256": "fc2391c91519366311f48e88e5ee116dcc172d55c4db44b92ed4b5b17ce6319e",
+        "size_bytes": 559
+      },
+      {
+        "path": "tinker/types/create_session_response.py",
+        "sha256": "ccf912e04cc3010046751558bf6d45142f330dea0a35929781edfeb21824855f",
+        "size_bytes": 339
+      },
+      {
+        "path": "tinker/types/cursor.py",
+        "sha256": "a359451eb42d7e11704f3e01569d2d6e18d051de385b9f6bd5e06b3ce3ff801d",
+        "size_bytes": 270
+      },
+      {
+        "path": "tinker/types/datum.py",
+        "sha256": "ea3d6f41f4de1689d8ee1a5f0b0049706542f5e5d805254054cd9ca4558bbf8a",
+        "size_bytes": 2709
+      },
+      {
+        "path": "tinker/types/encoded_text_chunk.py",
+        "sha256": "0787bf9929a33ba8c8bf2895a5f2d5fc3872874f6875701a6be2c3c5fa77c04d",
+        "size_bytes": 354
+      },
+      {
+        "path": "tinker/types/event_type.py",
+        "sha256": "998789cac3a900fe887bf6a58daf78cce7b11825dfa5d1f9786cc8f6a4a286a7",
+        "size_bytes": 184
+      },
+      {
+        "path": "tinker/types/forward_backward_input.py",
+        "sha256": "4bc876aa2eb0646d16b3e7c49344782a9eba2881f682d379da50899d809724de",
+        "size_bytes": 613
+      },
+      {
+        "path": "tinker/types/forward_backward_output.py",
+        "sha256": "2016ea55085de8643966c2335e93517c38d41b5cce1accfaa53fbc1a02e8a99e",
+        "size_bytes": 1790
+      },
+      {
+        "path": "tinker/types/forward_backward_request.py",
+        "sha256": "4f0b8edaeb715ba6c482a273f6420e10cab951a49188289d886a4efb4d114771",
+        "size_bytes": 386
+      },
+      {
+        "path": "tinker/types/forward_request.py",
+        "sha256": "b6587e67b036a674389f271a0180579bacd24774fae7d21302b11949646efb17",
+        "size_bytes": 361
+      },
+      {
+        "path": "tinker/types/future_retrieve_request.py",
+        "sha256": "2c0e1ccb101e0c9cac3c85bac251d445dbbd8f3b82e9f00c37ffed688a624df4",
+        "size_bytes": 428
+      },
+      {
+        "path": "tinker/types/future_retrieve_response.py",
+        "sha256": "f74ed7d7aa92c05d1ff7c65964e5e14ab600c40c7314e89c9f42d8e3d38aaf04",
+        "size_bytes": 900
+      },
+      {
+        "path": "tinker/types/generic_event.py",
+        "sha256": "35639edc7bc407205c6a0b47fdd9a58f243490c966505f7ed030359bb22cb420",
+        "size_bytes": 534
+      },
+      {
+        "path": "tinker/types/get_info_request.py",
+        "sha256": "a3a87da786095875451bb742be06e7b9d9f7490db3d048930eaf7b94dacd0302",
+        "size_bytes": 411
+      },
+      {
+        "path": "tinker/types/get_info_response.py",
+        "sha256": "c375e620e624402b5e3fd1ca0a1220b83968de7f5a6a7ce4e3468adc8c324933",
+        "size_bytes": 214
+      },
+      {
+        "path": "tinker/types/get_sampler_response.py",
+        "sha256": "eec12cdb6b35e6a598ef21af7b828b86706a1f6fdf369f293831caf2dceeb682",
+        "size_bytes": 125
+      },
+      {
+        "path": "tinker/types/get_server_capabilities_response.py",
+        "sha256": "31596140dc57cc4a3b3dccc904e0554c6dd5e583f90129a683e987a3636849ad",
+        "size_bytes": 649
+      },
+      {
+        "path": "tinker/types/get_session_response.py",
+        "sha256": "ffd33bf72444d21707e4a466050de2bf6f97db25be3da321614d6b0e093888cf",
+        "size_bytes": 326
+      },
+      {
+        "path": "tinker/types/health_response.py",
+        "sha256": "d877addf859a5f3e2128fe41c83dca5c75f84cd24f87cdb4361c02538a0e0aef",
+        "size_bytes": 162
+      },
+      {
+        "path": "tinker/types/image_asset_pointer_chunk.py",
+        "sha256": "2d7c6bb5848c641fdeba275c69fe349d2c27afa9e5b8695191b1d2f39ed03dda",
+        "size_bytes": 889
+      },
+      {
+        "path": "tinker/types/image_chunk.py",
+        "sha256": "b99c441203175cc18cefea2111b44f474e61996b124364b9d5129f41556912ba",
+        "size_bytes": 1385
+      },
+      {
+        "path": "tinker/types/list_sessions_response.py",
+        "sha256": "de2de584060c7242cf6886b5df48512d50da6bb4d976b1a1f1b3ee9e1e80f4e2",
+        "size_bytes": 161
+      },
+      {
+        "path": "tinker/types/load_weights_request.py",
+        "sha256": "d5a24ac8389cd9a8c9dcc625a239e8eb8f36035e926fcc78235e91d318148c01",
+        "size_bytes": 784
+      },
+      {
+        "path": "tinker/types/load_weights_response.py",
+        "sha256": "18c84058d6ca6c1f753d598d3204a64d3255f5a78477966fe597ab27784a5ce7",
+        "size_bytes": 129
+      },
+      {
+        "path": "tinker/types/lora_config.py",
+        "sha256": "6571b7f50c7ef3eadfef6e1431cfbd2098c28e9e897018d3f105451b135c7470",
+        "size_bytes": 632
+      },
+      {
+        "path": "tinker/types/loss_fn_inputs.py",
+        "sha256": "8089555e43ae9461890c9791cded811a3eeb26a370e431e68c3ffd3f5984f0dc",
+        "size_bytes": 179
+      },
+      {
+        "path": "tinker/types/loss_fn_output.py",
+        "sha256": "4d32453603abee379ac7df97b8d375f772f8916e23529b64aa6a630bb7cd3c78",
+        "size_bytes": 179
+      },
+      {
+        "path": "tinker/types/loss_fn_type.py",
+        "sha256": "a2589850530bf25f97039dc8fd42419aa94b4e68c21900de3b983879c829fef8",
+        "size_bytes": 194
+      },
+      {
+        "path": "tinker/types/model_id.py",
+        "sha256": "eabcbac136a232dd228632880226480ede6822ad01d3499bef28f640d8851a89",
+        "size_bytes": 89
+      },
+      {
+        "path": "tinker/types/model_input.py",
+        "sha256": "b503b66548e2ad69edc01790823a7d068610ae4cb8e6df0b310b56afde4f69d8",
+        "size_bytes": 92
+      },
+      {
+        "path": "tinker/types/model_input_chunk.py",
+        "sha256": "636ca68a1df64b71e3cc6cb8aadcbd16e1b081152295d910355e63d5bcf422ba",
+        "size_bytes": 433
+      },
+      {
+        "path": "tinker/types/optim_step_request.py",
+        "sha256": "ae1893ae195599505e5915d7f75bb2a48f54175cc145d7bd87ea44c7352406cf",
+        "size_bytes": 1212
+      },
+      {
+        "path": "tinker/types/optim_step_response.py",
+        "sha256": "ded0f405195f8e83527cf1b86f6a5068ade246738d865c5fd361aa37f9b5e4a9",
+        "size_bytes": 121
+      },
+      {
+        "path": "tinker/types/request_error_category.py",
+        "sha256": "04ea1e2e59e13b84f7a1940f40e9c2afc9fd593c6b17fb2a5963208e3a602956",
+        "size_bytes": 165
+      },
+      {
+        "path": "tinker/types/request_failed_response.py",
+        "sha256": "2f3ad7ef22e3e6f0ee337f95ad43a2fe250c084478b54d66d7dcabca682d2865",
+        "size_bytes": 254
+      },
+      {
+        "path": "tinker/types/request_id.py",
+        "sha256": "d8a17c09fa45ffee11d51d1b484bfbe11016a421ef242b9f5cb28837f8c78b45",
+        "size_bytes": 93
+      },
+      {
+        "path": "tinker/types/sample_request.py",
+        "sha256": "b6e691453155deca7a4785eac2c4519ca6443bd20ab9db33ecd97a48794fb17d",
+        "size_bytes": 1731
+      },
+      {
+        "path": "tinker/types/sample_response.py",
+        "sha256": "1fc77df8d412ac231bffe1f0ce4a8f4d7de403f371e39ffd5954cc94be925939",
+        "size_bytes": 4276
+      },
+      {
+        "path": "tinker/types/sampled_sequence.py",
+        "sha256": "152039982be568cbad7dd09302c3542af8a6cea01772d3230195ed18c2d41efa",
+        "size_bytes": 2090
+      },
+      {
+        "path": "tinker/types/sampling_params.py",
+        "sha256": "0840fdb789e2b25ade4ae2e5369df3eb6a5b59315a10d981fd948e53ea0822fc",
+        "size_bytes": 108
+      },
+      {
+        "path": "tinker/types/save_weights_for_sampler_request.py",
+        "sha256": "f2588caadb039c459cab38eb83bcd67fb41d1f1fea39d0966d67cb37dd915090",
+        "size_bytes": 772
+      },
+      {
+        "path": "tinker/types/save_weights_for_sampler_response.py",
+        "sha256": "ddad0c004684a096c8f3a074a91148961e7d01c55fb5468c6d92059e53fa8e09",
+        "size_bytes": 372
+      },
+      {
+        "path": "tinker/types/save_weights_request.py",
+        "sha256": "49443f24c7dbfb16528031440a340083b19a7c6e06038032e30eabacdd43d3cc",
+        "size_bytes": 778
+      },
+      {
+        "path": "tinker/types/save_weights_response.py",
+        "sha256": "d90cc5ef56d24b8aff20d916fcfedd3ca350102f3f668729c7260ce0bdd4baf5",
+        "size_bytes": 301
+      },
+      {
+        "path": "tinker/types/session_end_event.py",
+        "sha256": "378d9b456e9c56c8e22a5f939abe8c44d2f654a0cb65c5d840fefe9561ac7a85",
+        "size_bytes": 428
+      },
+      {
+        "path": "tinker/types/session_heartbeat_request.py",
+        "sha256": "7ed0584a5103d47ad7e9647145c4bdbafff1f91c02d06a70c2744c11759b4530",
+        "size_bytes": 274
+      },
+      {
+        "path": "tinker/types/session_heartbeat_response.py",
+        "sha256": "bda0e2c6287c5d4dee81ea9c737701062a7cec962210fba4e6a9804493c87493",
+        "size_bytes": 217
+      },
+      {
+        "path": "tinker/types/session_start_event.py",
+        "sha256": "ceee50e6ca4ec9c9285acac9ae85ba749169414ed839969e807c03dffb149e5a",
+        "size_bytes": 378
+      },
+      {
+        "path": "tinker/types/severity.py",
+        "sha256": "ee701b2892f68c2c20d00b2b3508ec085fd87b31d785b41bc123b713afad6ae4",
+        "size_bytes": 153
+      },
+      {
+        "path": "tinker/types/shared/__init__.py",
+        "sha256": "fbbe85229771c23d3b764dd9469c0bf08584e3ed22472df32978b790eab47914",
+        "size_bytes": 69
+      },
+      {
+        "path": "tinker/types/shared/untyped_api_future.py",
+        "sha256": "2f61abb6dd5ac89624543729cc61a1ecfe6795c36bfa7b60e702120e0586a2cf",
+        "size_bytes": 263
+      },
+      {
+        "path": "tinker/types/stop_reason.py",
+        "sha256": "34dd5430f497347eebf7a788987d5bb9661d9babf124ab9bfd0bee7b88de923c",
+        "size_bytes": 92
+      },
+      {
+        "path": "tinker/types/telemetry_batch.py",
+        "sha256": "24ef306ddeb5a735aa62ffb69dc9c69985fc81fd0b820946ee5afc6d9da2595a",
+        "size_bytes": 319
+      },
+      {
+        "path": "tinker/types/telemetry_event.py",
+        "sha256": "0eda3759aa4140e944badd25c8607f6979bbbf700988a4c0399565e4ec3f5720",
+        "size_bytes": 414
+      },
+      {
+        "path": "tinker/types/telemetry_response.py",
+        "sha256": "5f656c36e16f7e7cd9c060a4e759db9375607ea2376dfe76b5366d164c194252",
+        "size_bytes": 174
+      },
+      {
+        "path": "tinker/types/telemetry_send_request.py",
+        "sha256": "94df01f0256d1d3633c4600835a6013dd58f55566dec71675443e8e046b9bb9d",
+        "size_bytes": 333
+      },
+      {
+        "path": "tinker/types/tensor_data.py",
+        "sha256": "9c003419653ac369e19bcd096a4d05d7e7d22e28463873d102564ebf77963bd7",
+        "size_bytes": 7321
+      },
+      {
+        "path": "tinker/types/tensor_dtype.py",
+        "sha256": "77f15a29782475faf0689899cf1cc83072bf1ea9622029c65ac602caa9538819",
+        "size_bytes": 130
+      },
+      {
+        "path": "tinker/types/topk_prompt_logprobs.py",
+        "sha256": "c8cce6e23f5e3ba1b2392defa3a8f6bb063cbd7bc72ed3d6eebfdabf0c2bdbab",
+        "size_bytes": 675
+      },
+      {
+        "path": "tinker/types/training_run.py",
+        "sha256": "ffa42e84e9b745f3314c8c5b60a9c78c059183a4d61021918947e8d83a1d978e",
+        "size_bytes": 1075
+      },
+      {
+        "path": "tinker/types/training_runs_response.py",
+        "sha256": "3a0888c4afd6cd51bdf62f843a8fcaa2565352ee06e63fa760adc25898399daf",
+        "size_bytes": 303
+      },
+      {
+        "path": "tinker/types/try_again_response.py",
+        "sha256": "5dae8b497ac2b285784a19e57c439f6be38f2fcc4c5585658ddbfe78cec672c4",
+        "size_bytes": 325
+      },
+      {
+        "path": "tinker/types/unhandled_exception_event.py",
+        "sha256": "e7afc9a3a049727e07ae425f612199b87d3ad663ba446ee05448e71fc0fcd1aa",
+        "size_bytes": 543
+      },
+      {
+        "path": "tinker/types/unload_model_request.py",
+        "sha256": "0d780aa627de82f46424abcdf1a73fd0e96241c0c99822b6361d55203189d845",
+        "size_bytes": 427
+      },
+      {
+        "path": "tinker/types/unload_model_response.py",
+        "sha256": "a68146ed8b3c648a3ae44ac13d772ab44e32a30728bf3ed2e96e42d7e432a42d",
+        "size_bytes": 279
+      },
+      {
+        "path": "tinker/types/weights_info_response.py",
+        "sha256": "bd911cf01fc5be3fc323fb1e2a165d9e00da909da6ec3898b6f708c57e451c84",
+        "size_bytes": 353
+      }
+    ],
+    "version": "0.22.3",
+    "wheel": {
+      "filename": "tinker-0.22.3-py3-none-any.whl",
+      "sha256": "42b1a571c7a848f756bbedd841b9e2fe17d4dcec6f9fea88aa6da3e01849648f",
+      "size_bytes": 232521
+    }
+  }
+}

@@ -350,4 +350,18 @@ class MilesBackend(BackendProtocol):
         self.models.pop(model_id, None)
         self.pending.pop(model_id, None)
         if trainer is not None and hasattr(trainer, "close"):
-            trainer.close()
+            self.resolve_call(trainer.close)
+
+    def close(self) -> None:
+        """Release each owned trainer and rollout resource once."""
+        resources = [*self.trainers.values(), *self.engines.values()]
+        self.trainers.clear()
+        self.engines.clear()
+        seen: set[int] = set()
+        for resource in resources:
+            if id(resource) in seen:
+                continue
+            seen.add(id(resource))
+            close = getattr(resource, "close", None) or getattr(resource, "dispose", None)
+            if close is not None:
+                self.resolve_call(close)

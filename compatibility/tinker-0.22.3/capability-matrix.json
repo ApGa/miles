@@ -1,0 +1,1030 @@
+{
+  "artifact_scope": "CPU protocol compatibility only; no recipe or real-model GPU execution is claimed.",
+  "capability_tests": {
+    "CONTROL": "tests/tinker/test_official_client.py::test_session_capabilities_lora_and_full_parameter_metadata",
+    "DISTILL": "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs",
+    "DPO": "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+    "LOGPROBS": "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs",
+    "MM": "tests/tinker/test_compatibility_artifact.py::test_official_client_multimodal_input",
+    "NONE": "tests/tinker/test_official_client.py::test_session_capabilities_lora_and_full_parameter_metadata",
+    "RL": "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+    "RM": "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+    "SAMPLE": "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling",
+    "SDFT": "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs",
+    "SFT": "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+  },
+  "provenance": {
+    "astraflow_commit": "9417152f9443",
+    "skyrl_commit": "0835f2145b2b",
+    "tinker_cookbook_commit": "3e04119ce293a2b6ba5284e35267c9ba6d27c5da",
+    "tinker_sdk_version": "0.22.3",
+    "tinker_wheel": {
+      "filename": "tinker-0.22.3-py3-none-any.whl",
+      "sha256": "42b1a571c7a848f756bbedd841b9e2fe17d4dcec6f9fea88aa6da3e01849648f",
+      "size_bytes": 232521
+    }
+  },
+  "rows": [
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": "model_info.DEFAULT_MODEL_NAME",
+      "entrypoint": "tinker_cookbook.recipes.sl_basic",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "basic",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/sl_basic.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "SFT"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract"
+      ],
+      "default_model": "model_info.DEFAULT_MODEL_NAME",
+      "entrypoint": "tinker_cookbook.recipes.rl_basic",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "basic",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rl_basic.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.sl_loop",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "basic",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/sl_loop.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "SFT"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.rl_loop",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "basic",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rl_loop.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.chat_sl.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "chat_sl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/chat_sl/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "SFT"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": null,
+      "entrypoint": "tinker_cookbook.recipes.chat_sl.sweep.cli",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "chat_sl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/chat_sl/sweep/cli.py",
+      "role": "orchestration",
+      "tinker_capabilities": [
+        "SFT",
+        "RL"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": "open-model sweep grid",
+      "entrypoint": "tinker_cookbook.recipes.chat_sl.sweep.launch_all",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "chat_sl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/chat_sl/sweep/launch_all.py",
+      "role": "orchestration",
+      "tinker_capabilities": [
+        "SFT"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_official_client.py::test_session_capabilities_lora_and_full_parameter_metadata"
+      ],
+      "default_model": null,
+      "entrypoint": "tinker_cookbook.recipes.chat_sl.sweep.analyze",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "chat_sl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/chat_sl/sweep/analyze.py",
+      "role": "analysis",
+      "tinker_capabilities": [
+        "NONE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B",
+      "entrypoint": "tinker_cookbook.recipes.math_rl.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "math_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/math_rl/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B",
+      "entrypoint": "tinker_cookbook.recipes.code_rl.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated",
+        "external_environment_contract"
+      ],
+      "external_environment_contract": true,
+      "family": "code_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/code_rl/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.preference.dpo.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "preference",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/preference/dpo/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "DPO"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling",
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.preference.rlhf.rlhf_pipeline",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "preference",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/preference/rlhf/rlhf_pipeline.py",
+      "role": "orchestration",
+      "tinker_capabilities": [
+        "SFT",
+        "RM",
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.preference.shorter.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "preference",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/preference/shorter/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.6-35B-A3B",
+      "entrypoint": "tinker_cookbook.recipes.prompt_distillation.create_data",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "prompt_distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/prompt_distillation/create_data.py",
+      "role": "data",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": "Qwen/Qwen3.6-35B-A3B",
+      "entrypoint": "tinker_cookbook.recipes.prompt_distillation.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "prompt_distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/prompt_distillation/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "SFT"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.multiplayer_rl.guess_number.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "multiplayer_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/multiplayer_rl/guess_number/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.multiplayer_rl.twenty_questions.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "multiplayer_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/multiplayer_rl/twenty_questions/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.multiplayer_rl.text_arena.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "multiplayer_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/multiplayer_rl/text_arena/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.multiplayer_rl.text_arena.play",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "multiplayer_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/multiplayer_rl/text_arena/play.py",
+      "role": "interactive",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs",
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.distillation.off_policy_reasoning",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/distillation/off_policy_reasoning.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "SFT",
+        "DISTILL"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B-Base",
+      "entrypoint": "tinker_cookbook.recipes.distillation.on_policy_distillation",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/distillation/on_policy_distillation.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "DISTILL",
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B",
+      "entrypoint": "tinker_cookbook.recipes.distillation.on_policy_multi_teacher",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/distillation/on_policy_multi_teacher.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "DISTILL",
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "moonshotai/Kimi-K2.6",
+      "entrypoint": "tinker_cookbook.recipes.distillation.on_policy_distillation_harbor_multi_turn",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated",
+        "external_environment_contract"
+      ],
+      "external_environment_contract": true,
+      "family": "distillation",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/distillation/on_policy_distillation_harbor_multi_turn.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "DISTILL",
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_official_client.py::test_session_capabilities_lora_and_full_parameter_metadata"
+      ],
+      "default_model": null,
+      "entrypoint": "tinker_cookbook.recipes.rubric.generate_data",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "rubric",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rubric/generate_data.py",
+      "role": "data",
+      "tinker_capabilities": [
+        "NONE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "configurable policy and grader",
+      "entrypoint": "tinker_cookbook.recipes.rubric.debug_env",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "rubric",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rubric/debug_env.py",
+      "role": "eval",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B",
+      "entrypoint": "tinker_cookbook.recipes.rubric.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "rubric",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rubric/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-9B",
+      "entrypoint": "tinker_cookbook.recipes.rubric.prometheus_experimental",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "rubric",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/rubric/prometheus_experimental.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.verifiers_rl.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "verifiers_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/verifiers_rl/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "configurable",
+      "entrypoint": "tinker_cookbook.recipes.verifiers_rl.evaluate",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "verifiers_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/verifiers_rl/evaluate.py",
+      "role": "eval",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_multimodal_input",
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": "Qwen/Qwen3.5-397B-A17B",
+      "entrypoint": "tinker_cookbook.recipes.vlm_classifier.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "vlm_classifier",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/vlm_classifier/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "SFT",
+        "MM"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_multimodal_input",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "checkpoint argument",
+      "entrypoint": "tinker_cookbook.recipes.vlm_classifier.eval",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "vlm_classifier",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/vlm_classifier/eval.py",
+      "role": "eval",
+      "tinker_capabilities": [
+        "SAMPLE",
+        "MM"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_multimodal_input",
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": "Qwen/Qwen3.5-397B-A17B",
+      "entrypoint": "tinker_cookbook.recipes.vlm_classifier.sweep",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "vlm_classifier",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/vlm_classifier/sweep.py",
+      "role": "orchestration",
+      "tinker_capabilities": [
+        "SFT",
+        "MM"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_multimodal_input",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-397B-A17B",
+      "entrypoint": "tinker_cookbook.recipes.vlm_classifier.eval_sweep",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "vlm_classifier",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/vlm_classifier/eval_sweep.py",
+      "role": "eval",
+      "tinker_capabilities": [
+        "SAMPLE",
+        "MM"
+      ]
+    },
+    {
+      "cpu_contract_tests": [],
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.asr.sl_train",
+      "evidence_status": [
+        "unsupported_proprietary"
+      ],
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/asr/sl_train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "SFT",
+        "MM"
+      ],
+      "unsupported_reason": "Requires the proprietary Inkling/audio checkpoint or capability; this service does not claim support."
+    },
+    {
+      "cpu_contract_tests": [],
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.asr.rl_train",
+      "evidence_status": [
+        "unsupported_proprietary"
+      ],
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/asr/rl_train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE",
+        "MM"
+      ],
+      "unsupported_reason": "Requires the proprietary Inkling/audio checkpoint or capability; this service does not claim support."
+    },
+    {
+      "cpu_contract_tests": [],
+      "default_model": null,
+      "entrypoint": "tinker_cookbook.recipes.audio.emotion.prepare_data",
+      "evidence_status": [
+        "unsupported_proprietary"
+      ],
+      "external_environment_contract": false,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/emotion/prepare_data.py",
+      "role": "data",
+      "tinker_capabilities": [
+        "NONE"
+      ],
+      "unsupported_reason": "Requires the proprietary Inkling/audio checkpoint or capability; this service does not claim support."
+    },
+    {
+      "cpu_contract_tests": [],
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.emotion.sl_train",
+      "evidence_status": [
+        "unsupported_proprietary"
+      ],
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/emotion/sl_train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "SFT",
+        "MM"
+      ],
+      "unsupported_reason": "Requires the proprietary Inkling/audio checkpoint or capability; this service does not claim support."
+    },
+    {
+      "cpu_contract_tests": [],
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.emotion.rl_train",
+      "evidence_status": [
+        "unsupported_proprietary"
+      ],
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/emotion/rl_train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE",
+        "MM"
+      ],
+      "unsupported_reason": "Requires the proprietary Inkling/audio checkpoint or capability; this service does not claim support."
+    },
+    {
+      "cpu_contract_tests": [],
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.emotion.evaluate",
+      "evidence_status": [
+        "unsupported_proprietary"
+      ],
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/emotion/evaluate.py",
+      "role": "eval",
+      "tinker_capabilities": [
+        "SAMPLE",
+        "MM"
+      ],
+      "unsupported_reason": "Requires the proprietary Inkling/audio checkpoint or capability; this service does not claim support."
+    },
+    {
+      "cpu_contract_tests": [],
+      "default_model": "thinkingmachines/Inkling",
+      "entrypoint": "tinker_cookbook.recipes.audio.medical_asr.train",
+      "evidence_status": [
+        "unsupported_proprietary"
+      ],
+      "external_environment_contract": true,
+      "family": "audio",
+      "open_checkpoint": false,
+      "path": "tinker_cookbook/recipes/audio/medical_asr/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "SFT",
+        "MM"
+      ],
+      "unsupported_reason": "Requires the proprietary Inkling/audio checkpoint or capability; this service does not claim support."
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "moonshotai/Kimi-K2.6",
+      "entrypoint": "tinker_cookbook.recipes.harbor_rl.scripts.train_terminal_bench",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated",
+        "external_environment_contract"
+      ],
+      "external_environment_contract": true,
+      "family": "harbor_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/harbor_rl/scripts/train_terminal_bench.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "moonshotai/Kimi-K2.6",
+      "entrypoint": "tinker_cookbook.recipes.harbor_rl.scripts.eval_harbor_rl",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated",
+        "external_environment_contract"
+      ],
+      "external_environment_contract": true,
+      "family": "harbor_rl",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/harbor_rl/scripts/eval_harbor_rl.py",
+      "role": "eval",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs"
+      ],
+      "default_model": "Qwen/Qwen3-8B",
+      "entrypoint": "tinker_cookbook.recipes.sdft.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "sdft",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/sdft/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "SDFT",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs",
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": "sdft.MODEL_NAME",
+      "entrypoint": "tinker_cookbook.recipes.sdft.run_continual_learning",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "sdft",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/sdft/run_continual_learning.py",
+      "role": "orchestration",
+      "tinker_capabilities": [
+        "SFT",
+        "SDFT",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling",
+        "tests/tinker/test_official_client.py::test_forward_backward_optim_and_barrier_order"
+      ],
+      "default_model": "Qwen/Qwen3-8B",
+      "entrypoint": "tinker_cookbook.recipes.sdft.benchmark",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "sdft",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/sdft/benchmark.py",
+      "role": "orchestration",
+      "tinker_capabilities": [
+        "SFT",
+        "SDFT",
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.true_thinking_score.analyze",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "true_thinking_score",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/true_thinking_score/analyze.py",
+      "role": "analysis",
+      "tinker_capabilities": [
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_distillation_sdft_and_evaluation_logprobs",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.true_thinking_score.run_small_experiment",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated"
+      ],
+      "external_environment_contract": false,
+      "family": "true_thinking_score",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/true_thinking_score/run_small_experiment.py",
+      "role": "analysis",
+      "tinker_capabilities": [
+        "SAMPLE",
+        "LOGPROBS"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_rl_dpo_custom_loss_contract",
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.search_tool.train",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated",
+        "external_environment_contract"
+      ],
+      "external_environment_contract": true,
+      "family": "search_tool",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/search_tool/train.py",
+      "role": "train",
+      "tinker_capabilities": [
+        "RL",
+        "SAMPLE"
+      ]
+    },
+    {
+      "cpu_contract_tests": [
+        "tests/tinker/test_compatibility_artifact.py::test_official_client_tool_and_multi_agent_sampling"
+      ],
+      "default_model": "Qwen/Qwen3.5-4B",
+      "entrypoint": "tinker_cookbook.recipes.search_tool.offline_eval",
+      "evidence_status": [
+        "cpu_contract_pass",
+        "gpu_unvalidated",
+        "external_environment_contract"
+      ],
+      "external_environment_contract": true,
+      "family": "search_tool",
+      "open_checkpoint": true,
+      "path": "tinker_cookbook/recipes/search_tool/offline_eval.py",
+      "role": "eval",
+      "tinker_capabilities": [
+        "SAMPLE"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "status_definitions": {
+    "cpu_contract_pass": "The listed official-client CPU protocol test passes against the real HTTP service.",
+    "external_environment_contract": "The recipe additionally requires an external environment that this artifact does not execute.",
+    "gpu_unvalidated": "No GPU trainer, SGLang, numerical-parity, or real-model recipe execution is claimed.",
+    "unsupported_proprietary": "The row depends on proprietary Inkling/audio capability and has no CPU support claim."
+  }
+}

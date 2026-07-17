@@ -107,3 +107,6 @@ class FakeBackend(BackendProtocol):
         self._record("unload_model", model_id)
         with self._lock:
             self.models.pop(model_id, None)
+
+    def close(self) -> None:
+        self._record("close", None)

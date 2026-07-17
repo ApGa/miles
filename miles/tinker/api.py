@@ -49,6 +49,9 @@ def create_app(config: ServiceConfig, backend: BackendProtocol) -> FastAPI:
         yield
         app.state.admitting = False
         scheduler.close()
+        close_backend = getattr(backend, "close", None)
+        if close_backend is not None:
+            close_backend()
         store.close()
 
     app = FastAPI(title="Miles Tinker-compatible service", version="0.2.0", lifespan=lifespan)
@@ -446,6 +449,15 @@ def create_app(config: ServiceConfig, backend: BackendProtocol) -> FastAPI:
         if not store.delete_checkpoint(model_id, request.state.principal, checkpoint_id):
             raise HTTPException(404, "Checkpoint not found")
         checkpoints.delete(model_id, checkpoint_id, sampler=kind_segment == "sampler_weights")
+        store.audit(request.state.principal, "checkpoint.delete", model_id)
+        return Response(status_code=204)
+
+    @app.delete("/api/v1/training_runs/{model_id}/checkpoints/{checkpoint_id}", status_code=204)
+    async def delete_checkpoint_by_id(model_id: str, checkpoint_id: str, request: Request):
+        kind, checkpoint_id = parse_checkpoint_path(model_id, checkpoint_id, request.state.principal)
+        if not store.delete_checkpoint(model_id, request.state.principal, checkpoint_id):
+            raise HTTPException(404, "Checkpoint not found")
+        checkpoints.delete(model_id, checkpoint_id, sampler=kind == "sampler")
         store.audit(request.state.principal, "checkpoint.delete", model_id)
         return Response(status_code=204)
 
