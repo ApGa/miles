@@ -12,7 +12,7 @@ from miles.tinker.backend import FakeBackend
 from miles.tinker.config import ServiceConfig
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture
 def service(tmp_path_factory):
     root = tmp_path_factory.mktemp("tinker-service")
     backend = FakeBackend()

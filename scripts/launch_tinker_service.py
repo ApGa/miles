@@ -50,7 +50,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model-allowlist", help="comma-separated models; overrides MILES_TINKER_MODELS")
     parser.add_argument(
         "--allow-pickled-losses",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
         default=None,
         help="allow trusted pickled custom losses (remote-code-execution risk)",
     )

@@ -93,7 +93,7 @@ The exact machine-readable evidence is in [`compatibility/tinker-0.22.3`](../../
 | SkyRL reference | `0835f2145b2b` |
 | AstraFlow reference | `9417152f9443` |
 
-The matrix contains all 49 cookbook entrypoints: 42 open-checkpoint rows map by capability to official-client CPU HTTP tests and carry both `cpu_contract_pass` and `gpu_unvalidated`; 12 of those also carry `external_environment_contract`. The seven Inkling/audio rows carry only `unsupported_proprietary`. These labels do not claim that a cookbook recipe ran on a GPU or real model.
+The matrix contains all 49 cookbook entrypoints: 42 open-checkpoint rows map by capability to official-client CPU HTTP tests and carry both `cpu_contract_pass` and `gpu_unvalidated`. Six open-model rows also carry `external_environment_contract`. Six of the seven proprietary audio rows also require external assets, for 12 external-environment dependencies across the full inventory; proprietary rows remain labeled only `unsupported_proprietary`. These labels do not claim that a cookbook recipe ran on a GPU or real model.
 
 | Capability contract | CPU evidence | GPU interpretation |
 | --- | --- | --- |

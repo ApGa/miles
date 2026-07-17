@@ -147,6 +147,9 @@ def test_launcher_cli_overrides_environment_and_factory_signatures(monkeypatch, 
     monkeypatch.setenv("MILES_TINKER_API_KEYS", "env-key")
     monkeypatch.setenv("MILES_TINKER_MODELS", "env/model")
     monkeypatch.setenv("MILES_TINKER_DATABASE_URL", "sqlite:///env.db")
+    monkeypatch.setenv("MILES_TINKER_ALLOW_TRUSTED_CUSTOM_LOSS", "true")
+    disabled = config_from_args(build_parser().parse_args(["--no-allow-pickled-losses"]))
+    assert disabled.allow_trusted_custom_loss is False
     args = build_parser().parse_args(
         [
             "--backend-factory",
