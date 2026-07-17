@@ -43,6 +43,7 @@ setup(
     version="0.2.1",
     packages=find_packages(include=["miles*", "miles_plugins*"]),
     include_package_data=True,
+    package_data={"miles.tinker": ["NOTICE"]},
     install_requires=_fetch_requirements("requirements.txt"),
     extras_require={
         "fsdp": [
