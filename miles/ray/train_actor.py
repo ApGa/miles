@@ -47,9 +47,7 @@ class TrainRayActor(RayActor):
         role: Literal["actor", "critic"],
         cell_index: int,
     ):
-        configure_logger(
-            args, source=TrainProcessIdentity(component=role, cell_index=cell_index, rank_within_cell=rank)
-        )
+        configure_logger(args, source=TrainProcessIdentity(component=role, cell_index=cell_index, rank_within_cell=rank))
         self.args = args
 
         self._heartbeat = SimpleHeartbeat()
@@ -59,9 +57,7 @@ class TrainRayActor(RayActor):
         if master_addr:
             self.master_addr, self.master_port = master_addr, master_port
         else:
-            self.master_addr, self.master_port = self._get_current_node_ip_and_free_port(
-                start_port=random.randint(20000, 21000)
-            )
+            self.master_addr, self.master_port = self._get_current_node_ip_and_free_port(start_port=random.randint(20000, 21000))
 
         os.environ["MASTER_ADDR"] = self.master_addr
         os.environ["MASTER_PORT"] = str(self.master_port)
@@ -160,7 +156,35 @@ class TrainRayActor(RayActor):
         raise NotImplementedError
 
     @abc.abstractmethod
+    def forward(self, request):
+        raise NotImplementedError
+
+    @abc.abstractmethod
+    def forward_backward(self, request):
+        raise NotImplementedError
+
+    @abc.abstractmethod
+    def optim_step(self, request):
+        raise NotImplementedError
+
+    @abc.abstractmethod
     def save_model(self, rollout_id, force_sync=False):
+        raise NotImplementedError
+
+    @abc.abstractmethod
+    def load_model(self, request):
+        raise NotImplementedError
+
+    @abc.abstractmethod
+    def export_sampler(self, request):
+        raise NotImplementedError
+
+    @abc.abstractmethod
+    def discard_pending_gradients(self, operation_id):
+        raise NotImplementedError
+
+    @abc.abstractmethod
+    def restore(self, request):
         raise NotImplementedError
 
     @abc.abstractmethod

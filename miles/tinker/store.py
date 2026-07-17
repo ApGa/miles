@@ -20,10 +20,12 @@ CREATE TABLE IF NOT EXISTS models (
  model_id TEXT PRIMARY KEY, principal TEXT NOT NULL, session_id TEXT NOT NULL,
  model_seq_id INTEGER NOT NULL, base_model TEXT NOT NULL, lora_config TEXT,
  user_metadata TEXT NOT NULL, status TEXT NOT NULL, created_at REAL NOT NULL,
+ weight_version INTEGER NOT NULL DEFAULT 0,
  UNIQUE(session_id, model_seq_id));
 CREATE TABLE IF NOT EXISTS sampling_sessions (
  sampling_session_id TEXT PRIMARY KEY, principal TEXT NOT NULL, session_id TEXT NOT NULL,
- sampling_session_seq_id INTEGER NOT NULL, base_model TEXT, model_path TEXT, created_at REAL NOT NULL);
+ sampling_session_seq_id INTEGER NOT NULL, base_model TEXT, model_path TEXT, created_at REAL NOT NULL,
+ model_id TEXT, checkpoint_id TEXT, weight_version INTEGER NOT NULL DEFAULT 0, adapter_name TEXT);
 CREATE TABLE IF NOT EXISTS futures (
  future_id INTEGER PRIMARY KEY AUTOINCREMENT, principal TEXT NOT NULL, kind TEXT NOT NULL,
  model_id TEXT, payload TEXT NOT NULL, status TEXT NOT NULL, result TEXT, error TEXT,
@@ -31,7 +33,7 @@ CREATE TABLE IF NOT EXISTS futures (
 CREATE TABLE IF NOT EXISTS checkpoints (
  model_id TEXT NOT NULL, principal TEXT NOT NULL, checkpoint_id TEXT NOT NULL,
  kind TEXT NOT NULL, status TEXT NOT NULL, created_at REAL NOT NULL,
- expires_at REAL, public INTEGER NOT NULL DEFAULT 0,
+ expires_at REAL, public INTEGER NOT NULL DEFAULT 0, weight_version INTEGER NOT NULL DEFAULT 0,
  PRIMARY KEY(model_id, checkpoint_id, kind));
 CREATE TABLE IF NOT EXISTS audit (
  id INTEGER PRIMARY KEY AUTOINCREMENT, principal TEXT NOT NULL, timestamp REAL NOT NULL,
@@ -52,7 +54,26 @@ class SQLiteStore:
             self._conn.execute("PRAGMA journal_mode=WAL")
             self._conn.execute("PRAGMA busy_timeout=30000")
             self._conn.executescript(_SCHEMA)
+            self._migrate_schema()
             self._conn.commit()
+
+    def _migrate_schema(self) -> None:
+        """Add version bindings without invalidating pre-service databases."""
+        migrations = {
+            "models": {"weight_version": "INTEGER NOT NULL DEFAULT 0"},
+            "checkpoints": {"weight_version": "INTEGER NOT NULL DEFAULT 0"},
+            "sampling_sessions": {
+                "model_id": "TEXT",
+                "checkpoint_id": "TEXT",
+                "weight_version": "INTEGER NOT NULL DEFAULT 0",
+                "adapter_name": "TEXT",
+            },
+        }
+        for table, columns in migrations.items():
+            existing = {row[1] for row in self._conn.execute(f"PRAGMA table_info({table})")}
+            for column, declaration in columns.items():
+                if column not in existing:
+                    self._conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {declaration}")
 
     def close(self) -> None:
         with self._lock:
@@ -97,14 +118,19 @@ class SQLiteStore:
     def create_model(self, model_id: str, principal: str, body: dict[str, Any]) -> None:
         with self._lock:
             self._conn.execute(
-                "INSERT INTO models VALUES(?,?,?,?,?,?,?,?,?)",
-                (model_id, principal, body["session_id"], body["model_seq_id"], body["base_model"], json.dumps(body.get("lora_config")), json.dumps(body.get("user_metadata") or {}), "creating", time.time()),
+                "INSERT INTO models(model_id,principal,session_id,model_seq_id,base_model,lora_config,user_metadata,status,created_at,weight_version) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                (model_id, principal, body["session_id"], body["model_seq_id"], body["base_model"], json.dumps(body.get("lora_config")), json.dumps(body.get("user_metadata") or {}), "creating", time.time(), 0),
             )
             self._conn.commit()
 
     def update_model_status(self, model_id: str, status: str) -> None:
         with self._lock:
             self._conn.execute("UPDATE models SET status=? WHERE model_id=?", (status, model_id))
+            self._conn.commit()
+
+    def update_model_weight_version(self, model_id: str, weight_version: int) -> None:
+        with self._lock:
+            self._conn.execute("UPDATE models SET weight_version=? WHERE model_id=?", (weight_version, model_id))
             self._conn.commit()
 
     def get_model(self, model_id: str, principal: str | None = None) -> dict[str, Any] | None:
@@ -135,8 +161,32 @@ class SQLiteStore:
 
     def create_sampling_session(self, sampler_id: str, principal: str, body: dict[str, Any]) -> None:
         with self._lock:
-            self._conn.execute("INSERT INTO sampling_sessions VALUES(?,?,?,?,?,?,?)", (sampler_id, principal, body["session_id"], body["sampling_session_seq_id"], body.get("base_model"), body.get("model_path"), time.time()))
+            self._conn.execute(
+                "INSERT INTO sampling_sessions(sampling_session_id,principal,session_id,sampling_session_seq_id,base_model,model_path,created_at) VALUES(?,?,?,?,?,?,?)",
+                (sampler_id, principal, body["session_id"], body["sampling_session_seq_id"], body.get("base_model"), body.get("model_path"), time.time()),
+            )
             self._conn.commit()
+
+    def update_sampling_binding(
+        self,
+        sampler_id: str,
+        *,
+        base_model: str,
+        model_id: str | None,
+        checkpoint_id: str | None,
+        weight_version: int,
+        adapter_name: str | None,
+    ) -> None:
+        with self._lock:
+            self._conn.execute(
+                "UPDATE sampling_sessions SET base_model=?,model_id=?,checkpoint_id=?,weight_version=?,adapter_name=? WHERE sampling_session_id=?",
+                (base_model, model_id, checkpoint_id, weight_version, adapter_name, sampler_id),
+            )
+            self._conn.commit()
+
+    def list_sampling_bindings(self) -> list[dict[str, Any]]:
+        with self._lock:
+            return [dict(row) for row in self._conn.execute("SELECT * FROM sampling_sessions ORDER BY created_at")]
 
     def get_sampling_session(self, sampler_id: str, principal: str | None = None) -> dict[str, Any] | None:
         query = "SELECT * FROM sampling_sessions WHERE sampling_session_id=?" + (" AND principal=?" if principal else "")
@@ -210,8 +260,27 @@ class SQLiteStore:
         with self._lock:
             if overwrite:
                 self._conn.execute("DELETE FROM checkpoints WHERE model_id=? AND checkpoint_id=? AND kind=? AND principal=?", (model_id, checkpoint_id, kind, principal))
-            self._conn.execute("INSERT INTO checkpoints VALUES(?,?,?,?,?,?,?,?)", (model_id, principal, checkpoint_id, kind, "pending", time.time(), expires, 0))
+            self._conn.execute(
+                "INSERT INTO checkpoints(model_id,principal,checkpoint_id,kind,status,created_at,expires_at,public,weight_version) VALUES(?,?,?,?,?,?,?,?,?)",
+                (model_id, principal, checkpoint_id, kind, "pending", time.time(), expires, 0, 0),
+            )
             self._conn.commit()
+
+    def set_checkpoint_weight_version(self, model_id: str, checkpoint_id: str, kind: str, weight_version: int) -> None:
+        with self._lock:
+            self._conn.execute(
+                "UPDATE checkpoints SET weight_version=? WHERE model_id=? AND checkpoint_id=? AND kind=?",
+                (weight_version, model_id, checkpoint_id, kind),
+            )
+            self._conn.commit()
+
+    def get_checkpoint_weight_version(self, model_id: str, checkpoint_id: str, kind: str) -> int | None:
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT weight_version FROM checkpoints WHERE model_id=? AND checkpoint_id=? AND kind=?",
+                (model_id, checkpoint_id, kind),
+            ).fetchone()
+        return int(row[0]) if row is not None else None
 
     def set_checkpoint_status(self, model_id: str, checkpoint_id: str, kind: str, status: str) -> None:
         with self._lock:
@@ -354,6 +423,18 @@ class PostgreSQLStore(SQLiteStore):
         self.submission_lock = threading.RLock()
         self._conn = _SQLAlchemyConnectionAdapter(self.engine)
         self._conn.executescript(_SCHEMA)
+        # Lightweight test adapters do not expose ``begin``. Real SQLAlchemy
+        # engines do, and receive the idempotent production migration below.
+        if hasattr(self.engine, "begin"):
+            for statement in (
+                "ALTER TABLE models ADD COLUMN IF NOT EXISTS weight_version INTEGER NOT NULL DEFAULT 0",
+                "ALTER TABLE checkpoints ADD COLUMN IF NOT EXISTS weight_version INTEGER NOT NULL DEFAULT 0",
+                "ALTER TABLE sampling_sessions ADD COLUMN IF NOT EXISTS model_id TEXT",
+                "ALTER TABLE sampling_sessions ADD COLUMN IF NOT EXISTS checkpoint_id TEXT",
+                "ALTER TABLE sampling_sessions ADD COLUMN IF NOT EXISTS weight_version INTEGER NOT NULL DEFAULT 0",
+                "ALTER TABLE sampling_sessions ADD COLUMN IF NOT EXISTS adapter_name TEXT",
+            ):
+                self._conn.execute(statement)
 
     @staticmethod
     def claim_sql() -> str:

@@ -86,9 +86,7 @@ class RayTrainGroup:
         else:
             self._indep_dp_store, indep_dp_store_addr = None, None
 
-        health_checker_config = (
-            SimpleHealthCheckerConfig.from_args(args, prefix="trainer_heartbeat_checker") if num_cells > 1 else None
-        )
+        health_checker_config = SimpleHealthCheckerConfig.from_args(args, prefix="trainer_heartbeat_checker") if num_cells > 1 else None
 
         def _create_cell(cell_index: int):
             cell_pg = _slice_pg(pg, start=cell_index * gpus_per_cell, end=(cell_index + 1) * gpus_per_cell)
@@ -122,9 +120,7 @@ class RayTrainGroup:
 
         self._cells: list[RayTrainCell] = [_create_cell(cell_index) for cell_index in range(num_cells)]
 
-        self._witness_allocator: WitnessIdAllocator | None = (
-            WitnessIdAllocator(buffer_size=args.witness_buffer_size) if args.enable_witness else None
-        )
+        self._witness_allocator: WitnessIdAllocator | None = WitnessIdAllocator(buffer_size=args.witness_buffer_size) if args.enable_witness else None
         if self._witness_allocator is not None and args.save_debug_event_data is not None:
             self._witness_allocator.resume(read_persisted_witness_counter(Path(args.save_debug_event_data)))
 
@@ -186,10 +182,7 @@ class RayTrainGroup:
 
     def _log_step_end_event(self, *, rollout_id: int, snapshot_alive_cells: list, results: list):
         if is_event_logger_initialized():
-            cell_outcomes = {
-                cell.cell_index: ("error" if isinstance(cell_results, BaseException) else [r for r in cell_results])
-                for cell, cell_results in zip(snapshot_alive_cells, results, strict=True)
-            }
+            cell_outcomes = {cell.cell_index: ("error" if isinstance(cell_results, BaseException) else [r for r in cell_results]) for cell, cell_results in zip(snapshot_alive_cells, results, strict=True)}
             get_event_logger().log(
                 TrainGroupStepEndEvent,
                 dict(rollout_id=rollout_id, cell_outcomes=cell_outcomes),
@@ -208,21 +201,73 @@ class RayTrainGroup:
             log_structured(logger.warning, op="check", **outcomes, decision="retry", reason="discarded_should_retry")
             raise ValueError("Exists DISCARDED_SHOULD_RETRY, thus need retry")
 
-        log_structured(
-            logger.info, op="check", **outcomes, decision="no_retry", reason="survivors normal, gradients valid"
-        )
+        log_structured(logger.info, op="check", **outcomes, decision="no_retry", reason="survivors normal, gradients valid")
 
     @staticmethod
     def _compute_attempt_outcomes(snapshot_alive_cells, results) -> dict[str, list[int]]:
         paired = list(zip(snapshot_alive_cells, results, strict=True))
         errored = [c.cell_index for c, r in paired if isinstance(r, BaseException)]
-        discarded = [
-            c.cell_index
-            for c, r in paired
-            if not isinstance(r, BaseException) and any(o == TrainStepOutcome.DISCARDED_SHOULD_RETRY for o in r)
-        ]
+        discarded = [c.cell_index for c, r in paired if not isinstance(r, BaseException) and any(o == TrainStepOutcome.DISCARDED_SHOULD_RETRY for o in r)]
         normal = [c.cell_index for c, r in paired if c.cell_index not in errored and c.cell_index not in discarded]
         return {"errored": errored, "discarded": discarded, "normal": normal}
+
+    # ------------------------ API :: service operations ------------------------
+
+    async def forward(self, request):
+        """Fan out a read-only forward. Callers may retry with a new operation id."""
+        cells, results = await self._execute_all_alive_and_catch("forward", request)
+        self._raise_service_failures("forward", cells, results)
+        return results
+
+    async def forward_backward(self, request):
+        """Fan out backward once; discard every survivor if any cell fails."""
+        cells, results = await self._execute_all_alive_and_catch("forward_backward", request)
+        failures = [result for result in results if isinstance(result, BaseException)]
+        if failures:
+            await self._execute_all_alive_and_catch("discard_pending_gradients", request.operation_id)
+            raise RuntimeError(f"forward_backward failed; pending gradients discarded: {failures[0]}")
+        return results
+
+    async def optim_step(self, request):
+        """Fan out optimizer exactly once.
+
+        Any transport or rank failure is indeterminate because another rank may
+        already have mutated parameters. This method never retries; the caller
+        must restore a checkpoint before further training.
+        """
+        from miles.ray.train.service_protocol import OptimizerStepIndeterminateError
+
+        cells, results = await self._execute_all_alive_and_catch("optim_step", request)
+        failures = [result for result in results if isinstance(result, BaseException)]
+        if failures:
+            raise OptimizerStepIndeterminateError(request.operation_id, f"optimizer fan-out outcome is indeterminate: {failures[0]}")
+        return results
+
+    async def load_model(self, request):
+        cells, results = await self._execute_all_alive_and_catch("load_model", request)
+        self._raise_service_failures("load_model", cells, results)
+        return results
+
+    async def export_sampler(self, request):
+        cells, results = await self._execute_all_alive_and_catch("export_sampler", request)
+        self._raise_service_failures("export_sampler", cells, results)
+        return results
+
+    async def discard_pending_gradients(self, operation_id: str):
+        _cells, results = await self._execute_all_alive_and_catch("discard_pending_gradients", operation_id)
+        return results
+
+    async def restore(self, request):
+        cells, results = await self._execute_all_alive_and_catch("restore", request)
+        self._raise_service_failures("restore", cells, results)
+        return results
+
+    @staticmethod
+    def _raise_service_failures(operation, cells, results) -> None:
+        failures = [(cell.cell_index, result) for cell, result in zip(cells, results, strict=True) if isinstance(result, BaseException)]
+        if failures:
+            cell_index, failure = failures[0]
+            raise RuntimeError(f"{operation} failed in cell {cell_index}: {failure}") from failure
 
     # ------------------------ API :: others ------------------------
 
@@ -244,9 +289,15 @@ class RayTrainGroup:
         )
         return [item for sublist in cell_results for item in sublist]
 
-    async def save_model(self, rollout_id: int, force_sync: bool = False):
-        """Save actor model. Only cell 0 saves to avoid file write conflicts."""
-        # Catch with vanilla retry: cells w/ exceptions are auto marked errored, thus retry will find the next one
+    async def save_model(self, rollout_id: int | object, force_sync: bool = False):
+        """Save actor model; typed service requests are collective and not retried."""
+        from miles.ray.train.service_protocol import CheckpointRequest
+
+        if isinstance(rollout_id, CheckpointRequest):
+            cells, results = await self._execute_all_alive_and_catch("save_model", rollout_id)
+            self._raise_service_failures("save_model", cells, results)
+            return results
+        # Legacy direct saves retain their first-alive retry behavior.
         await retry(
             lambda _: self._execute_first_alive("save_model", rollout_id, force_sync=force_sync),
             max_attempts=_RETRY_MAX_ATTEMPTS,
@@ -298,16 +349,8 @@ class RayTrainGroup:
         await self._execute_all_alive_and_catch("clear_memory")
 
     async def connect(self, critic_group: "RayTrainGroup"):
-        assert len(self._cells) == len(critic_group._cells), (
-            f"Actor and critic must have the same number of cells: "
-            f"actor has {len(self._cells)}, critic has {len(critic_group._cells)}"
-        )
-        await asyncio.gather(
-            *[
-                cell.connect_actor_critic(critic_cell)
-                for cell, critic_cell in zip(self._cells, critic_group._cells, strict=True)
-            ]
-        )
+        assert len(self._cells) == len(critic_group._cells), f"Actor and critic must have the same number of cells: actor has {len(self._cells)}, critic has {len(critic_group._cells)}"
+        await asyncio.gather(*[cell.connect_actor_critic(critic_cell) for cell, critic_cell in zip(self._cells, critic_group._cells, strict=True)])
 
     async def set_rollout_manager(self):
         await asyncio.gather(*[cell.set_rollout_manager() for cell in self._cells])
@@ -359,11 +402,7 @@ class RayTrainGroup:
         assert len(snapshotted_alive_indices) > 0, "Cannot recover when all cells are dead"
 
         # Step 0: Determine whether need to reconfigure
-        exists_alive_cell_changed_config = any(
-            cell.indep_dp_info.alive_cell_indices != will_alive_indices
-            for cell in self._cells
-            if cell.cell_index in snapshotted_alive_indices
-        )
+        exists_alive_cell_changed_config = any(cell.indep_dp_info.alive_cell_indices != will_alive_indices for cell in self._cells if cell.cell_index in snapshotted_alive_indices)
         exists_pending_cell = len(snapshotted_pending_indices) != 0
         needs_reconfigure = exists_pending_cell or exists_alive_cell_changed_config
         if not needs_reconfigure:
@@ -416,16 +455,12 @@ class RayTrainGroup:
                 *[
                     (
                         c.prepare_indep_dp_mode_alive(
-                            indep_dp_info=self._compute_indep_dp_info(
-                                c.cell_index, alive_cell_indices=will_alive_indices
-                            ),
+                            indep_dp_info=self._compute_indep_dp_info(c.cell_index, alive_cell_indices=will_alive_indices),
                             send_ckpt_dst_ranks=ckpt_dst_alive_ranks if c.cell_index == src_cell_index else [],
                         )
                         if c.cell_index in snapshotted_alive_indices
                         else c.prepare_indep_dp_mode_healing(
-                            indep_dp_info=self._compute_indep_dp_info(
-                                c.cell_index, alive_cell_indices=will_alive_indices
-                            ),
+                            indep_dp_info=self._compute_indep_dp_info(c.cell_index, alive_cell_indices=will_alive_indices),
                             recv_ckpt_src_rank=src_alive_rank if c.cell_index in snapshotted_pending_indices else None,
                         )
                     )

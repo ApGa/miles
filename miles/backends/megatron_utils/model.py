@@ -27,6 +27,7 @@ from megatron.training.training import get_model
 from miles.backends.megatron_utils.ft.indep_dp import allreduce_grads_and_losses_across_replicas
 from miles.backends.megatron_utils.ft.types import TrainStepOutcome
 from miles.backends.megatron_utils.local_weight_checksum import dump_local_weight_checksums
+from miles.ray.train.service_protocol import PendingStep
 from miles.utils.audit_utils.witness.allocator import WitnessInfo
 from miles.utils.audit_utils.witness.module import witness_dump_and_clear_stale
 from miles.utils.dumper_utils import DumperMegatronUtil, DumperPhase
@@ -144,10 +145,7 @@ def setup_model_and_optimizer(
 
     if args.debug_disable_optimizer:
         if is_first_replica_megatron_main_rank():
-            logger.warning(
-                "Skipping Megatron optimizer and LR scheduler initialization "
-                "because --debug-disable-optimizer is set."
-            )
+            logger.warning("Skipping Megatron optimizer and LR scheduler initialization because --debug-disable-optimizer is set.")
         return model, None, None
 
     # Optimizer
@@ -241,9 +239,7 @@ def forward_only(
         Aggregated outputs keyed by ``store_prefix + key``.
     """
 
-    dumper_phase_util = DumperMegatronUtil(
-        args, model, DumperPhase.FWD_ONLY, rollout_id=rollout_id, store_prefix=store_prefix
-    )
+    dumper_phase_util = DumperMegatronUtil(args, model, DumperPhase.FWD_ONLY, rollout_id=rollout_id, store_prefix=store_prefix)
 
     # reset data iterator
     for iterator in data_iterator:
@@ -252,9 +248,7 @@ def forward_only(
     config = get_model_config(model[0])
 
     @dumper_phase_util.wrap_forward_step
-    def forward_step(
-        data_iterator: DataIterator, model: GPTModel, return_schedule_plan: bool = False
-    ) -> tuple[torch.Tensor, Callable[[torch.Tensor], dict[str, list[torch.Tensor]]]]:
+    def forward_step(data_iterator: DataIterator, model: GPTModel, return_schedule_plan: bool = False) -> tuple[torch.Tensor, Callable[[torch.Tensor], dict[str, list[torch.Tensor]]]]:
         """Forward step used by Megatron's pipeline engine.
 
         Args:
@@ -355,7 +349,7 @@ def forward_only(
     return rollout_data
 
 
-def train_one_step(
+def forward_backward_step(
     args: Namespace,
     rollout_id: int,
     step_id: int,
@@ -367,11 +361,11 @@ def train_one_step(
     witness_info: WitnessInfo | None,
     attempt: int,
     ft_test_action_executor: FTTestActionActorExecutor | None = None,
-) -> tuple[dict[str, float], float, TrainStepOutcome]:
-    """Execute a single pipeline-parallel training step.
+) -> PendingStep:
+    """Run one pipeline forward/backward and leave gradients resident.
 
-    Runs forward/backward over ``num_microbatches``, applies optimizer step and
-    one scheduler step when gradients are valid.
+    ``optim_step`` must consume the returned pending step. Direct training calls
+    the two primitives consecutively, while service mode may split them.
 
     Args:
         args: Runtime arguments.
@@ -404,7 +398,9 @@ def train_one_step(
         custom_before_train_step_hook(args, rollout_id, step_id, model, optimizer, opt_param_scheduler)
 
     @dumper_phase_util.wrap_forward_step
-    def forward_step(data_iterator: DataIterator, model: GPTModel, return_schedule_plan: bool = False) -> tuple[
+    def forward_step(
+        data_iterator: DataIterator, model: GPTModel, return_schedule_plan: bool = False
+    ) -> tuple[
         torch.Tensor,
         Callable[[torch.Tensor], tuple[torch.Tensor, int, dict[str, torch.Tensor | list[str]]]],
     ]:
@@ -510,9 +506,7 @@ def train_one_step(
         if ft_test_action_executor is not None:
             ft_test_action_executor.maybe_crash(rollout_id=rollout_id, attempt=attempt)
 
-        ok, indep_dp_loss_reduced = allreduce_grads_and_losses_across_replicas(
-            args, model, parallel_state, losses_reduced=losses_reduced
-        )
+        ok, indep_dp_loss_reduced = allreduce_grads_and_losses_across_replicas(args, model, parallel_state, losses_reduced=losses_reduced)
         if not ok:
             outcome = TrainStepOutcome.DISCARDED_SHOULD_RETRY
             valid_step = False
@@ -541,15 +535,43 @@ def train_one_step(
     if outcome == TrainStepOutcome.NORMAL:
         dumper_phase_util.finalize(model)
 
-    if not disable_optimizer and valid_step:
-        # Update parameters.
-        update_successful, grad_norm, num_zeros_in_grad = optimizer.step()
+    return PendingStep(
+        operation_id=f"direct:{rollout_id}:{step_id}:{attempt}",
+        rollout_id=rollout_id,
+        step_id=step_id,
+        attempt=attempt,
+        grad_norm=grad_norm,
+        outcome=outcome,
+        valid_step=valid_step,
+        opaque={
+            "args": args,
+            "model": model,
+            "optimizer": optimizer,
+            "opt_param_scheduler": opt_param_scheduler,
+            "disable_optimizer": disable_optimizer,
+            "parallel_state": parallel_state,
+            "losses_reduced": losses_reduced,
+            "indep_dp_loss_reduced": indep_dp_loss_reduced,
+            "witness_info": witness_info,
+        },
+    )
 
-        # Update learning rate.
+
+def optim_step(pending):
+    """Consume resident gradients and preserve the legacy optimizer ordering."""
+    state = pending.opaque
+    args = state["args"]
+    model = state["model"]
+    optimizer = state["optimizer"]
+    opt_param_scheduler = state["opt_param_scheduler"]
+    disable_optimizer = state["disable_optimizer"]
+    grad_norm = pending.grad_norm
+
+    if not disable_optimizer and pending.valid_step:
+        update_successful, grad_norm, _num_zeros_in_grad = optimizer.step()
         assert update_successful
         opt_param_scheduler.step(increment=args.global_batch_size)
 
-    # release grad
     for model_chunk in model:
         model_chunk.zero_grad_buffer()
     if not disable_optimizer:
@@ -558,25 +580,32 @@ def train_one_step(
     log_structured(
         logger.info,
         op="train_step",
-        rollout=rollout_id,
-        step=step_id,
-        attempt=attempt,
-        outcome=outcome.name,
-        valid_step=valid_step,
+        rollout=pending.rollout_id,
+        step=pending.step_id,
+        attempt=pending.attempt,
+        outcome=pending.outcome.name,
+        valid_step=pending.valid_step,
     )
 
-    if outcome == TrainStepOutcome.NORMAL:
+    loss_reduced = {}
+    if pending.outcome == TrainStepOutcome.NORMAL:
         dump_local_weight_checksums(args=args, model=model, optimizer=optimizer)
         if args.enable_witness:
-            witness_dump_and_clear_stale(model=model, witness_info=witness_info, optimizer=optimizer)
-
+            witness_dump_and_clear_stale(model=model, witness_info=state["witness_info"], optimizer=optimizer)
         if mpu.is_pipeline_last_stage(ignore_virtual=True):
-            loss_reduced = (
-                indep_dp_loss_reduced if parallel_state.indep_dp.size > 1 else aggregate_train_losses(losses_reduced)
-            )
-            return loss_reduced, grad_norm, outcome
+            loss_reduced = state["indep_dp_loss_reduced"] if state["parallel_state"].indep_dp.size > 1 else aggregate_train_losses(state["losses_reduced"])
+    pending.losses = loss_reduced
+    pending.grad_norm = grad_norm
+    return loss_reduced, grad_norm, pending.outcome
 
-    return {}, grad_norm, outcome
+
+def discard_pending_gradients(pending) -> None:
+    """Clear gradients after a failed/abandoned service backward operation."""
+    state = pending.opaque
+    for model_chunk in state["model"]:
+        model_chunk.zero_grad_buffer()
+    if not state["disable_optimizer"]:
+        state["optimizer"].zero_grad()
 
 
 def finalize_model_grads_with_empty_cache(*args, **kwargs):
@@ -628,10 +657,7 @@ def train(
     config.grad_scale_func = None if disable_optimizer else optimizer.scale_loss
     config.timers = None
     if isinstance(model[0], DDP) and args.overlap_grad_reduce:
-        assert config.no_sync_func is None, (
-            "When overlap_grad_reduce is True, config.no_sync_func must be None; "
-            "a custom no_sync_func is not supported when overlapping grad-reduce"
-        )
+        assert config.no_sync_func is None, "When overlap_grad_reduce is True, config.no_sync_func must be None; a custom no_sync_func is not supported when overlapping grad-reduce"
         config.no_sync_func = [model_chunk.no_sync for model_chunk in model]
         if len(model) == 1:
             config.no_sync_func = config.no_sync_func[0]
@@ -684,9 +710,8 @@ def train(
 
     # Run training iterations till done.
     for step_id in range(num_steps_per_rollout):
-
         # Run training step.
-        loss_dict, grad_norm, train_step_outcome = train_one_step(
+        pending_step = forward_backward_step(
             args,
             rollout_id,
             step_id,
@@ -699,6 +724,7 @@ def train(
             attempt=attempt,
             ft_test_action_executor=ft_test_action_executor,
         )
+        loss_dict, grad_norm, train_step_outcome = optim_step(pending_step)
 
         if step_id == 0:
             # Enable forward pre-hook after training step has successfully run. All subsequent

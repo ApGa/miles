@@ -9,8 +9,25 @@ import torch
 import torch.distributed as dist
 from tqdm import tqdm
 
+from miles.ray.train.service_protocol import (
+    CheckpointRequest,
+    CheckpointResult,
+    ForwardBackwardRequest,
+    ForwardBackwardResult,
+    ForwardRequest,
+    ForwardResult,
+    OptimStepRequest,
+    OptimStepResult,
+    OptimizerStepIndeterminateError,
+    PendingStep,
+    PendingStepState,
+    RestoreRequest,
+    SamplerExportRequest,
+    raise_fsdp_sampler_export_not_implemented,
+)
 from miles.ray.train_actor import TrainRayActor
 from miles.utils import train_dump_utils, train_metric_utils
+from miles.utils.argparse_utils import inplace_modify_args
 from miles.utils.context_utils import with_defer
 from miles.utils.distributed_utils import get_gloo_group
 from miles.utils.ft_utils.indep_dp import IndepDPInfo
@@ -68,6 +85,7 @@ class FSDPTrainRayActor(TrainRayActor):
         recv_ckpt_src_rank: int | None = None,
         indep_dp_info: IndepDPInfo,
     ) -> int | None:  # type: ignore[override]
+        self._service_state = PendingStepState()
         super().init(args, role, with_ref, with_opd_teacher=with_opd_teacher)
 
         # Unsupported
@@ -108,9 +126,7 @@ class FSDPTrainRayActor(TrainRayActor):
         for i in range(dist.get_world_size()):
             if i == dist.get_rank():
                 self.hf_config = load_hf_config(self.args.hf_checkpoint)
-                self.tokenizer = load_tokenizer(
-                    self.args.hf_checkpoint, chat_template_path=self.args.chat_template_path, trust_remote_code=True
-                )
+                self.tokenizer = load_tokenizer(self.args.hf_checkpoint, chat_template_path=self.args.chat_template_path, trust_remote_code=True)
                 # Vision models have `vision_config` in the config
                 if hasattr(self.hf_config, "vision_config"):
                     self.processor = load_processor(self.args.hf_checkpoint, trust_remote_code=True)
@@ -129,13 +145,9 @@ class FSDPTrainRayActor(TrainRayActor):
 
         full_state = model.state_dict()
 
-        model = apply_fsdp2(
-            model, mesh=get_parallel_state().dp_mesh, cpu_offload=self.fsdp_cpu_offload, args=self.args
-        )
+        model = apply_fsdp2(model, mesh=get_parallel_state().dp_mesh, cpu_offload=self.fsdp_cpu_offload, args=self.args)
 
-        model = self._fsdp2_load_full_state_dict(
-            model, full_state, get_parallel_state().dp_mesh, cpu_offload=True if self.fsdp_cpu_offload else None
-        )
+        model = self._fsdp2_load_full_state_dict(model, full_state, get_parallel_state().dp_mesh, cpu_offload=True if self.fsdp_cpu_offload else None)
 
         self.model = model
 
@@ -166,11 +178,7 @@ class FSDPTrainRayActor(TrainRayActor):
         if with_ref:
             self.ref_model = self._create_ref_model(args.ref_load)
 
-        self.weight_updater = (
-            UpdateWeightFromTensor(self.args, self.model)
-            if self.args.colocate
-            else UpdateWeightFromDistributed(self.args, self.model)
-        )
+        self.weight_updater = UpdateWeightFromTensor(self.args, self.model) if self.args.colocate else UpdateWeightFromDistributed(self.args, self.model)
 
         checkpoint.finalize_load(self, checkpoint_payload)
 
@@ -303,13 +311,110 @@ class FSDPTrainRayActor(TrainRayActor):
         dist.barrier(group=get_gloo_group())
         print_memory("after wake_up model")
 
-    def save_model(self, rollout_id: int, force_sync: bool = False) -> None:
+    def save_model(self, rollout_id: int | CheckpointRequest, force_sync: bool = False) -> None | CheckpointResult:
         """Delegate checkpoint saving to the shared checkpoint utilities."""
+        if isinstance(rollout_id, CheckpointRequest):
+            request = rollout_id
+            self._service_state.require_idle(request.operation_id, "save a checkpoint")
+            with inplace_modify_args(self.args, {"save": request.path}):
+                checkpoint.save(self, request.rollout_id)
+            return CheckpointResult(request.operation_id, request.path)
+        self._service_state.require_idle(f"direct-save:{rollout_id}", "save a checkpoint")
         if self.args.debug_rollout_only or self.args.save is None:
-            return
+            return None
 
         assert not self.args.async_save, "FSDPTrainRayActor does not support async_save yet."
         checkpoint.save(self, rollout_id)
+        return None
+
+    def forward(self, request: ForwardRequest) -> ForwardResult:
+        self._service_state.require_idle(request.operation_id, "run forward")
+        payload = request.payload
+        result = self._compute_log_prob(
+            payload.get("model_tag", "actor"),
+            payload["data_iterator"],
+            payload["num_microbatches"],
+            store_prefix=payload.get("store_prefix", ""),
+        )
+        return ForwardResult(request.operation_id, result)
+
+    def forward_backward(self, request: ForwardBackwardRequest) -> ForwardBackwardResult:
+        self._service_state.require_idle(request.operation_id, "start forward_backward")
+        payload = request.payload
+        self.optimizer.zero_grad(set_to_none=True)
+        losses = []
+        try:
+            for batch in payload["batches"]:
+                losses.append(
+                    self._train_step(
+                        batch,
+                        payload.get("step_id", 0),
+                        payload["num_microbatches"],
+                    )
+                )
+            grad_norm = torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.args.clip_grad)
+            grad_norm = grad_norm.full_tensor().item()
+        except Exception:
+            self.optimizer.zero_grad(set_to_none=True)
+            raise
+        pending = PendingStep(
+            operation_id=request.operation_id,
+            rollout_id=request.rollout_id,
+            step_id=payload.get("step_id", 0),
+            attempt=request.attempt,
+            losses=aggregate_train_losses(losses),
+            grad_norm=grad_norm,
+        )
+        self._service_state.begin(pending)
+        return ForwardBackwardResult(request.operation_id, request.operation_id, pending.losses)
+
+    def optim_step(self, request: OptimStepRequest) -> OptimStepResult:
+        pending = self._service_state.require(request.operation_id, request.pending_operation_id)
+        try:
+            self.optimizer.step()
+            self.lr_scheduler.step()
+        except Exception as exc:
+            self._service_state.clear()
+            raise OptimizerStepIndeterminateError(request.operation_id, f"optimizer outcome is indeterminate: {exc}") from exc
+        self._service_state.clear()
+        return OptimStepResult(
+            request.operation_id,
+            pending.operation_id,
+            pending.losses,
+            pending.grad_norm,
+            pending.outcome,
+        )
+
+    def discard_pending_gradients(self, operation_id: str) -> None:
+        self.optimizer.zero_grad(set_to_none=True)
+        self._service_state.clear()
+
+    def load_model(self, request: CheckpointRequest) -> CheckpointResult:
+        self._service_state.require_idle(request.operation_id, "load a checkpoint")
+        with inplace_modify_args(
+            self.args,
+            {
+                "load": request.path,
+                "no_load_optim": not request.include_optimizer,
+                "no_load_rng": not request.include_optimizer,
+            },
+        ):
+            payload = checkpoint.load(self)
+            checkpoint.finalize_load(self, payload)
+        return CheckpointResult(request.operation_id, request.path)
+
+    def restore(self, request: RestoreRequest) -> CheckpointResult:
+        return self.load_model(
+            CheckpointRequest(
+                request.operation_id,
+                request.path,
+                include_optimizer=request.include_optimizer,
+            )
+        )
+
+    def export_sampler(self, request: SamplerExportRequest):
+        self._service_state.require_idle(request.operation_id, "export sampler weights")
+        raise_fsdp_sampler_export_not_implemented()
 
     def _compute_log_prob(
         self,
@@ -428,6 +533,7 @@ class FSDPTrainRayActor(TrainRayActor):
         """
         assert witness_info is None
         assert attempt == 0
+        self._service_state.require_idle(f"direct-train:{rollout_id}", "run direct training")
 
         self._heartbeat.bump()
 
@@ -453,9 +559,7 @@ class FSDPTrainRayActor(TrainRayActor):
         data_iterator, num_microbatches = get_data_iterator(self.args, self.model, rollout_data)
         data_iterator = data_iterator[0]
 
-        assert (
-            len(num_microbatches) > 0
-        ), f"Invalid num_microbatches {num_microbatches} for micro_batch_size {self.args.micro_batch_size} and global_batch_size {self.args.global_batch_size}"
+        assert len(num_microbatches) > 0, f"Invalid num_microbatches {num_microbatches} for micro_batch_size {self.args.micro_batch_size} and global_batch_size {self.args.global_batch_size}"
 
         if self.ref_model is not None:
             ref_results = self._compute_log_prob("ref", data_iterator, num_microbatches, store_prefix="ref_")
@@ -476,9 +580,7 @@ class FSDPTrainRayActor(TrainRayActor):
                 self.optimizer.zero_grad(set_to_none=True)
 
                 losses_reduced = []
-                for _ in self.prof.iterate_train_actor(
-                    tqdm(range(num_microbatches[step_id]), desc="actor_train", disable=dist.get_rank() != 0)
-                ):
+                for _ in self.prof.iterate_train_actor(tqdm(range(num_microbatches[step_id]), desc="actor_train", disable=dist.get_rank() != 0)):
                     batch = get_batch(
                         data_iterator,
                         [
@@ -545,11 +647,7 @@ class FSDPTrainRayActor(TrainRayActor):
             train_dump_utils.save_debug_train_data(self.args, rollout_id=rollout_id, rollout_data=rollout_data)
 
         # Update ref model if needed (copy actor weights to ref)
-        if (
-            self.args.ref_update_interval is not None
-            and (rollout_id + 1) % self.args.ref_update_interval == 0
-            and self.ref_model is not None
-        ):
+        if self.args.ref_update_interval is not None and (rollout_id + 1) % self.args.ref_update_interval == 0 and self.ref_model is not None:
             if dist.get_rank() == 0:
                 logger.info(f"Updating ref model at rollout_id {rollout_id}")
             # Copy actor model state to ref model
@@ -608,9 +706,7 @@ class FSDPTrainRayActor(TrainRayActor):
             engine = random.choice(rollout_engines)
             engine_version = ray.get(engine.get_weight_version.remote())
             if str(engine_version) != str(self.weight_updater.weight_version):
-                raise RuntimeError(
-                    f"Weight version mismatch! Engine: {engine_version}, Updater: {self.weight_updater.weight_version}"
-                )
+                raise RuntimeError(f"Weight version mismatch! Engine: {engine_version}, Updater: {self.weight_updater.weight_version}")
 
         clear_memory()
 
@@ -648,9 +744,7 @@ class FSDPTrainRayActor(TrainRayActor):
 
             # Always use CPUOffloadPolicy for reference, let FSDP2 handle the offload. It is faster than model.cpu().
             ref_model = apply_fsdp2(ref_model, mesh=get_parallel_state().dp_mesh, cpu_offload=True, args=self.args)
-            ref_model = self._fsdp2_load_full_state_dict(
-                ref_model, full_state, get_parallel_state().dp_mesh, cpu_offload=True
-            )
+            ref_model = self._fsdp2_load_full_state_dict(ref_model, full_state, get_parallel_state().dp_mesh, cpu_offload=True)
 
             logger.info(f"[Rank {dist.get_rank()}] Reference model created with FSDP2 CPUOffloadPolicy")
             return ref_model
@@ -721,12 +815,7 @@ def apply_fsdp2(model, mesh=None, cpu_offload=False, args=None):
     layer_cls_to_wrap = model._no_split_modules
     assert len(layer_cls_to_wrap) > 0 and next(iter(layer_cls_to_wrap)) is not None
 
-    modules = [
-        module
-        for name, module in model.named_modules()
-        if module.__class__.__name__ in layer_cls_to_wrap
-        or (isinstance(module, torch.nn.Embedding) and not model.config.tie_word_embeddings)
-    ]
+    modules = [module for name, module in model.named_modules() if module.__class__.__name__ in layer_cls_to_wrap or (isinstance(module, torch.nn.Embedding) and not model.config.tie_word_embeddings)]
 
     # Determine precision policy based on args
     param_dtype = torch.bfloat16  # Default to bf16 as before

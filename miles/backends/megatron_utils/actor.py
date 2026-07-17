@@ -11,6 +11,21 @@ import torch.distributed as dist
 from ray.actor import ActorHandle
 from torch_memory_saver import torch_memory_saver
 
+from miles.ray.train.service_protocol import (
+    CheckpointRequest,
+    CheckpointResult,
+    ForwardBackwardRequest,
+    ForwardBackwardResult,
+    ForwardRequest,
+    ForwardResult,
+    OptimStepRequest,
+    OptimStepResult,
+    OptimizerStepIndeterminateError,
+    PendingStepState,
+    RestoreRequest,
+    SamplerExportRequest,
+    SamplerExportResult,
+)
 from miles.ray.train_actor import TrainRayActor
 from miles.utils import train_dump_utils
 from miles.utils.argparse_utils import inplace_modify_args
@@ -50,7 +65,16 @@ from .ft.in_memory_checkpoint import InMemoryCheckpointManager
 from .ft.indep_dp import reconfigure_indep_dp_group
 from .initialize import init, is_first_replica_megatron_main_rank
 from .lora_utils import is_lora_enabled
-from .model import TrainStepOutcome, forward_only, initialize_model_and_optimizer, save, train
+from .model import (
+    TrainStepOutcome,
+    discard_pending_gradients as discard_megatron_pending_gradients,
+    forward_backward_step,
+    forward_only,
+    initialize_model_and_optimizer,
+    optim_step as megatron_optim_step,
+    save,
+    train,
+)
 from .parallel import verify_megatron_parallel_state
 from .replay_utils import register_replay_list_moe
 from .update_weight.common import named_params_and_buffers
@@ -80,6 +104,7 @@ class MegatronTrainRayActor(TrainRayActor):
         indep_dp_info: IndepDPInfo,
     ) -> int | None:
         monkey_patch_torch_dist()
+        self._service_state = PendingStepState()
 
         super().init(args, role, with_ref, with_opd_teacher=with_opd_teacher)
 
@@ -112,18 +137,14 @@ class MegatronTrainRayActor(TrainRayActor):
 
         unsupported = {"train_actor", "train_log_probs"} & set(args.profile_target)
         if unsupported and args.use_pytorch_profiler:
-            raise NotImplementedError(
-                f"--profile-target {' '.join(sorted(unsupported))} is not supported for Megatron backend"
-            )
+            raise NotImplementedError(f"--profile-target {' '.join(sorted(unsupported))} is not supported for Megatron backend")
         self.prof = TrainProfiler(args)
 
         # read config and tokenizer serialized to prevent concurrent writing bug.
         for i in range(dist.get_world_size()):
             if i == dist.get_rank():
                 self.hf_config = load_hf_config(args.hf_checkpoint)
-                self.tokenizer = load_tokenizer(
-                    self.args.hf_checkpoint, chat_template_path=self.args.chat_template_path, trust_remote_code=True
-                )
+                self.tokenizer = load_tokenizer(self.args.hf_checkpoint, chat_template_path=self.args.chat_template_path, trust_remote_code=True)
             dist.barrier(group=get_gloo_group())
 
         self.train_parallel_config = {} if args.indep_dp else {"dp_size": get_parallel_state().intra_dp.size}
@@ -158,22 +179,16 @@ class MegatronTrainRayActor(TrainRayActor):
         elif args.non_persistent_ckpt_type == "local":
             checkpointing_context = {"local_checkpoint_manager": InMemoryCheckpointManager()}
 
-        heal_load_overrides: dict[str, object] = (
-            dict(no_load_optim=False, no_load_rng=False, finetune=False) if recv_ckpt_src_rank is not None else {}
-        )
+        heal_load_overrides: dict[str, object] = dict(no_load_optim=False, no_load_rng=False, finetune=False) if recv_ckpt_src_rank is not None else {}
         with inplace_modify_args(args, heal_load_overrides):
-            (self.model, self.optimizer, self.opt_param_scheduler, loaded_rollout_id) = initialize_model_and_optimizer(
-                args, role, checkpointing_context=checkpointing_context
-            )
+            (self.model, self.optimizer, self.opt_param_scheduler, loaded_rollout_id) = initialize_model_and_optimizer(args, role, checkpointing_context=checkpointing_context)
 
         parallel_state = get_parallel_state()
         if parallel_state.cp.size > 1:
             from miles_plugins.models.cp_utils import detect_and_setup_hybrid_cp
 
             for model_chunk in self.model:
-                detect_and_setup_hybrid_cp(
-                    model_chunk, parallel_state.cp.group, parallel_state.cp.rank, parallel_state.cp.size
-                )
+                detect_and_setup_hybrid_cp(model_chunk, parallel_state.cp.group, parallel_state.cp.rank, parallel_state.cp.size)
 
         verify_megatron_parallel_state(self.model)
 
@@ -322,9 +337,7 @@ class MegatronTrainRayActor(TrainRayActor):
             )
 
     @with_logs
-    @event_logger_context(
-        lambda _self, rollout_id, rollout_data_ref, witness_info, attempt: dict(rollout_id=rollout_id, attempt=attempt)
-    )
+    @event_logger_context(lambda _self, rollout_id, rollout_data_ref, witness_info, attempt: dict(rollout_id=rollout_id, attempt=attempt))
     def train(
         self,
         rollout_id: int,
@@ -332,6 +345,7 @@ class MegatronTrainRayActor(TrainRayActor):
         witness_info: WitnessInfo | None,
         attempt: int,
     ) -> TrainStepOutcome:
+        self._service_state.require_idle(f"direct-train:{rollout_id}", "run direct training")
         self._heartbeat.bump()
         self._last_rollout_id = rollout_id
         if self.args.offload_train:
@@ -387,9 +401,7 @@ class MegatronTrainRayActor(TrainRayActor):
         return getattr(self.args, f"use_rollout_{m.name}_replay", False)
 
     @with_logs
-    def train_actor(
-        self, rollout_id: int, rollout_data: RolloutBatch, *, witness_info: WitnessInfo | None, attempt: int
-    ) -> TrainStepOutcome:
+    def train_actor(self, rollout_id: int, rollout_data: RolloutBatch, *, witness_info: WitnessInfo | None, attempt: int) -> TrainStepOutcome:
         # Create data iterator for log_probs and train.
         data_iterator, num_microbatches = get_data_iterator(self.args, self.model, rollout_data)
 
@@ -503,11 +515,7 @@ class MegatronTrainRayActor(TrainRayActor):
                 torch.cuda.synchronize()
 
             # Update ref model if needed
-            if (
-                self.args.ref_update_interval is not None
-                and (rollout_id + 1) % self.args.ref_update_interval == 0
-                and "ref" in self.weights_backuper.backup_tags
-            ):
+            if self.args.ref_update_interval is not None and (rollout_id + 1) % self.args.ref_update_interval == 0 and "ref" in self.weights_backuper.backup_tags:
                 with timer("ref_model_update"):
                     if is_first_replica_megatron_main_rank():
                         logger.info(f"Updating ref model at rollout_id {rollout_id}")
@@ -518,9 +526,111 @@ class MegatronTrainRayActor(TrainRayActor):
         self._heartbeat.bump()
         return train_step_outcome
 
+    def forward(self, request: ForwardRequest) -> ForwardResult:
+        self._service_state.require_idle(request.operation_id, "run forward")
+        payload = request.payload
+        outputs = forward_only(
+            payload["forward_step_func"],
+            self.args,
+            self.model,
+            payload["data_iterator"],
+            payload["num_microbatches"],
+            rollout_id=request.rollout_id,
+            store_prefix=payload.get("store_prefix", ""),
+        )
+        return ForwardResult(request.operation_id, outputs)
+
+    def forward_backward(self, request: ForwardBackwardRequest) -> ForwardBackwardResult:
+        self._service_state.require_idle(request.operation_id, "start forward_backward")
+        payload = request.payload
+        try:
+            pending = forward_backward_step(
+                self.args,
+                request.rollout_id,
+                payload.get("step_id", 0),
+                payload["data_iterator"],
+                self.model,
+                self.optimizer,
+                self.opt_param_scheduler,
+                payload["num_microbatches"],
+                witness_info=payload.get("witness_info"),
+                attempt=request.attempt,
+                ft_test_action_executor=self._ft_test_action_executor,
+            )
+        except Exception:
+            self._clear_all_gradients()
+            raise
+        pending.operation_id = request.operation_id
+        self._service_state.begin(pending)
+        return ForwardBackwardResult(request.operation_id, request.operation_id, pending.losses, pending.outcome)
+
+    def optim_step(self, request: OptimStepRequest) -> OptimStepResult:
+        pending = self._service_state.require(request.operation_id, request.pending_operation_id)
+        try:
+            losses, grad_norm, outcome = megatron_optim_step(pending)
+        except Exception as exc:
+            self._service_state.clear()
+            raise OptimizerStepIndeterminateError(request.operation_id, f"optimizer outcome is indeterminate: {exc}") from exc
+        self._service_state.clear()
+        return OptimStepResult(request.operation_id, pending.operation_id, losses, grad_norm, outcome)
+
+    def _clear_all_gradients(self) -> None:
+        for model_chunk in self.model:
+            model_chunk.zero_grad_buffer()
+        if self.optimizer is not None:
+            self.optimizer.zero_grad()
+
+    def discard_pending_gradients(self, operation_id: str) -> None:
+        pending = self._service_state.pending_step
+        if pending is not None:
+            discard_megatron_pending_gradients(pending)
+            self._service_state.clear()
+        else:
+            self._clear_all_gradients()
+
+    def load_model(self, request: CheckpointRequest) -> CheckpointResult:
+        self._service_state.require_idle(request.operation_id, "load a checkpoint")
+        overrides = {
+            "load": request.path,
+            "no_load_optim": not request.include_optimizer,
+            "no_load_rng": not request.include_optimizer,
+            "finetune": not request.include_optimizer,
+        }
+        with inplace_modify_args(self.args, overrides):
+            load_checkpoint(
+                self.model,
+                self.optimizer,
+                self.opt_param_scheduler,
+                checkpointing_context=None,
+                skip_load_to_model_and_opt=False,
+            )
+        if self._enable_weight_backup:
+            self.weights_backuper.backup("actor")
+        if hasattr(self, "weight_updater"):
+            self.weight_updater.mark_engine_connection_stale()
+        return CheckpointResult(request.operation_id, request.path)
+
+    def restore(self, request: RestoreRequest) -> CheckpointResult:
+        return self.load_model(CheckpointRequest(request.operation_id, request.path, include_optimizer=request.include_optimizer))
+
+    def export_sampler(self, request: SamplerExportRequest) -> SamplerExportResult:
+        self._service_state.require_idle(request.operation_id, "export sampler weights")
+        from miles.backends.megatron_utils.model import save_hf_model
+
+        with inplace_modify_args(self.args, {"save_hf": request.path}):
+            save_hf_model(self.args, request.weight_version, self.model)
+        return SamplerExportResult(request.operation_id, request.path, request.weight_version)
+
     @with_logs
     @timer
-    def save_model(self, rollout_id: int, force_sync: bool = False) -> None:
+    def save_model(self, rollout_id: int | CheckpointRequest, force_sync: bool = False) -> None | CheckpointResult:
+        if isinstance(rollout_id, CheckpointRequest):
+            request = rollout_id
+            self._service_state.require_idle(request.operation_id, "save a checkpoint")
+            with inplace_modify_args(self.args, {"save": request.path}):
+                save(request.rollout_id, self.model, self.optimizer, self.opt_param_scheduler)
+            return CheckpointResult(request.operation_id, request.path)
+        self._service_state.require_idle(f"direct-save:{rollout_id}", "save a checkpoint")
         self._heartbeat.bump()
         if self.args.debug_rollout_only:
             return
@@ -552,11 +662,7 @@ class MegatronTrainRayActor(TrainRayActor):
             from miles.utils.misc import load_function
 
             checkpoint_dir = get_checkpoint_name(self.args.save, rollout_id, return_base_dir=True)
-            hf_checkpoint_dir = (
-                self.args.save_hf.format(rollout_id=rollout_id)
-                if self.args.save_hf is not None and self.role == "actor"
-                else None
-            )
+            hf_checkpoint_dir = self.args.save_hf.format(rollout_id=rollout_id) if self.args.save_hf is not None and self.role == "actor" else None
             post_save_hook = load_function(self.args.custom_megatron_post_save_hook_path)
             post_save_hook(self.args, rollout_id, checkpoint_dir, hf_checkpoint_dir)
 
@@ -593,7 +699,7 @@ class MegatronTrainRayActor(TrainRayActor):
 
         if self.args.debug_skip_weight_update:
             if dist.get_rank() == 0:
-                logger.warning("Skipping actor-to-rollout weight update because " "--debug-skip-weight-update is set.")
+                logger.warning("Skipping actor-to-rollout weight update because --debug-skip-weight-update is set.")
             if self.args.offload_train:
                 destroy_process_groups()
             return
@@ -607,9 +713,7 @@ class MegatronTrainRayActor(TrainRayActor):
                 engine = random.choice(rollout_engines)
                 engine_version = ray.get(engine.get_weight_version.remote())
                 if str(engine_version) != str(self.weight_updater.weight_version):
-                    raise RuntimeError(
-                        f"Weight version mismatch! Engine: {engine_version}, Updater: {self.weight_updater.weight_version}"
-                    )
+                    raise RuntimeError(f"Weight version mismatch! Engine: {engine_version}, Updater: {self.weight_updater.weight_version}")
 
             if getattr(self.args, "keep_old_actor", False):
                 if self.args.update_weights_interval == 1:
