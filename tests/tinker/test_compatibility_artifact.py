@@ -146,7 +146,7 @@ def test_lifespan_closes_backend_resources(tmp_path):
 def test_launcher_cli_overrides_environment_and_factory_signatures(monkeypatch, tmp_path, capsys):
     monkeypatch.setenv("MILES_TINKER_API_KEYS", "env-key")
     monkeypatch.setenv("MILES_TINKER_MODELS", "env/model")
-    monkeypatch.setenv("MILES_TINKER_DATABASE_URL", "sqlite:///env.db")
+    monkeypatch.setenv("MILES_TINKER_DATABASE_URL", f"sqlite:///{tmp_path / 'env.db'}")
     monkeypatch.setenv("MILES_TINKER_ALLOW_TRUSTED_CUSTOM_LOSS", "true")
     disabled = config_from_args(build_parser().parse_args(["--no-allow-pickled-losses"]))
     assert disabled.allow_trusted_custom_loss is False
