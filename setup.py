@@ -51,6 +51,16 @@ setup(
         "mlflow": [
             "mlflow>=2.0",
         ],
+        "tinker-service": [
+            "fastapi>=0.115",
+            "uvicorn>=0.30",
+            "pydantic>=2.8",
+            "prometheus-client>=0.20",
+            "sqlalchemy>=2.0",
+            "aiosqlite>=0.20",
+            "asyncpg>=0.29",
+            "tinker==0.22.3",
+        ],
     },
     python_requires=">=3.10",
     classifiers=[

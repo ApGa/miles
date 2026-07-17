@@ -1,0 +1,9 @@
+Miles Tinker-compatible control plane
+
+This product includes protocol structures and control-plane design adapted from
+SkyRL (https://github.com/NovaSky-AI/SkyRL), commit
+0835f2145b2b, Copyright 2025 NovaSkyAI contributors, licensed under the Apache
+License, Version 2.0. No SkyRL runtime dependency is introduced.
+
+The original Apache License, Version 2.0 is available at
+https://www.apache.org/licenses/LICENSE-2.0.

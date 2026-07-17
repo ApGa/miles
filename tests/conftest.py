@@ -2,8 +2,14 @@ import os
 
 import pytest
 
-from tests.fast.fixtures.generation_fixtures import generation_env
-from tests.fast.fixtures.rollout_fixtures import rollout_env
+try:
+    from tests.fast.fixtures.generation_fixtures import generation_env
+    from tests.fast.fixtures.rollout_fixtures import rollout_env
+except ModuleNotFoundError as exc:
+    # CPU-only protocol tests do not install the optional training stack.
+    if exc.name != "torch":
+        raise
+    generation_env = rollout_env = None
 
 _ = rollout_env, generation_env
 

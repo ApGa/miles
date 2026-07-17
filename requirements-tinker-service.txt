@@ -1,0 +1,10 @@
+# Optional CPU-only Tinker service dependencies. Kept separate from base Miles installs.
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.8
+prometheus-client>=0.20
+sqlalchemy>=2.0
+aiosqlite>=0.20
+asyncpg>=0.29
+# Official compatibility/test client:
+tinker==0.22.3
